@@ -17,7 +17,7 @@ export default function ProductCard({ product, href }: { product: ProductItem; h
   const soon = product.disponibilite === 'bientot';
 
   return (
-    <article className={styles.card}>
+    <article style={{ '--curseur': theme.fonce } as React.CSSProperties}>
       <Link href={href ?? `/carnets/${product.slug}`} className={styles.link}>
         <div className={styles.visual} style={{ '--fond': theme.bg } as React.CSSProperties}>
           {product.slug === 'la-collection' ? (

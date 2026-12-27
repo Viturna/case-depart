@@ -25,6 +25,9 @@
   --ton: var(--blanc);
   --ton-encre: var(--rouge);
 
+  /* Curseur-œil et aperçus : remplacé par la couleur du carnet */
+  --curseur: var(--rouge);
+
   /* Thèmes : fond + encre posée dessus */
   --theme-halloween: var(--peche);
   --theme-halloween-ink: var(--peche-encre);

@@ -38,6 +38,8 @@ export default function CustomCursor() {
 
     const onOver = (e: MouseEvent) => {
       const interactive = (e.target as HTMLElement).closest(INTERACTIVE_SELECTOR);
+      // L'œil prend la couleur du carnet survolé (--curseur, héritée du parent le plus proche).
+      rootRef.current?.style.setProperty('--curseur', getComputedStyle(e.target as Element).getPropertyValue('--curseur'));
       // Sur une grille, l'œil se décale pour ne pas cacher le chiffre.
       const grille = Boolean((e.target as HTMLElement).closest('[data-cursor="grille"]'));
       rootRef.current?.classList.toggle(styles.grille, grille);

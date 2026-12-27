@@ -87,7 +87,7 @@ function PageMock({ id, product }: { id: PageId; product: ProductItem }) {
     );
   }
   return (
-    <div className={styles.sheet} style={{ color: product.theme === 'saint-valentin' ? theme.bg : theme.ink }}>
+    <div className={styles.sheet} style={{ color: theme.fonce }}>
       <div className={`label ${styles.sheetHead}`}>
         <span>{theme.label}</span>
         <span>{id === 'grille' ? 'Sprint ››' : id === 'ravito' ? 'Ravitaillement' : 'Corrections'}</span>
@@ -140,7 +140,7 @@ export default function ProductDetailClient({ product, allProducts }: ProductDet
     <>
       <Header />
 
-      <main>
+      <main style={{ '--curseur': theme.fonce } as React.CSSProperties}>
         <nav className={`container label ${styles.crumbs}`} aria-label="Fil d'Ariane">
           <Link href="/carnets">Carnets</Link>
           <span aria-hidden="true">/</span>

@@ -22,13 +22,14 @@
 
 .socket {
   fill: var(--blanc);
-  stroke: var(--rouge);
+  stroke: var(--curseur);
   stroke-width: 1.5;
+  transition: stroke var(--dur-fast) var(--ease);
 }
 
 .iris {
-  fill: var(--rouge);
-  will-change: transform;
+  fill: var(--curseur);
+  transition: fill var(--dur-fast) var(--ease);
 }
 
 .pupil {
@@ -52,7 +53,7 @@
   font-size: 12px;
   font-weight: var(--weight-medium);
   border-radius: var(--radius-pill);
-  color: var(--rouge);
+  color: var(--curseur);
   background: var(--blanc);
   padding: 2px 6px;
   white-space: nowrap;

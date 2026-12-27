@@ -13,6 +13,7 @@ import Split from '@/components/Split';
 import ScrollText from '@/components/ScrollText';
 import OrderSuccessBanner from '@/components/OrderSuccessBanner';
 import type { ProductItem } from '@/components/Card';
+import { getTheme } from '@/lib/themes';
 import productsData from '@/data/products.json';
 import styles from './page.module.css';
 
@@ -177,7 +178,7 @@ export default function HomePage() {
                     <ul className={styles.menuList}>
                       {g.slugs.map(bySlug).map((p) => (
                         <li key={p.slug}>
-                          <Link href={`/carnets/${p.slug}`} className={styles.menuRow}>
+                          <Link href={`/carnets/${p.slug}`} className={styles.menuRow} style={{ '--curseur': getTheme(p.theme).fonce } as React.CSSProperties}>
                             <span className={styles.menuName}>{p.nom}</span>
                             <span className={styles.menuSpec}>{p.grilles} · {p.format}</span>
                             <span className={`tabular ${styles.menuPrice}`}>
