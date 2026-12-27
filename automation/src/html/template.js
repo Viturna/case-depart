@@ -203,8 +203,8 @@ cite{display:block;margin-top:calc(1*var(--u));font-size:calc(11.5*var(--t));fon
   .page,.sheet{margin:0 auto 8mm}
 }
 @media print{
-  .page,.sheet{break-after:page}
-  .page:last-child,.sheet:last-child,.slot .page{break-after:auto}
+  /* Entre deux pages seulement : un élément ajouté en fin de document par PDFShift ne crée pas de page vide. */
+  .page + .page,.sheet + .sheet{break-before:page}
 }
 .slot .page{margin:0}
 `;
