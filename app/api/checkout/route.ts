@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import productsData from '@/data/products.json';
+import { produitsNonLivrables } from '@/lib/carnetDelivery';
 
 interface CartItem {
   slug: string;
@@ -28,8 +29,17 @@ export async function POST(req: Request) {
       const produit = productsData.find((p) => p.slug === i?.slug && p.disponibilite === 'dispo');
       return produit ? [{ slug: produit.slug, title: produit.nom, price: produit.prix }] : [];
     });
-    if (items.length !== panier.length) {
-      return NextResponse.json({ error: 'Un carnet de ton panier n’est plus disponible. Retire-le puis réessaie.' }, { status: 400 });
+    const refuses = panier.filter((i) => !items.some((v) => v.slug === i?.slug)).map((i) => i?.slug);
+    // Le catalogue annonce, la base décide : on ne vend que des carnets dont les PDF sont publiés.
+    try {
+      if (refuses.length === 0) refuses.push(...(await produitsNonLivrables(items.map((i) => i.slug))));
+    } catch (err) {
+      console.error('Checkout, disponibilité :', err);
+      return NextResponse.json({ error: 'Le paiement est indisponible pour le moment. Rien n’a été débité.' }, { status: 503 });
+    }
+    if (refuses.length > 0) {
+      const noms = refuses.map((slug) => productsData.find((p) => p.slug === slug)?.nom ?? 'un article inconnu').join(', ');
+      return NextResponse.json({ error: `Pas encore disponible : ${noms}. Retire-le du panier puis réessaie.` }, { status: 400 });
     }
 
     const secretKey = process.env.STRIPE_SECRET_KEY;

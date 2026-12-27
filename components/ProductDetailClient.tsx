@@ -224,8 +224,8 @@ export default function ProductDetailClient({ product, allProducts }: ProductDet
           <Accordion items={faq} defaultOpenIndex={0} />
         </section>
 
-        {/* La Collection, sauf sur sa propre fiche */}
-        {collection && product.slug !== collection.slug && (
+        {/* La Collection, si elle est en vente et sauf sur sa propre fiche */}
+        {collection?.disponibilite === 'dispo' && product.slug !== collection.slug && (
           <section className="bloc ton-lilas" aria-labelledby="upsell-titre">
             <div className={`container ${styles.upsellInner}`}>
               <div>

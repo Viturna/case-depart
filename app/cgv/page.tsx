@@ -23,8 +23,8 @@ export default function CgvPage() {
       <ul>
         <li><strong>Les carnets</strong> : des fichiers PDF à imprimer, en A4 et en A5 livret. Rien n’est envoyé par la poste. Leurs grilles et leurs jeux se jouent aussi en ligne, avec un compte à l’adresse de la commande, tant que le jeu en ligne est proposé.</li>
         <li>
-          <strong>La Collection</strong> : les carnets déjà sortis, tout de suite. Les autres s’ajoutent à ta commande à
-          leur sortie, à la date indiquée sur leur fiche.
+          <strong>La Collection</strong> : en vente quand tous ses carnets sont sortis. Si tu l’as achetée avant, les
+          carnets suivants s’ajoutent à ta commande à leur sortie, à la date indiquée sur leur fiche.
         </li>
         <li>
           <strong>Le Pass Podium</strong> : les parties en ligne illimitées sur ton compte, en un seul paiement, sans

@@ -70,6 +70,15 @@ async function telechargementsDe(carnets: string[]): Promise<Telechargement[]> {
   return resultats.filter((r) => r.liens.length > 0);
 }
 
+/** Produits dont au moins un carnet n'a pas ses PDF publiés. Lève une erreur si la base ne répond pas : dans le doute, on ne vend pas. */
+export async function produitsNonLivrables(produits: string[]): Promise<string[]> {
+  const res = await supabaseRest(`/rest/v1/carnets?slug=in.(${carnetsDe(produits).map(encodeURIComponent).join(',')})&statut=eq.pret&select=slug,pdf_paths`);
+  if (!res?.ok) throw new Error('Carnets publiés illisibles');
+  const rows: { slug: string; pdf_paths: Record<string, string> | null }[] = await res.json();
+  const prets = rows.filter((r) => FORMATS.every(({ cle }) => r.pdf_paths?.[cle])).map((r) => r.slug);
+  return produits.filter((p) => { const c = carnetsDe([p]); return c.length === 0 || c.some((slug) => !prets.includes(slug)); });
+}
+
 export const telechargementsProduits = (produits: string[]) => telechargementsDe(carnetsDe(produits));
 
 const HEURE = 60 * 60 * 1000;
