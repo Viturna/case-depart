@@ -151,7 +151,7 @@ export default function ThemesCarousel() {
             </div>
 
             <div className={styles.statusRow}>
-              <span style={{ color: theme.statutBrique ? 'var(--brique)' : 'var(--sapin)' }}>
+              <span style={{ color: theme.statutBrique ? 'var(--rouge)' : 'var(--rouge)' }}>
                 {theme.statut}
               </span>
               <span>VOIR LE CARNET →</span>

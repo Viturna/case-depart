@@ -1,16 +1,22 @@
 import type { Metadata } from 'next';
-import { Anton } from 'next/font/google';
+import { Anton, Bricolage_Grotesque } from 'next/font/google';
 import '@/styles/globals.css';
 import { CartProvider } from '@/context/CartContext';
 import CartDrawer from '@/components/CartDrawer';
 import Reveal from '@/components/Reveal';
-import Preloader from '@/components/Preloader';
+import { DoodleFiltre } from '@/components/Doodle';
 import CustomCursor from '@/components/CustomCursor';
 
 const anton = Anton({
   subsets: ['latin'],
   weight: '400',
   variable: '--font-anton',
+  display: 'swap',
+});
+
+const bricolage = Bricolage_Grotesque({
+  subsets: ['latin'],
+  variable: '--font-bricolage',
   display: 'swap',
 });
 
@@ -30,7 +36,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport = {
-  themeColor: '#041735',
+  themeColor: '#FFFFFF',
 };
 
 export default function RootLayout({
@@ -39,25 +45,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="fr" className={anton.variable} suppressHydrationWarning>
+    <html lang="fr" className={`${anton.variable} ${bricolage.variable}`} suppressHydrationWarning>
       <head>
-        {/* Avant le premier rendu : active les animations sauf en mouvement réduit,
-            et saute le preloader s'il a déjà été vu dans la session. */}
+        {/* Avant le premier rendu : active les animations sauf en mouvement réduit. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(h){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;h.classList.add('js-anim');try{if(sessionStorage.getItem('cd-pre'))h.classList.add('no-pre')}catch(e){}})(document.documentElement)`,
+            __html: `if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('js-anim')`,
           }}
-        />
-        {/* BDO Grotesk absente de next/font en v14 : chargée depuis Google Fonts */}
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=BDO+Grotesk:wght@400;500&display=swap"
         />
       </head>
       <body>
-        <Preloader />
+        <DoodleFiltre />
         <CustomCursor />
         <CartProvider>
           {children}

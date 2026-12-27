@@ -26,7 +26,7 @@ export default function Button({
 
   if (href) {
     return (
-      <Link href={href} className={combinedClasses} aria-disabled={disabled}>
+      <Link href={href} className={combinedClasses} aria-disabled={disabled} onClick={props.onClick as unknown as React.MouseEventHandler<HTMLAnchorElement>}>
         {children}
       </Link>
     );

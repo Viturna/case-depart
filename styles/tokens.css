@@ -1,50 +1,67 @@
-/* Tokens Case Départ — voir design.md. Seule source de valeurs du site. */
+/* Tokens Case Départ, voir design.md. Seule source de valeurs du site. */
 :root {
-  /* Marque */
+  /* Marque : le rose et le rouge viennent des couvertures imprimées */
   --blanc: #FFFFFF;
-  --noir: #161616;
-  --nuit: #041735;
-  --dore: #E8D48A;
-  --gris: #EFEFEF;
-  --gris-texte: #6B6B6B;
-  --erreur: #B42318;
+  --encre: #35060F;
+  --encre-douce: #7A4A56;
+  --rouge: #A30F1E;
+  --rose: #FFB9F0;
+  --voile: #FFEDFB;
+  --erreur: #C2330A;
+
+  /* Tons : un fond pastel et une encre foncée de la même famille */
+  --peche: #FFC48C;
+  --peche-encre: #7A2A00;
+  --citron: #FFE45C;
+  --citron-encre: #5A3300;
+  --menthe: #A9ECCB;
+  --menthe-encre: #0B4A33;
+  --ciel: #B4DCFF;
+  --ciel-encre: #143A94;
+  --lilas: #D8C8FF;
+  --lilas-encre: #44208C;
+
+  /* Ton courant : remplacé par les classes .ton-* (globals.css) */
+  --ton: var(--blanc);
+  --ton-encre: var(--rouge);
 
   /* Thèmes : fond + encre posée dessus */
-  --theme-halloween: #E8631C;
-  --theme-halloween-ink: var(--noir);
-  --theme-muertos: #6A2C8A;
-  --theme-muertos-ink: var(--blanc);
-  --theme-noel: #1F6B45;
-  --theme-noel-ink: var(--blanc);
-  --theme-valentin: #A3134F;
-  --theme-valentin-ink: var(--blanc);
-  --theme-paques: #9BD17E;
-  --theme-paques-ink: var(--noir);
-  --theme-multi: var(--gris);
-  --theme-multi-ink: var(--nuit);
+  --theme-halloween: var(--peche);
+  --theme-halloween-ink: var(--peche-encre);
+  --theme-muertos: var(--menthe);
+  --theme-muertos-ink: var(--menthe-encre);
+  --theme-noel: var(--rose);
+  --theme-noel-ink: var(--rouge);
+  --theme-valentin: #C4123A;
+  --theme-valentin-ink: #FFDDF0;
+  --theme-paques: var(--citron);
+  --theme-paques-ink: #2C5A12;
+  --theme-musique: var(--ciel);
+  --theme-musique-ink: var(--ciel-encre);
+  --theme-multi: var(--lilas);
+  --theme-multi-ink: var(--lilas-encre);
 
   /* Typo */
   --font-title: var(--font-anton), 'Anton', 'Impact', sans-serif;
-  --font-body: 'BDO Grotesk', system-ui, sans-serif;
-  --fs-display: clamp(3.5rem, 15vw, 15rem);
+  --font-body: var(--font-bricolage), system-ui, sans-serif;
   --wordmark-ratio: 4.75;
-  --fs-h1: clamp(4rem, 16vw, 14rem);
-  --fs-h2: clamp(2.75rem, 7vw, 6.5rem);
-  --fs-cover: clamp(1.5rem, 4vw, 2.75rem);
-  --fs-h3: clamp(1.5rem, 2.4vw, 2rem);
-  --fs-statement: clamp(1.5rem, 4vw, 3.25rem);
+  --fs-hero: clamp(3.5rem, min(9.6vw, 17svh), 10rem);
+  --fs-h1: clamp(3.5rem, 11vw, 10rem);
+  --fs-h2: clamp(2.5rem, 5.6vw, 5.25rem);
+  --fs-h3: clamp(1.375rem, 2vw, 1.75rem);
+  --fs-statement: clamp(1.625rem, 4vw, 3.25rem);
   --fs-cell: clamp(1.25rem, 4.5vw, 1.75rem);
-  --fs-body: 1rem;
-  --fs-small: 0.875rem;
-  --fs-label: 0.75rem;
-  --lh-tight: 1.05;
+  --fs-lead: clamp(1.125rem, 1.4vw, 1.3125rem);
+  --fs-body: 1.0625rem;
+  --fs-small: 0.9375rem;
+  --fs-label: 0.875rem;
+  --lh-tight: 1.2;
   --lh-body: 1.5;
   --lh-snug: 1.15;
   --tracking-statement: -0.02em;
   --tracking-title: -0.01em;
-  --tracking-label: 0.08em;
   --weight-regular: 400;
-  --weight-medium: 500;
+  --weight-medium: 600;
   --weight-title: 400;
 
   /* Espaces (base 8px) */
@@ -58,59 +75,55 @@
   --space-8: 64px;
   --space-9: 96px;
   --space-10: 160px;
-  --gutter: var(--space-4);
+  --bord: var(--space-2);
+  --gutter: var(--space-5);
   --section-y: var(--space-8);
   --container: 1440px;
   --measure-wide: 960px;
   --board: 560px;
-  --header-h: 56px;
-  --control-s: 36px;
-  --control-m: 44px;
-  --control-l: 52px;
+  --header-h: 64px;
+  --control-s: 40px;
+  --control-m: 48px;
+  --control-l: 56px;
 
-  /* Filets, rayons */
-  --line: 1px solid var(--noir);
-  --line-soft: 1px solid var(--gris);
-  --line-strong: 2px solid var(--noir);
-  --radius-0: 0;
-  --radius-s: 2px;
+  /* Traits et rayons : le rayon des blocs reprend celui de la grille des couvertures */
+  --trait: 1.5px;
+  --line: var(--trait) solid currentColor;
+  --line-soft: var(--trait) solid var(--voile);
+  --line-strong: 3px solid currentColor;
+  --radius-s: 12px;
+  --radius-m: 20px;
+  --radius-l: 32px;
+  --radius-pill: 999px;
   --radius-full: 50%;
-  --focus: 2px solid var(--nuit);
-  --focus-offset: 2px;
+  --focus: 3px solid currentColor;
+  --focus-offset: 3px;
 
   /* Mouvement */
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --ease-out: cubic-bezier(0.76, 0, 0.24, 1);
-  --dur-split: 900ms;
-  --dur-curtain: 900ms;
-  --stagger: 28ms;
-  --dim: 0.2;
-  --dur-fast: 160ms;
+  --ease-rebond: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-split: 800ms;
+  --stagger: 22ms;
+  --dim: 0.22;
+  --dur-fast: 180ms;
   --dur-base: 600ms;
   --dur-marquee: 40s;
-  --reveal-shift: 8px;
+  --reveal-shift: 16px;
 
-  /* shortcut: alias de l'ancienne DA, gardés tant que catalogue et fiche
-     produit ne sont pas refaits. À supprimer après la page 3. */
-  --sable: var(--blanc);
-  --rose: var(--dore);
-  --vert: var(--nuit);
-  --sapin: var(--nuit);
-  --brique: var(--nuit);
-  --border-1: 1px solid var(--nuit);
-  --border-2: 2px solid var(--nuit);
-  --border-sable-1: 1px solid var(--blanc);
-  --border-sable-2: 2px solid var(--blanc);
-  --radius-base: 0;
-  --radius-round: 50%;
-  --container-max: var(--container);
-  --font-mono: var(--font-body);
+  /* shortcut: alias pour les anciens composants inutilisés (Card, Cover, Badge…), à supprimer avec eux. */
+  --border-1: var(--line);
+  --border-2: var(--line-strong);
+  --border-blanc-1: 1px solid var(--blanc);
+  --border-blanc-2: 2px solid var(--blanc);
+  --radius-base: var(--radius-s);
+  --radius-round: var(--radius-full);
 }
 
 @media (min-width: 768px) {
-  :root { --gutter: var(--space-5); --section-y: var(--space-8); --header-h: 64px; }
+  :root { --bord: var(--space-3); --gutter: var(--space-6); --header-h: 76px; }
 }
 
-@media (min-width: 1440px) {
-  :root { --gutter: var(--space-7); --section-y: var(--space-9); }
+@media (min-width: 1200px) {
+  :root { --gutter: var(--space-7); --section-y: var(--space-9); --radius-l: 48px; }
 }

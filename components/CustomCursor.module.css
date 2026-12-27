@@ -22,12 +22,12 @@
 
 .socket {
   fill: var(--blanc);
-  stroke: var(--nuit);
+  stroke: var(--rouge);
   stroke-width: 1.5;
 }
 
 .iris {
-  fill: var(--nuit);
+  fill: var(--rouge);
   will-change: transform;
 }
 
@@ -48,12 +48,12 @@
   left: 100%;
   margin-left: 6px;
   opacity: 0;
-  font-family: var(--font-mono);
-  font-size: 9px;
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
-  color: var(--nuit);
-  background: var(--dore);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: var(--weight-medium);
+  border-radius: var(--radius-pill);
+  color: var(--rouge);
+  background: var(--blanc);
   padding: 2px 6px;
   white-space: nowrap;
   transition: opacity var(--dur-fast) var(--ease);
@@ -61,4 +61,8 @@
 
 .cursor.active .label {
   opacity: 1;
+}
+
+.cursor.grille .eye {
+  transform: translate(24px, 22px) scale(0.75);
 }

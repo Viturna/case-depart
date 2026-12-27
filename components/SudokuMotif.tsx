@@ -19,8 +19,8 @@ export default function SudokuMotif({
   className = '',
   numbers,
 }: SudokuMotifProps) {
-  const strokeColor = themeColor === 'sable' ? 'var(--sable)' : 'var(--sapin)';
-  const fillColor = themeColor === 'sable' ? 'var(--sable)' : 'var(--sapin)';
+  const strokeColor = themeColor === 'sable' ? 'var(--blanc)' : 'var(--rouge)';
+  const fillColor = themeColor === 'sable' ? 'var(--blanc)' : 'var(--rouge)';
 
   // Cells index 0 to 8:
   // 0 1 2
@@ -83,8 +83,8 @@ export default function SudokuMotif({
               x={x}
               y={y}
               textAnchor="middle"
-              fill={isTopLeft ? (themeColor === 'sable' ? 'var(--sapin)' : 'var(--sable)') : strokeColor}
-              fontFamily="var(--font-mono)"
+              fill={isTopLeft ? (themeColor === 'sable' ? 'var(--rouge)' : 'var(--blanc)') : strokeColor}
+              fontFamily="var(--font-body)"
               fontSize="7"
               fontWeight="600"
             >

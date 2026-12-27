@@ -3,9 +3,8 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
-import Bandeau from '@/components/Bandeau';
 import Button from '@/components/Button';
-import Tag from '@/components/Tag';
+import Doodle from '@/components/Doodle';
 import Split from '@/components/Split';
 import ProductCard from '@/components/ProductCard';
 import type { ProductItem } from '@/components/Card';
@@ -125,18 +124,16 @@ export default function CataloguePage() {
       <Header />
 
       <main>
-        <section className={`container ${styles.intro}`} aria-labelledby="catalogue-titre">
-          <Tag>Catalogue</Tag>
-          <Split as="h1" id="catalogue-titre" trigger="load" className={`title ${styles.h1}`} lines={['Tous les carnets']} />
-          <div className={styles.introFoot}>
+        <section className="bloc ton-peche" aria-labelledby="catalogue-titre">
+          <Doodle nom="sorciere" className={styles.dessinA} />
+          <Doodle nom="lune" className={styles.dessinB} />
+          <div className={`container ${styles.intro}`}>
+            <Split as="h1" id="catalogue-titre" trigger="load" className={`title ${styles.h1}`} lines={['Tous les', 'carnets']} />
             <p className={styles.introText}>
               Un thème par fête, trois allures, des corrections pour les jours sans. À imprimer en PDF ou à jouer en ligne.
             </p>
-            <p className="label muted tabular">{items.length} références</p>
           </div>
         </section>
-
-        <Bandeau />
 
         <div className={styles.filters} role="search" aria-label="Filtrer les carnets">
           <div className={`container ${styles.filtersInner}`}>
@@ -180,11 +177,10 @@ export default function CataloguePage() {
           )}
         </section>
 
-        <section className={styles.quiz} aria-labelledby="quiz-titre">
+        <section className="bloc ton-menthe" aria-labelledby="quiz-titre">
           <div className={`container ${styles.quizInner}`}>
             <div className={styles.quizIntro}>
-              <Tag>Trouve ton allure</Tag>
-              <Split as="h2" id="quiz-titre" className={`title ${styles.h2}`} lines={['Tu cours à quelle vitesse ?']} />
+              <Split as="h2" id="quiz-titre" className={`title ${styles.h2}`} lines={['Tu cours à', 'quelle vitesse ?']} />
               <p className="muted">Une question, une réponse honnête. On te dit par où attaquer.</p>
             </div>
             <div>

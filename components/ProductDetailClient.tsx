@@ -5,7 +5,8 @@ import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import Button from '@/components/Button';
-import Tag from '@/components/Tag';
+import Doodle, { type DoodleName } from '@/components/Doodle';
+import ThemeCover from '@/components/ThemeCover';
 import Split from '@/components/Split';
 import Accordion from '@/components/Accordion';
 import GridPattern from '@/components/GridPattern';
@@ -19,8 +20,6 @@ interface ProductDetailClientProps {
   product: ProductItem;
   allProducts: ProductItem[];
 }
-
-const GIFT_EXTRA = 2;
 
 const pages = [
   { id: 'couv', label: 'Couverture', legende: 'La couverture, imprimable en A4 et en A5.' },
@@ -43,31 +42,17 @@ const parcours = [
 ];
 
 const avantages = [
-  { titre: 'Imprime chez toi', texte: 'PDF reçu tout de suite, en A4 ou en A5 livret.', icon: 'print' },
-  { titre: 'Noir et blanc OK', texte: 'Grilles pensées pour ménager ton encre.', icon: 'ink' },
-  { titre: 'Trois allures', texte: 'De l’Échauffement au Marathon, sans sauter d’étape.', icon: 'levels' },
-  { titre: 'En ligne aussi', texte: 'Rejoue les grilles au chrono sur le site.', icon: 'clock' },
+  { titre: 'Imprime chez toi', texte: 'PDF reçu tout de suite, en A4 ou en A5 livret.', icon: 'crayon' },
+  { titre: 'Noir et blanc OK', texte: 'Grilles pensées pour ménager ton encre.', icon: 'gomme' },
+  { titre: 'Trois allures', texte: 'De l’Échauffement au Marathon, sans sauter d’étape.', icon: 'tasse' },
+  { titre: 'En ligne aussi', texte: 'Rejoue les grilles au chrono sur le site.', icon: 'chrono' },
 ] as const;
 
 const faq = [
   { question: 'Je reçois quoi exactement ?', answer: 'Un lien de téléchargement avec deux PDF : la version A4 pleine page et la version A5 livret à plier.' },
-  { question: 'Comment marche la version à offrir ?', answer: 'Pour 2 € de plus, le prénom de la personne apparaît sur la couverture, avec une carte cadeau à imprimer.' },
   { question: 'Ça s’imprime bien en noir et blanc ?', answer: 'Oui. Grilles et chiffres sont tracés en contraste franc, lisibles sur n’importe quelle imprimante de bureau.' },
   { question: 'Je débute, c’est pour moi ?', answer: 'Oui. Le carnet commence par les règles et 10 grilles d’Échauffement avant d’accélérer.' },
 ];
-
-// Icônes au trait, 1.5px, couleur du texte
-function Icon({ name }: { name: (typeof avantages)[number]['icon'] }) {
-  const common = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.5, vectorEffect: 'non-scaling-stroke' as const };
-  return (
-    <svg className={styles.icon} viewBox="0 0 32 32" aria-hidden="true">
-      {name === 'print' && (<><rect x="8" y="4" width="16" height="8" {...common} /><rect x="4" y="12" width="24" height="10" {...common} /><rect x="8" y="18" width="16" height="10" {...common} /></>)}
-      {name === 'ink' && (<><path d="M16 4 L24 17 A8 8 0 1 1 8 17 Z" {...common} /><path d="M12 19 A4 4 0 0 0 16 23" {...common} /></>)}
-      {name === 'levels' && (<><path d="M5 10 L11 16 L5 22" {...common} /><path d="M13 10 L19 16 L13 22" {...common} /><path d="M21 10 L27 16 L21 22" {...common} /></>)}
-      {name === 'clock' && (<><circle cx="16" cy="18" r="10" {...common} /><path d="M16 12 V18 L20 20" {...common} /><path d="M13 4 H19" {...common} /></>)}
-    </svg>
-  );
-}
 
 // Vraies pages extraites du PDF final (pas des mockups) — seulement pour les
 // thèmes qui en ont (automation/case-depart-template-*.html).
@@ -86,40 +71,29 @@ const REAL_PAGES: Record<string, Record<PageId, string>> = {
   },
 };
 
+const RAVITO: Record<string, DoodleName> = { noel: 'boule', 'saint-valentin': 'coeur', paques: 'oeuf', 'fete-musique': 'note' };
+
 // Aperçu d'une page du carnet
 function PageMock({ id, product }: { id: PageId; product: ProductItem }) {
   const theme = getTheme(product.theme);
+  if (id === 'couv') return <ThemeCover product={product} className={styles.couverture} />;
   const realPage = REAL_PAGES[product.slug]?.[id];
   if (realPage) {
     return (
-      <div className={`${styles.sheet} ${id === 'couv' ? styles.cover : ''}`}>
+      <div className={styles.sheet}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={realPage} alt={pages.find((p) => p.id === id)!.label + ' du ' + product.nom} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-      </div>
-    );
-  }
-  if (id === 'couv') {
-    return (
-      <div className={`${styles.sheet} ${styles.cover}`} style={{ background: theme.bg, color: theme.ink }}>
-        <GridPattern className={styles.coverGrid} />
-        <span className="label">Case Départ</span>
-        <span className={`title ${styles.coverTitle}`}>{theme.label}</span>
-        <span className={`label ${styles.coverMeta}`}>{product.grilles}</span>
+        <img src={realPage} alt={pages.find((p) => p.id === id)!.label + ' du ' + product.nom} />
       </div>
     );
   }
   return (
-    <div className={styles.sheet}>
-      <div className={`label ${styles.sheetHead}`} style={{ borderColor: theme.bg }}>
+    <div className={styles.sheet} style={{ color: product.theme === 'saint-valentin' ? theme.bg : theme.ink }}>
+      <div className={`label ${styles.sheetHead}`}>
         <span>{theme.label}</span>
         <span>{id === 'grille' ? 'Sprint ››' : id === 'ravito' ? 'Ravitaillement' : 'Corrections'}</span>
       </div>
-      {id === 'grille' && (<><GridPattern className={styles.sheetGrid} /><span className="label muted">Chrono : __ : __</span></>)}
-      {id === 'ravito' && (
-        <div className={styles.ravito} style={{ color: theme.bg }} aria-hidden="true">
-          {Array.from({ length: 9 }, (_, i) => <span key={i} />)}
-        </div>
-      )}
+      {id === 'grille' && (<><GridPattern className={styles.sheetGrid} /><span className="label">Chrono : __ : __</span></>)}
+      {id === 'ravito' && <Doodle nom={RAVITO[product.theme] ?? 'tasse'} className={styles.ravito} />}
       {id === 'corrections' && (
         <div className={styles.miniGrids}>
           {Array.from({ length: 4 }, (_, i) => <GridPattern key={i} className={styles.miniGrid} />)}
@@ -133,14 +107,11 @@ export default function ProductDetailClient({ product, allProducts }: ProductDet
   const { addItem } = useCart();
   const [page, setPage] = useState<PageId>('couv');
   const [format, setFormat] = useState<'A4' | 'A5 livret'>('A4');
-  const [isGift, setIsGift] = useState(false);
-  const [recipientName, setRecipientName] = useState('');
 
   const theme = getTheme(product.theme);
   const soon = product.disponibilite === 'bientot';
   const free = product.prix === 0;
-  const price = isGift ? product.prix + GIFT_EXTRA : product.prix;
-  const priceLabel = free && !isGift ? 'Gratuit' : price.toFixed(2).replace('.', ',') + ' €';
+  const priceLabel = free ? 'Gratuit' : product.prix.toFixed(2).replace('.', ',') + ' €';
   const specs = ['PDF', product.grilles, product.format, product.pages, 'Corrections incluses'].filter(Boolean);
   const current = pages.find((p) => p.id === page)!;
 
@@ -149,9 +120,9 @@ export default function ProductDetailClient({ product, allProducts }: ProductDet
       slug: product.slug,
       nom: product.nom,
       format,
-      isGift,
-      recipientName: isGift ? recipientName : undefined,
-      prix: price,
+      // Version à offrir retirée de la vente : la livraison n'envoie que le PDF standard (lib/carnetDelivery.ts).
+      isGift: false,
+      prix: product.prix,
       prixAffiche: priceLabel,
       theme: product.theme,
     });
@@ -179,8 +150,8 @@ export default function ProductDetailClient({ product, allProducts }: ProductDet
         {/* Achat : visuel à gauche, infos à droite */}
         <section className={`container ${styles.buy}`} aria-labelledby="produit-titre">
           <div className={styles.gallery}>
-            <div className={styles.stage}>
-              <PageMock id={page} product={product} />
+            <div className={styles.stage} style={{ '--fond': theme.bg } as React.CSSProperties}>
+              <div key={page} className={styles.page}><PageMock id={page} product={product} /></div>
             </div>
             <div className={styles.thumbs} role="group" aria-label="Pages du carnet">
               {pages.map((p) => (
@@ -193,7 +164,6 @@ export default function ProductDetailClient({ product, allProducts }: ProductDet
           </div>
 
           <div className={styles.info}>
-            <Tag>{theme.label}</Tag>
             <Split as="h1" id="produit-titre" trigger="load" className={`title ${styles.h1}`} lines={[product.nom]} />
             <p className={styles.desc}>{product.description}</p>
 
@@ -216,27 +186,6 @@ export default function ProductDetailClient({ product, allProducts }: ProductDet
                   </div>
                 </fieldset>
 
-                {!free && (
-                  <div className={styles.field}>
-                    <label className={styles.check}>
-                      <input type="checkbox" checked={isGift} onChange={(e) => setIsGift(e.target.checked)} />
-                      Version à offrir (+2,00 €)
-                    </label>
-                    {isGift && (
-                      <>
-                        <label htmlFor="gift-name" className="sr-only">Prénom de la personne</label>
-                        <input
-                          id="gift-name"
-                          type="text"
-                          placeholder="Prénom de la personne"
-                          value={recipientName}
-                          onChange={(e) => setRecipientName(e.target.value)}
-                          className={styles.input}
-                        />
-                      </>
-                    )}
-                  </div>
-                )}
               </>
             )}
 
@@ -253,11 +202,11 @@ export default function ProductDetailClient({ product, allProducts }: ProductDet
         </section>
 
         {/* Avantages */}
-        <section className={styles.perks} aria-label="Les avantages du carnet">
+        <section className="bloc ton-menthe" aria-label="Les avantages du carnet">
           <ul className={`container ${styles.perksList}`}>
             {avantages.map((a) => (
               <li key={a.titre} className={styles.perk} data-reveal>
-                <Icon name={a.icon} />
+                <Doodle nom={a.icon} className={styles.icon} />
                 <h2 className={styles.perkTitle}>{a.titre}</h2>
                 <p className={`muted ${styles.perkText}`}>{a.texte}</p>
               </li>
@@ -268,7 +217,6 @@ export default function ProductDetailClient({ product, allProducts }: ProductDet
         {/* Aperçu des pages + parcours */}
         <section className={`container ${styles.section}`} aria-labelledby="apercu-titre">
           <div className={styles.head}>
-            <Tag>Aperçu</Tag>
             <Split as="h2" id="apercu-titre" className={`title ${styles.h2}`} lines={['Ce qu’il y a dedans']} />
           </div>
           <div className={styles.previews}>
@@ -280,9 +228,8 @@ export default function ProductDetailClient({ product, allProducts }: ProductDet
             ))}
           </div>
           <ol className={styles.parcours}>
-            {parcours.map((e, i) => (
+            {parcours.map((e) => (
               <li key={e.titre} className={styles.etape}>
-                <span className="label muted tabular">{String(i + 1).padStart(2, '0')}</span>
                 <span className={styles.etapeTitre}>{e.titre}</span>
                 <span className={`muted ${styles.etapeDesc}`}>{e.desc}</span>
                 <span className={`label tabular ${styles.etapePage}`}>{e.p}</span>
@@ -294,7 +241,6 @@ export default function ProductDetailClient({ product, allProducts }: ProductDet
         {/* FAQ */}
         <section className={`container ${styles.section} ${styles.faq}`} aria-labelledby="faq-titre">
           <div className={styles.head}>
-            <Tag>FAQ</Tag>
             <Split as="h2" id="faq-titre" className={`title ${styles.h2}`} lines={['Avant de partir']} />
           </div>
           <Accordion items={faq} defaultOpenIndex={0} />
@@ -302,11 +248,10 @@ export default function ProductDetailClient({ product, allProducts }: ProductDet
 
         {/* La Collection, sauf sur sa propre fiche */}
         {collection && product.slug !== collection.slug && (
-          <section className={styles.upsell} aria-labelledby="upsell-titre">
+          <section className="bloc ton-lilas" aria-labelledby="upsell-titre">
             <div className={`container ${styles.upsellInner}`}>
               <div>
-                <Tag>Passe la seconde</Tag>
-                <Split as="h2" id="upsell-titre" className={`title ${styles.h2}`} lines={['Toute la saison d’un coup']} />
+                <Split as="h2" id="upsell-titre" className={`title ${styles.h2}`} lines={['Toute la saison', 'd’un coup']} />
                 <p className={styles.upsellText}>{collection.description}</p>
               </div>
               <div className={styles.upsellBuy}>
@@ -323,7 +268,6 @@ export default function ProductDetailClient({ product, allProducts }: ProductDet
         {/* Carnets similaires */}
         <section className={`container ${styles.section}`} aria-labelledby="similaires-titre">
           <div className={styles.head}>
-            <Tag>Dans la même course</Tag>
             <Split as="h2" id="similaires-titre" className={`title ${styles.h2}`} lines={['Carnets similaires']} />
           </div>
           <div className={styles.related}>

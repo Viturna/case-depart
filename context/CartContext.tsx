@@ -36,7 +36,8 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     try {
       const saved = localStorage.getItem('cd_cart');
       if (saved) {
-        setItems(JSON.parse(saved));
+        // Version à offrir retirée de la vente : on l'enlève des paniers déjà enregistrés.
+        setItems((JSON.parse(saved) as CartItem[]).filter((i) => !i.isGift));
       }
     } catch {
       // ignore

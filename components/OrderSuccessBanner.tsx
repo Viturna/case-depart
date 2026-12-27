@@ -34,19 +34,20 @@ export default function OrderSuccessBanner() {
       role="alert"
       style={{
         backgroundColor: 'var(--rose)',
-        borderBottom: 'var(--border-1)',
+        margin: 'var(--bord)',
+        borderRadius: 'var(--radius-l)',
         padding: '16px 24px',
-        color: 'var(--sapin)',
+        color: 'var(--rouge)',
         textAlign: 'center',
         position: 'relative',
         zIndex: 100,
       }}
     >
       <div style={{ maxWidth: '1000px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '6px', alignItems: 'center' }}>
-        <div style={{ fontFamily: 'var(--font-mono)', fontSize: '13px', fontWeight: 600, letterSpacing: '0.05em' }}>
-          ■ COMMANDE VALIDÉE & PAIEMENT REÇU !
+        <div style={{ fontFamily: 'var(--font-body)', fontSize: 'var(--fs-lead)', fontWeight: 600 }}>
+          Commande validée, paiement reçu !
         </div>
-        <p style={{ margin: 0, fontSize: '15px', fontFamily: 'var(--font-body)' }}>
+        <p style={{ margin: 0, fontFamily: 'var(--font-body)' }}>
           {emailSentTo ? (
             <>
               Un e-mail de confirmation avec tes liens de téléchargement PDF a été envoyé à <strong>{emailSentTo}</strong>.

@@ -1,41 +1,37 @@
+/* Les couleurs suivent le ton du bloc parent (.ton-*) */
 .button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
-  font-family: var(--font-body);
   font-weight: var(--weight-medium);
-  font-size: var(--fs-small);
-  text-transform: uppercase;
-  letter-spacing: var(--tracking-label);
-  border: var(--line);
-  border-color: var(--nuit);
-  border-radius: var(--radius-0);
-  white-space: nowrap;
-  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
+  font-size: var(--fs-body);
+  line-height: 1.2;
+  text-align: center;
+  border: 2px solid var(--ton-encre);
+  border-radius: var(--radius-pill);
+  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), scale var(--dur-fast) var(--ease);
 }
+.button:active { scale: 0.96; }
 
-.sizeSm { min-height: var(--control-s); padding: 0 var(--space-4); }
+.sizeSm { min-height: var(--control-s); padding: 0 var(--space-4); font-size: var(--fs-small); }
 .sizeMd { min-height: var(--control-m); padding: 0 var(--space-5); }
 .sizeLg { min-height: var(--control-l); padding: 0 var(--space-6); }
 
-.primary { background: var(--nuit); color: var(--blanc); }
-.primary:hover { background: var(--dore); color: var(--nuit); }
+.primary, .dark { background: var(--ton-encre); color: var(--ton); }
+.primary:hover, .dark:hover { background: transparent; color: var(--ton-encre); }
 
-.secondary { background: transparent; color: var(--nuit); }
-.secondary:hover { background: var(--dore); }
+.secondary { background: transparent; color: var(--ton-encre); }
+.secondary:hover { background: var(--ton-encre); color: var(--ton); }
 
-/* Sur fond nuit */
-.dark { background: var(--blanc); color: var(--nuit); border-color: var(--blanc); }
-.dark:hover { background: var(--dore); border-color: var(--dore); }
-.dark:focus-visible { outline-color: var(--dore); }
+.button:focus-visible { outline-color: var(--ton-encre); }
 
 .fullWidth { width: 100%; }
 
 .disabled, .button:disabled {
-  background: var(--gris);
-  color: var(--gris-texte);
-  border-color: var(--gris);
+  background: var(--voile);
+  color: var(--encre-douce);
+  border-color: var(--voile);
   cursor: not-allowed;
   pointer-events: none;
 }

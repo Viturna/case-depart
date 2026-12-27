@@ -5,6 +5,7 @@ import styles from './CartDrawer.module.css';
 import { useCart } from '@/context/CartContext';
 import { createClient } from '@/lib/supabase/client';
 import Button from './Button';
+import Doodle from './Doodle';
 
 export default function CartDrawer() {
   const { items, removeItem, clearCart, cartTotal, isCartOpen, setIsCartOpen } = useCart();
@@ -84,37 +85,39 @@ export default function CartDrawer() {
       />
       <aside className={styles.drawer} aria-label="Panier d'achat">
         <div className={styles.header}>
-          <h2 className={styles.title}>PANIER [{items.length}]</h2>
+          <h2 className={styles.title}>Panier</h2>
           <button
             type="button"
             className={styles.closeBtn}
             onClick={() => setIsCartOpen(false)}
           >
-            [FERMER ✕]
+            Fermer
           </button>
         </div>
 
         <div className={styles.body}>
           {isOrdered ? (
             <div className={styles.checkoutSuccess} role="alert">
-              <h3 className="h" style={{ fontSize: '22px' }}>PAIEMENT SIMULÉ VALIDÉ !</h3>
+              <h3 className={styles.itemName}>Paiement simulé validé !</h3>
               <p style={{ fontFamily: 'var(--font-body)', fontSize: '15px', lineHeight: 1.5, margin: 0 }}>
                 Merci pour ta commande ! Un e-mail contenant tes liens de téléchargement directs en PDF (A4 &amp; A5 livret) a été simulé et expédié à :
               </p>
-              <div style={{ fontFamily: 'var(--font-mono)', fontWeight: 600, fontSize: '14px', wordBreak: 'break-all' }}>
+              <div style={{ fontFamily: 'var(--font-body)', fontWeight: 600, fontSize: '14px', wordBreak: 'break-all' }}>
                 {email}
               </div>
               <p className="m" style={{ fontSize: '11px', marginTop: '8px' }}>
                 Mode démo actif : aucun prélèvement bancaire réel.
               </p>
               <Button size="md" variant="primary" onClick={handleFinish}>
-                FERMER LE PANIER
+                Fermer le panier
               </Button>
             </div>
           ) : items.length === 0 ? (
-            <p className={styles.emptyText}>
-              Ton panier est vide. Choisis un carnet pour prendre le départ !
-            </p>
+            <div className={styles.empty}>
+              <Doodle nom="fantome" className={styles.fantome} />
+              <p>Ton panier est vide. Choisis un carnet pour prendre le départ !</p>
+              <Button href="/carnets" onClick={() => setIsCartOpen(false)}>Voir les carnets</Button>
+            </div>
           ) : (
             items.map((item) => (
               <div key={item.id} className={styles.itemCard}>
@@ -141,7 +144,7 @@ export default function CartDrawer() {
         {!isOrdered && items.length > 0 && (
           <div className={styles.footer}>
             <div className={styles.totalRow}>
-              <span className={styles.totalLabel}>TOTAL À PAYER</span>
+              <span className={styles.totalLabel}>Total à payer</span>
               <span className={styles.totalValue}>{cartTotal.toFixed(2).replace('.', ',')} €</span>
             </div>
 
@@ -152,30 +155,21 @@ export default function CartDrawer() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
-                style={{
-                  height: '48px',
-                  border: 'var(--border-1)',
-                  backgroundColor: 'var(--sable)',
-                  color: 'var(--sapin)',
-                  padding: '0 16px',
-                  fontFamily: 'var(--font-body)',
-                  fontSize: '14px',
-                  outline: 'none',
-                  borderRadius: 0,
-                }}
+                aria-label="Ton e-mail pour recevoir les PDF"
+                className={styles.input}
               />
               {accountEmail && email !== accountEmail && (
-                <div style={{ color: 'var(--sapin)', opacity: 0.8, fontSize: '11px', fontFamily: 'var(--font-mono)' }}>
+                <div style={{ fontSize: 'var(--fs-small)' }}>
                   Autre e-mail que ton compte ({accountEmail}) : la commande n&apos;apparaîtra pas dans ton historique.
                 </div>
               )}
               {errorMessage && (
-                <div style={{ color: 'var(--brique)', fontSize: '13px', fontFamily: 'var(--font-mono)' }}>
+                <div style={{ color: 'var(--erreur)', fontSize: 'var(--fs-small)' }}>
                   {errorMessage}
                 </div>
               )}
               <Button type="submit" size="md" variant="primary" fullWidth disabled={loading}>
-                {loading ? 'REDIRECTION STRIPE...' : 'COMMANDER ET TÉLÉCHARGER →'}
+                {loading ? 'Redirection…' : 'Commander'}
               </Button>
             </form>
 

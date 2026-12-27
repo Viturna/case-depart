@@ -4,6 +4,7 @@ import React, { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import styles from './Footer.module.css';
 import Split from './Split';
+import Doodle from './Doodle';
 
 const cols = [
   {
@@ -27,7 +28,7 @@ const cols = [
     title: 'Aide',
     links: [
       { label: 'Questions fréquentes', href: '/#faq' },
-      { label: 'Styleguide', href: '/styleguide' },
+      { label: 'Mon compte', href: '/compte' },
     ],
   },
 ];
@@ -75,10 +76,11 @@ export default function Footer() {
   };
 
   return (
-    <footer className={styles.footer}>
+    <footer className={`bloc ton-rouge ${styles.footer}`}>
+      <Doodle nom="traineau" className={styles.traineau} />
       <div className={`container ${styles.grid}`}>
         <div className={styles.col}>
-          <p className="label muted">Infos pratiques</p>
+          <p className="label">Infos pratiques</p>
           <p>PDF envoyé par e-mail juste après le paiement.</p>
           <p>Impression A4 ou A5 livret, noir et blanc OK.</p>
           <p>
@@ -87,7 +89,7 @@ export default function Footer() {
         </div>
         {cols.map((c) => (
           <nav key={c.title} className={styles.col} aria-label={c.title}>
-            <p className="label muted">{c.title}</p>
+            <p className="label">{c.title}</p>
             <ul className={styles.list}>
               {c.links.map((l) => (
                 <li key={l.href}><Link href={l.href} className={styles.link}>{l.label}</Link></li>

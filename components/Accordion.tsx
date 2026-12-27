@@ -30,7 +30,6 @@ export default function Accordion({
     <div className={`${styles.accordion} ${className}`}>
       {items.map((item, index) => {
         const isOpen = openIndex === index;
-        const qIndex = `Q.${String(index + 1).padStart(2, '0')}`;
 
         return (
           <div
@@ -43,12 +42,9 @@ export default function Accordion({
               onClick={() => toggleItem(index)}
               aria-expanded={isOpen}
             >
-              <div className={styles.headerLeft}>
-                <span className={styles.indexMono}>{qIndex}</span>
-                <span className={styles.question}>{item.question}</span>
-              </div>
+              <span className={styles.question}>{item.question}</span>
               <span className={styles.toggleSymbol} aria-hidden="true">
-                {isOpen ? '−' : '+'}
+                +
               </span>
             </button>
             {isOpen && (

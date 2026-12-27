@@ -1,37 +1,37 @@
 import React from 'react';
 import Link from 'next/link';
 import styles from './ProductCard.module.css';
-import GridPattern from './GridPattern';
+import ThemeCover from './ThemeCover';
 import { getTheme } from '@/lib/themes';
-import { REAL_COVERS } from '@/lib/realCovers';
 import type { ProductItem } from './Card';
 
-// Carte produit VENDE : visuel teinté du thème, nom + prix, thème en gris.
+const EVENTAIL = [
+  { slug: 'carnet-saint-valentin', nom: '', theme: 'saint-valentin', grilles: '' },
+  { slug: 'carnet-halloween', nom: 'Carnet d’Halloween', theme: 'halloween' },
+  { slug: 'carnet-noel', nom: 'Carnet de Noël', theme: 'noel' },
+];
+
+// Carte produit : la couverture posée sur un fond clair de son thème, qui se redresse au survol.
 export default function ProductCard({ product, href }: { product: ProductItem; href?: string }) {
   const theme = getTheme(product.theme);
   const soon = product.disponibilite === 'bientot';
-  const realCover = REAL_COVERS[product.slug];
 
   return (
-    <article className={`${styles.card} ${soon ? styles.soon : ''}`}>
+    <article className={styles.card}>
       <Link href={href ?? `/carnets/${product.slug}`} className={styles.link}>
-        <div className={styles.visual} style={realCover ? undefined : { background: theme.bg, color: theme.ink }}>
-          {realCover ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={realCover}
-              alt={'Couverture du ' + product.nom}
-              style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }}
-            />
+        <div className={styles.visual} style={{ '--fond': theme.bg } as React.CSSProperties}>
+          {product.slug === 'la-collection' ? (
+            <div className={styles.eventail}>
+              {EVENTAIL.map((c) => <ThemeCover key={c.slug} product={c} className={styles.cover} />)}
+            </div>
           ) : (
-            <GridPattern className={styles.grid} />
+            <ThemeCover product={product} className={styles.cover} />
           )}
-          {product.badge && <span className={styles.badge}>{product.badge}</span>}
-          {!realCover && <span className={styles.cover}>{theme.label}</span>}
+          {product.badge && <span className={styles.badge}><span>{product.badge}</span></span>}
         </div>
         <div className={styles.row}>
           <h3 className={styles.name}>{product.nom}</h3>
-          <span className={`tabular ${styles.price}`}>{soon ? 'Bientôt disponible' : product.prix === 0 ? 'Gratuit' : product.prixAffiche}</span>
+          <span className={`tabular ${styles.price}`}>{soon ? 'Bientôt' : product.prix === 0 ? 'Gratuit' : product.prixAffiche}</span>
         </div>
         <p className={`muted ${styles.meta}`}>{theme.label} · {product.grilles}</p>
       </Link>

@@ -1,6 +1,6 @@
 .coversWallSection {
-  background-color: var(--sapin);
-  color: var(--sable);
+  background-color: var(--rouge);
+  color: var(--blanc);
   border-bottom: var(--border-1);
   overflow: hidden;
 }

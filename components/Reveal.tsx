@@ -11,11 +11,6 @@ export default function Reveal() {
   const pathname = usePathname();
 
   useEffect(() => {
-    // Navigation interne : le preloader est déjà passé, on révèle le titre de la nouvelle page.
-    if (document.documentElement.dataset.loaded) {
-      document.querySelectorAll('[data-split="load"]').forEach((el) => el.classList.add('is-visible'));
-    }
-    const els = document.querySelectorAll('[data-reveal]:not(.is-visible), [data-split="view"]:not(.is-visible)');
     const io = new IntersectionObserver(
       (entries) => entries.filter((e) => e.isIntersecting).forEach((e, i) => {
         const el = e.target as HTMLElement;
@@ -25,8 +20,20 @@ export default function Reveal() {
       }),
       { rootMargin: '0px 0px -10% 0px' }
     );
-    els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
+    let t: ReturnType<typeof setTimeout>;
+    const scan = () => {
+      document.querySelectorAll('[data-reveal]:not(.is-visible), [data-split="view"]:not(.is-visible)').forEach((el) => io.observe(el));
+      // Les titres de haut de page montent juste après le premier affichage.
+      clearTimeout(t);
+      t = setTimeout(() => {
+        document.querySelectorAll('[data-split="load"]:not(.is-visible)').forEach((el) => el.classList.add('is-visible'));
+      }, 80);
+    };
+    scan();
+    // Contenu monté après coup (Suspense) : sans ça, il resterait invisible.
+    const mo = new MutationObserver(scan);
+    mo.observe(document.body, { childList: true, subtree: true });
+    return () => { clearTimeout(t); io.disconnect(); mo.disconnect(); };
   }, [pathname]);
 
   return null;

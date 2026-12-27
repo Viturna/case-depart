@@ -1,72 +1,64 @@
-.card { display: flex; flex-direction: column; }
-
-.link { display: flex; flex-direction: column; gap: var(--space-2); }
+.link { display: flex; flex-direction: column; gap: var(--space-1); border-radius: var(--radius-l); }
 
 .visual {
   position: relative;
-  aspect-ratio: 4 / 5;
-  display: flex;
-  align-items: flex-end;
-  padding: var(--space-4);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-l);
+  background: color-mix(in srgb, var(--fond) 38%, var(--blanc));
   overflow: hidden;
 }
 
-.grid {
-  position: absolute;
-  inset: 12%;
-  width: 76%;
-  height: auto;
-  aspect-ratio: 1;
-  opacity: 0.35;
-  transition: opacity var(--dur-fast) var(--ease);
+.visual .cover {
+  width: 56%;
+  border-radius: var(--radius-s);
+  rotate: -3deg;
+  transition: rotate var(--dur-base) var(--ease-rebond), scale var(--dur-base) var(--ease-rebond), translate var(--dur-base) var(--ease-rebond);
 }
+.link:hover .visual .cover { rotate: 0deg; scale: 1.06; }
 
-.link:hover .grid { opacity: 0.6; }
-
-.cover {
-  position: relative;
-  font-family: var(--font-title);
-  font-weight: var(--weight-title);
-  text-transform: uppercase;
-  letter-spacing: var(--tracking-title);
-  line-height: var(--lh-tight);
-  font-size: var(--fs-cover);
-  overflow-wrap: break-word;
-}
+/* La Collection : trois couvertures en éventail */
+.eventail { position: relative; width: 100%; height: 100%; }
+.visual .eventail .cover { position: absolute; width: 46%; left: 27%; top: 18%; }
+.visual .eventail .cover:nth-child(1) { rotate: -14deg; translate: -38% 5%; }
+.visual .eventail .cover:nth-child(2) { rotate: 13deg; translate: 38% 5%; }
+.visual .eventail .cover:nth-child(3) { rotate: -1deg; }
+.link:hover .visual .eventail .cover:nth-child(1) { rotate: -20deg; translate: -50% 6%; scale: 1; }
+.link:hover .visual .eventail .cover:nth-child(2) { rotate: 19deg; translate: 50% 6%; scale: 1; }
 
 .badge {
   position: absolute;
   top: var(--space-3);
   left: var(--space-3);
-  background: var(--dore);
-  color: var(--noir);
+  background: var(--blanc);
+  color: var(--encre);
   font-size: var(--fs-label);
   font-weight: var(--weight-medium);
-  text-transform: uppercase;
-  letter-spacing: var(--tracking-label);
-  padding: var(--space-1) var(--space-2);
-  border-radius: var(--radius-s);
+  line-height: 1.2;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-pill);
 }
+/* Les données sont en capitales */
+.badge span { display: inline-block; text-transform: lowercase; }
+.badge span::first-letter { text-transform: uppercase; }
 
 .row {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: baseline;
-  gap: var(--space-3);
-  margin-top: var(--space-2);
+  gap: 0 var(--space-3);
+  margin-top: var(--space-3);
 }
-
-.name { font-size: var(--fs-body); font-weight: var(--weight-medium); }
-.link:hover .name { text-decoration: underline; text-underline-offset: var(--space-1); }
-.price { font-size: var(--fs-body); }
+.name { font-size: var(--fs-lead); font-weight: var(--weight-medium); line-height: 1.25; }
+.price { font-weight: var(--weight-medium); color: var(--rouge); }
 .meta { font-size: var(--fs-small); }
 
-.soon .price { color: var(--gris-texte); font-size: var(--fs-small); }
-
-/* Révélation du visuel par rideau quand la carte entre à l'écran (wrapper [data-reveal]) */
-.visual { transition: clip-path var(--dur-curtain) var(--ease-out); }
-.grid { transform-origin: 50% 50%; }
-:global(.js-anim) :global([data-reveal]:not(.is-visible)) .visual { clip-path: inset(100% 0 0 0); }
-:global(.js-anim) :global([data-reveal]:not(.is-visible)) .grid { transform: scale(1.15); }
-.grid { transition: opacity var(--dur-fast) var(--ease), transform var(--dur-curtain) var(--ease-out); }
+@media (max-width: 767px) {
+  .visual { border-radius: var(--radius-m); aspect-ratio: 4 / 5; }
+  .visual .cover { width: 72%; }
+  .visual .eventail .cover { width: 56%; left: 22%; top: 25%; }
+  .badge { top: var(--space-2); left: var(--space-2); font-size: 0.75rem; padding: var(--space-1) var(--space-2); }
+  .name { font-size: var(--fs-body); }
+}

@@ -1,17 +1,15 @@
 import React from 'react';
 
 // Découpe un titre en mots puis en lettres pour l'animation de montée.
-// trigger "load" : révélé par le Preloader ; "view" : révélé par Reveal au scroll.
+// trigger "load" : révélé au chargement  ; "view" : révélé au scroll (Reveal).
 export default function Split({
   lines,
-  highlight,
   trigger = 'view',
   as: As = 'p',
   className = '',
   id,
 }: {
   lines: string[];
-  highlight?: string;
   trigger?: 'load' | 'view';
   as?: 'h1' | 'h2' | 'p';
   className?: string;
@@ -25,7 +23,7 @@ export default function Split({
           {line.split(' ').map((word, w) => (
             <React.Fragment key={w}>
               {w > 0 && ' '}
-              <span className={`split-word${word === highlight ? ' split-mark' : ''}`}>
+              <span className="split-word">
                 {Array.from(word).map((c, k) => (
                   <span key={k} className="split-char" style={{ '--i': i++ } as React.CSSProperties}>{c}</span>
                 ))}

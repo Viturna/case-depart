@@ -177,7 +177,7 @@ export default function RankedGame() {
           </div>
 
           <div className={styles.gridWrap}>
-            <div className={styles.grid} role="group" aria-label="Grille de sudoku classée">
+            <div className={styles.grid} data-cursor="grille" role="group" aria-label="Grille de sudoku classée">
               {puzzle && values.map((v, i) => {
                 const given = puzzle[i] !== 0;
                 const cls = [

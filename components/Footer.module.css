@@ -1,63 +1,51 @@
-.footer {
-  border-top: var(--line);
-  padding-top: var(--space-8);
-  background: var(--blanc);
-  overflow: hidden;
-}
+.footer { margin-block: var(--bord); padding-top: var(--space-8); }
+
+.traineau { position: absolute; right: var(--gutter); top: var(--space-6); width: 380px; opacity: 0.9; }
 
 .grid {
+  position: relative;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: var(--space-6) var(--space-5);
-  font-size: var(--fs-small);
+  padding-top: var(--space-10);
 }
 
 .col { display: flex; flex-direction: column; gap: var(--space-2); }
-.col:first-child { grid-column: 1 / -1; }
-
+.col:first-child { grid-column: 1 / -1; max-width: 40ch; }
 .list { list-style: none; display: flex; flex-direction: column; gap: var(--space-1); }
 
-.link, .mail { background-image: linear-gradient(var(--dore), var(--dore)); background-size: 0 100%; background-repeat: no-repeat; transition: background-size var(--dur-fast) var(--ease); }
-.link:hover, .mail:hover { background-size: 100% 100%; }
-.mail { text-decoration: underline; }
+.link, .mail { font-weight: var(--weight-medium); text-underline-offset: 4px; }
+.link:hover, .mail { text-decoration: underline; text-decoration-thickness: 2px; }
+.mail:hover { text-decoration-style: wavy; }
 
-/* Wordmark pleine largeur : la taille suit la largeur de l'écran */
+/* Wordmark pleine largeur : la taille suit la largeur du conteneur */
+.fit { container-type: inline-size; margin-top: var(--space-7); }
 .wordmark {
   font-family: var(--font-title);
-  font-weight: var(--weight-title);
   text-transform: uppercase;
   letter-spacing: var(--tracking-title);
   line-height: var(--lh-tight);
   font-size: calc(100cqw / var(--wordmark-ratio));
   white-space: nowrap;
-  color: var(--nuit);
   cursor: default;
 }
 
-/* La taille suit la largeur du conteneur, comme le nom géant de Dex Harlan */
-.fit { container-type: inline-size; margin-top: var(--space-8); }
-
-/* Onde au passage du curseur : components/Footer.tsx pilote --wave par
-   lettre via une boucle d'animation avec ressort (déjà lissée côté JS,
-   donc pas de transition CSS ici — superposer les deux alourdirait le
-   mouvement). Une fois l'apparition au scroll terminée (.is-visible),
-   le transform de base bascule du translateY d'entrée à la vague. */
+/* Vague au passage du curseur : components/Footer.tsx pilote --wave par lettre
+   avec un ressort, donc pas de transition CSS ici. */
 .wordmark:global(.is-visible) :global(.split-char) {
   transition: none;
-  transform: scaleY(calc(1 + var(--wave, 0) * 0.4))
-    translateY(calc(var(--wave, 0) * -0.08em));
+  transform: scaleY(calc(1 + var(--wave, 0) * 0.4)) translateY(calc(var(--wave, 0) * -0.08em));
 }
-
 
 .bottom {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: var(--space-2);
-  padding-block: var(--space-4);
-  border-top: var(--line);
-  margin-top: var(--space-4);
+  gap: var(--space-2) var(--space-5);
+  padding-block: var(--space-4) var(--space-5);
 }
+
+@media (max-width: 767px) { .traineau { width: 280px; } }
 
 @media (min-width: 768px) {
   .grid { grid-template-columns: 2fr 1fr 1fr 1fr; }

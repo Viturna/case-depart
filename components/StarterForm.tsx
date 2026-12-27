@@ -84,7 +84,7 @@ export default function StarterForm() {
               />
               J’accepte de recevoir le Starter et des e-mails sur les prochains carnets. Désinscription en un clic.
             </label>
-            {error && <p style={{ color: 'var(--brique)', fontSize: '13px' }}>{error}</p>}
+            {error && <p style={{ color: 'var(--rouge)', fontSize: '13px' }}>{error}</p>}
             <Button type="submit" size="lg" variant="primary" disabled={loading}>
               {loading ? 'ENVOI…' : 'JE LE VEUX →'}
             </Button>

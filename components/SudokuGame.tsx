@@ -218,7 +218,7 @@ function SudokuGameInner() {
         </div>
 
         <div className={styles.gridWrap}>
-          <div className={`${styles.grid} ${paused ? styles.hidden : ''}`} role="group" aria-label="Grille de sudoku">
+          <div className={`${styles.grid} ${paused ? styles.hidden : ''}`} data-cursor="grille" role="group" aria-label="Grille de sudoku">
             {puzzle && values.map((v, i) => {
               const given = puzzle[i] !== 0;
               const wrong = !given && v !== 0 && v !== solution[i];

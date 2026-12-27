@@ -1,7 +1,7 @@
 import React from 'react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
-import Tag from '@/components/Tag';
+import Doodle from '@/components/Doodle';
 import Split from '@/components/Split';
 import SudokuGame from '@/components/SudokuGame';
 import RankedGame from '@/components/RankedGame';
@@ -16,7 +16,7 @@ export const metadata = {
 
 const regles = [
   'Chaque ligne, colonne et bloc 3×3 contient les chiffres de 1 à 9, une seule fois.',
-  'Clique une case, puis un chiffre. Au clavier : flèches pour bouger, 1–9 pour écrire, Retour pour effacer.',
+  'Clique une case, puis un chiffre. Au clavier : flèches pour bouger, 1–9 pour écrire, Retour pour effacer.',
   'Une erreur s’affiche en rouge souligné. Elle compte, mais tu peux la corriger.',
   'Ton meilleur temps par niveau reste en mémoire sur cet appareil.',
 ];
@@ -37,12 +37,14 @@ export default function JouerPage() {
       <Header />
 
       <main>
-        <section className={`container ${styles.intro}`} aria-labelledby="jouer-titre">
-          <Tag>Jouer en ligne</Tag>
-          <Split as="h1" id="jouer-titre" trigger="load" className={`title ${styles.h1}`} lines={['La grille du jour']} />
-          <p className={styles.introText}>
-            Pas d’imprimante sous la main ? Une grille, un chrono, et c’est parti. En partie libre ou au défi classé du jour.
-          </p>
+        <section className="bloc ton-citron" aria-labelledby="jouer-titre">
+          <Doodle nom="chrono" className={styles.dessin} />
+          <div className={`container ${styles.intro}`}>
+            <Split as="h1" id="jouer-titre" trigger="load" className={`title ${styles.h1}`} lines={['La grille', 'du jour']} />
+            <p className={styles.introText}>
+              Pas d’imprimante sous la main ? Une grille, un chrono, et c’est parti. En partie libre ou au défi classé du jour.
+            </p>
+          </div>
         </section>
 
         <section id="classement" className={`container ${styles.play}`} aria-label="Grille de sudoku">
@@ -56,25 +58,21 @@ export default function JouerPage() {
             />
           </div>
           <aside className={styles.rules}>
-            <Tag>Comment jouer</Tag>
+            <h2 className={`title ${styles.rulesTitre}`}>Comment jouer</h2>
             <ol className={styles.rulesList}>
               {regles.map((r, i) => (
-                <li key={i}>
-                  <span className="label muted tabular">{String(i + 1).padStart(2, '0')}</span>
-                  <p>{r}</p>
-                </li>
+                <li key={i}>{r}</li>
               ))}
             </ol>
           </aside>
         </section>
 
-        <section id="podium" className={styles.podium} aria-labelledby="podium-titre">
+        <section id="podium" className={`bloc ton-lilas ${styles.podium}`} aria-labelledby="podium-titre">
           <div className={`container ${styles.podiumInner}`}>
             <div className={styles.podiumIntro}>
-              <Tag>Pass Podium</Tag>
-              <Split as="h2" id="podium-titre" className={`title ${styles.h2}`} lines={['Encore plus de course']} />
+              <Split as="h2" id="podium-titre" className={`title ${styles.h2}`} lines={['Encore plus', 'de course']} />
               <p>
-                Le classement quotidien est gratuit. Le Pass Podium débloque les parties illimitées dès maintenant — à vie, pour 4,99 €. Les grilles des carnets jouables en ligne arrivent ensuite.
+                Le classement quotidien est gratuit. Le Pass Podium débloque les parties illimitées dès maintenant, à vie, pour 4,99 €. Les grilles des carnets jouables en ligne arrivent ensuite.
               </p>
               <PodiumBuyButton />
             </div>
@@ -92,8 +90,8 @@ export default function JouerPage() {
                 {comparatif.map((c) => (
                   <tr key={c.label}>
                     <th scope="row">{c.label}</th>
-                    <td>{c.gratuit ? <span aria-label="Inclus">●</span> : <span aria-label="Non inclus" className={styles.no}>—</span>}</td>
-                    <td><span aria-label="Inclus">●</span></td>
+                    <td>{c.gratuit ? <span role="img" aria-label="Inclus">●</span> : <span role="img" aria-label="Non inclus" className={styles.no}>—</span>}</td>
+                    <td><span role="img" aria-label="Inclus">●</span></td>
                   </tr>
                 ))}
               </tbody>
