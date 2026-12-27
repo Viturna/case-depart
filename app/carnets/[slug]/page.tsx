@@ -10,15 +10,16 @@ import { pageMeta, SITE_NAME, SITE_URL } from '@/lib/site';
 const products = productsData as ProductItem[];
 
 interface ProductPageProps {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }
 
 export function generateStaticParams() {
   return products.map((p) => ({ slug: p.slug }));
 }
 
-export function generateMetadata({ params }: ProductPageProps): Metadata {
-  const product = products.find((p) => p.slug === params.slug);
+export async function generateMetadata({ params }: ProductPageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const product = products.find((p) => p.slug === slug);
   if (!product) return {};
   return pageMeta({
     title: `${product.nom.replace(' — ', ' ')} : sudoku à imprimer`,
@@ -67,8 +68,9 @@ function schema(product: ProductItem) {
   return { '@context': 'https://schema.org', '@graph': graph };
 }
 
-export default function ProductDetailPage({ params }: ProductPageProps) {
-  const product = products.find((p) => p.slug === params.slug);
+export default async function ProductDetailPage({ params }: ProductPageProps) {
+  const { slug } = await params;
+  const product = products.find((p) => p.slug === slug);
   if (!product) notFound();
 
   return (

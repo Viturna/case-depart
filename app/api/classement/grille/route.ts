@@ -9,6 +9,5 @@ export async function GET() {
     return NextResponse.json({ error: 'Connexion requise' }, { status: 401 });
   }
 
-  const { puzzle, bestSeconds } = await startDailyAttempt(user.id);
-  return NextResponse.json({ puzzle, bestSeconds });
+  return NextResponse.json(await startDailyAttempt(user.id));
 }

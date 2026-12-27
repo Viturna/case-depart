@@ -20,7 +20,7 @@ export default function CgvPage() {
 
       <h2>2. Ce que tu achètes</h2>
       <ul>
-        <li><strong>Les carnets</strong> : des fichiers PDF à imprimer, en A4 et en A5 livret. Rien n’est envoyé par la poste.</li>
+        <li><strong>Les carnets</strong> : des fichiers PDF à imprimer, en A4 et en A5 livret. Rien n’est envoyé par la poste. Leurs grilles de sudoku se jouent aussi en ligne, avec un compte à l’adresse de la commande, tant que le jeu en ligne est proposé.</li>
         <li>
           <strong>La Collection</strong> : les carnets déjà sortis, tout de suite. Les autres s’ajoutent à ta commande à
           leur sortie, à la date indiquée sur leur fiche.

@@ -31,7 +31,6 @@ const comparatif = [
   { label: 'Défi classé quotidien (Sprint)', gratuit: true, podium: true },
   { label: 'Classement entre complices', gratuit: true, podium: true },
   { label: 'Grilles illimitées', gratuit: false, podium: true },
-  { label: 'Grilles des carnets en version en ligne', gratuit: false, podium: true },
 ];
 
 export default function JouerPage() {
@@ -75,7 +74,7 @@ export default function JouerPage() {
             <div className={styles.podiumIntro}>
               <Split as="h2" id="podium-titre" className={`title ${styles.h2}`} lines={['Encore plus', 'de course']} />
               <p>
-                Le classement quotidien est gratuit. Le Pass Podium débloque les parties illimitées dès maintenant, à vie, pour 4,99 €. Les grilles des carnets jouables en ligne arrivent ensuite.
+                Le classement quotidien est gratuit. Le Pass Podium débloque les parties illimitées dès maintenant, à vie, pour 4,99 €. Les grilles d’un carnet acheté se jouent en ligne sans Pass, depuis ton compte.
               </p>
               <PodiumBuyButton />
             </div>

@@ -4,16 +4,12 @@ import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
 import { headers } from 'next/headers';
 import { createClient } from '@/lib/supabase/server';
+import { safeNext } from '@/lib/safeNext';
 import { createAdminClient } from '@/lib/supabase/admin';
 
 async function getOrigin() {
   const h = await headers();
   return h.get('origin') || `https://${h.get('host')}`;
-}
-
-function safeNext(value: FormDataEntryValue | null): string {
-  const next = typeof value === 'string' ? value : '';
-  return next.startsWith('/') && !next.startsWith('//') ? next : '/compte';
 }
 
 export async function signUpAction(formData: FormData) {

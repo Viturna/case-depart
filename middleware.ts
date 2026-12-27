@@ -31,7 +31,7 @@ export async function middleware(request: NextRequest) {
   const { data: { user } } = await supabase.auth.getUser();
 
   const { pathname } = request.nextUrl;
-  const isAccountArea = pathname.startsWith('/compte');
+  const isAccountArea = pathname.startsWith('/compte') || pathname.startsWith('/jouer/carnet');
   const isPublicAccountPath = PUBLIC_ACCOUNT_PATHS.some((p) => pathname.startsWith(p));
 
   if (isAccountArea && !isPublicAccountPath && !user) {
@@ -45,5 +45,5 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/compte/:path*'],
+  matcher: ['/compte/:path*', '/jouer/carnet/:path*'],
 };

@@ -12,6 +12,8 @@ const FORMATS = [
 ] as const;
 
 export interface Telechargement {
+  /** Slug du carnet dans la base, aussi adresse du jeu en ligne : /jouer/carnet/<slug>. */
+  slug: string;
   nom: string;
   liens: { format: string; url: string }[];
 }
@@ -53,6 +55,7 @@ async function telechargementsDe(carnets: string[]): Promise<Telechargement[]> {
 
   const resultats = await Promise.all(
     carnets.flatMap((slug) => rows.filter((r) => r.slug === slug)).map(async (row) => ({
+      slug: row.slug,
       nom: nomDe(row.slug) ?? row.titre,
       liens: (await Promise.all(
         FORMATS.map(async ({ cle, label }) => {
@@ -68,12 +71,41 @@ async function telechargementsDe(carnets: string[]): Promise<Telechargement[]> {
 
 export const telechargementsProduits = (produits: string[]) => telechargementsDe(carnetsDe(produits));
 
-/** Enregistre le lead Starter (idempotent sur l'e-mail, comme le workflow n8n C). */
-export async function recordStarterLead(input: { email: string; consentement: boolean; theme: string; source: string }): Promise<void> {
-  await supabaseRest('/rest/v1/leads_starter?on_conflict=email', {
+const HEURE = 60 * 60 * 1000;
+const STARTERS_PAR_HEURE = 60;
+
+/**
+ * Enregistre le lead Starter et réserve l'envoi : un e-mail par adresse et par heure, et un plafond pour tout le site.
+ * La base tranche, donc deux demandes simultanées ne partent pas deux fois.
+ */
+export async function reserveStarter(input: { email: string; consentement: boolean; theme: string; source: string }): Promise<'envoyer' | 'deja' | 'plein'> {
+  const ilYAUneHeure = encodeURIComponent(new Date(Date.now() - HEURE).toISOString());
+  const recents = await supabaseRest(`/rest/v1/leads_starter?dernier_envoi=gt.${ilYAUneHeure}&select=id&limit=${STARTERS_PAR_HEURE}`);
+  if (!recents?.ok) throw new Error('Leads Starter illisibles');
+  if ((await recents.json()).length >= STARTERS_PAR_HEURE) return 'plein';
+
+  const nouveau = await supabaseRest('/rest/v1/leads_starter?on_conflict=email', {
     method: 'POST',
-    headers: { Prefer: 'resolution=ignore-duplicates' },
+    headers: { Prefer: 'resolution=ignore-duplicates,return=representation' },
     body: JSON.stringify(input),
+  });
+  if (!nouveau?.ok) throw new Error('Lead Starter non enregistré');
+  if ((await nouveau.json()).length > 0) return 'envoyer';
+
+  const reserve = await supabaseRest(`/rest/v1/leads_starter?email=eq.${encodeURIComponent(input.email)}&dernier_envoi=lt.${ilYAUneHeure}`, {
+    method: 'PATCH',
+    headers: { Prefer: 'return=representation' },
+    body: JSON.stringify({ dernier_envoi: new Date().toISOString() }),
+  });
+  if (!reserve?.ok) throw new Error('Envoi Starter non réservé');
+  return (await reserve.json()).length > 0 ? 'envoyer' : 'deja';
+}
+
+/** L'e-mail n'est pas parti : la personne peut réessayer tout de suite. */
+export async function libereStarter(email: string): Promise<void> {
+  await supabaseRest(`/rest/v1/leads_starter?email=eq.${encodeURIComponent(email)}`, {
+    method: 'PATCH',
+    body: JSON.stringify({ dernier_envoi: new Date(0).toISOString() }),
   });
 }
 
@@ -84,6 +116,42 @@ export interface OrderSummary {
   montantCents: number | null;
   statut: 'recue' | 'livree' | 'erreur';
   telechargements: Telechargement[];
+}
+
+interface LigneCommande { carnet_slug: string; metadata: { produits?: string[] } | null }
+
+// Avant décembre 2026, une commande ne gardait qu'un slug : celui du carnet, ou du produit s'il n'était pas livrable.
+const carnetsDeCommande = (row: LigneCommande) =>
+  row.metadata?.produits ? carnetsDe(row.metadata.produits) : [...carnetsDe([row.carnet_slug]), row.carnet_slug];
+
+export interface GrilleCarnet {
+  label: string;
+  niveau: 'echauffement' | 'sprint' | 'marathon' | 'finale';
+  puzzle: string;
+  solution: string;
+}
+
+// Ordre du PDF : par thème (T1-, T2-… du Tour de l'année), puis par niveau, puis par position.
+const NIVEAUX = ['echauffement', 'sprint', 'marathon', 'finale'];
+const rang = (g: GrilleCarnet & { position: number }) =>
+  Number(/^T(\d+)-/.exec(g.label)?.[1] ?? 0) * 10000 + NIVEAUX.indexOf(g.niveau) * 1000 + g.position;
+
+/** Grilles d'un carnet, seulement si une commande de cet e-mail le contient. L'e-mail doit venir de la session. */
+export async function carnetAchete(email: string, slug: string): Promise<{ nom: string; grilles: GrilleCarnet[] } | null> {
+  const commandes = await supabaseRest(`/rest/v1/commandes?email=eq.${encodeURIComponent(email)}&select=carnet_slug,metadata`);
+  if (!commandes?.ok) return null;
+  if (!((await commandes.json()) as LigneCommande[]).some((c) => carnetsDeCommande(c).includes(slug))) return null;
+
+  const res = await supabaseRest(
+    `/rest/v1/carnets?slug=eq.${encodeURIComponent(slug)}&statut=eq.pret&select=titre,grilles(label,niveau,position,puzzle,solution)`
+  );
+  if (!res?.ok) return null;
+  const [carnet]: { titre: string; grilles: (GrilleCarnet & { position: number })[] }[] = await res.json();
+  if (!carnet?.grilles.length) return null;
+  return {
+    nom: nomDe(slug) ?? carnet.titre,
+    grilles: carnet.grilles.sort((a, b) => rang(a) - rang(b)).map(({ label, niveau, puzzle, solution }) => ({ label, niveau, puzzle, solution })),
+  };
 }
 
 /** Historique de commandes pour le tableau de bord /compte, par e-mail du compte connecté. */
@@ -99,11 +167,9 @@ export async function getOrdersForEmail(email: string): Promise<OrderSummary[]> 
 
   return Promise.all(
     rows.map(async (row) => {
-      // Avant décembre 2026, une commande ne gardait qu'un slug : celui du carnet, ou du produit s'il n'était pas livrable.
       const produits = row.metadata?.produits ?? [row.carnet_slug];
-      const carnets = row.metadata?.produits ? carnetsDe(produits) : [carnetsDe(produits), row.carnet_slug].flat();
       const noms = produits.map((slug) => productsData.find((p) => p.slug === slug)?.nom ?? nomDe(slug));
-      const telechargements = await telechargementsDe(carnets);
+      const telechargements = await telechargementsDe(carnetsDeCommande(row));
       return {
         id: row.id,
         createdAt: row.created_at,
@@ -133,7 +199,8 @@ export async function recordOrder(input: {
     headers: { Prefer: 'resolution=ignore-duplicates,return=representation' },
     body: JSON.stringify({
       stripe_session_id: input.stripeSessionId,
-      email: input.email,
+      // Supabase garde les e-mails des comptes en minuscules : même forme ici, sinon l'acheteur ne retrouve rien.
+      email: input.email.trim().toLowerCase(),
       carnet_slug: carnets[0] ?? 'inconnu',
       format: 'A4',
       montant_cents: input.montantCents,

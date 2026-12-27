@@ -1,8 +1,9 @@
 'use client';
 
-import React, { Suspense, useCallback, useEffect, useRef, useState } from 'react';
+import React, { Suspense, useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
+import SudokuBoard from './SudokuBoard';
 import styles from './SudokuGame.module.css';
 import { generate, type Level } from '@/lib/sudoku';
 import { createClient } from '@/lib/supabase/client';
@@ -39,7 +40,7 @@ function SudokuGameInner() {
   const [puzzle, setPuzzle] = useState<number[] | null>(null);
   const [solution, setSolution] = useState<number[]>([]);
   const [values, setValues] = useState<number[]>([]);
-  const [selected, setSelected] = useState<number | null>(null);
+  const [partie, setPartie] = useState(0);
   const [errors, setErrors] = useState(0);
   const [seconds, setSeconds] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -48,7 +49,6 @@ function SudokuGameInner() {
   const [playsToday, setPlaysToday] = useState(0);
   const [limit, setLimit] = useState(3);
   const [blocked, setBlocked] = useState(false);
-  const cellRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   const done = puzzle !== null && values.length === 81 && values.every((v, i) => v === solution[i]);
 
@@ -71,7 +71,7 @@ function SudokuGameInner() {
     setPuzzle(g.puzzle);
     setSolution(g.solution);
     setValues(g.puzzle);
-    setSelected(null);
+    setPartie((p) => p + 1);
     setErrors(0);
     setSeconds(0);
     setPaused(false);
@@ -126,35 +126,10 @@ function SudokuGameInner() {
     }
   }, [done]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const play = (n: number) => {
-    if (selected === null || !puzzle || puzzle[selected] !== 0 || paused || done) return;
-    if (n !== 0 && n !== solution[selected] && values[selected] !== n) setErrors((e) => e + 1);
-    setValues((v) => v.map((x, i) => (i === selected ? n : x)));
+  const play = (i: number, n: number) => {
+    if (n !== 0 && n !== solution[i] && values[i] !== n) setErrors((e) => e + 1);
+    setValues((v) => v.map((x, k) => (k === i ? n : x)));
   };
-
-  const move = (to: number) => {
-    setSelected(to);
-    cellRefs.current[to]?.focus();
-  };
-
-  const onKey = (e: React.KeyboardEvent, i: number) => {
-    const r = Math.floor(i / 9), c = i % 9;
-    if (/^[1-9]$/.test(e.key)) { play(Number(e.key)); e.preventDefault(); }
-    else if (e.key === 'Backspace' || e.key === 'Delete' || e.key === '0') { play(0); e.preventDefault(); }
-    else if (e.key === 'ArrowUp') { move(((r + 8) % 9) * 9 + c); e.preventDefault(); }
-    else if (e.key === 'ArrowDown') { move(((r + 1) % 9) * 9 + c); e.preventDefault(); }
-    else if (e.key === 'ArrowLeft') { move(r * 9 + ((c + 8) % 9)); e.preventDefault(); }
-    else if (e.key === 'ArrowRight') { move(r * 9 + ((c + 1) % 9)); e.preventDefault(); }
-  };
-
-  const sel = selected;
-  const related = (i: number) => {
-    if (sel === null) return false;
-    const r = Math.floor(i / 9), c = i % 9, sr = Math.floor(sel / 9), sc = sel % 9;
-    return r === sr || c === sc || (Math.floor(r / 3) === Math.floor(sr / 3) && Math.floor(c / 3) === Math.floor(sc / 3));
-  };
-  const selValue = sel !== null ? values[sel] : 0;
-  const remaining = (n: number) => 9 - values.filter((v, i) => v === n && v === solution[i]).length;
 
   if (!authChecked) return null;
 
@@ -206,55 +181,19 @@ function SudokuGameInner() {
           </button>
         </div>
 
-        <div className={styles.gridWrap}>
-          <div className={`${styles.grid} ${paused ? styles.hidden : ''}`} data-cursor="grille" role="group" aria-label="Grille de sudoku">
-            {puzzle && values.map((v, i) => {
-              const given = puzzle[i] !== 0;
-              const wrong = !given && v !== 0 && v !== solution[i];
-              const cls = [
-                styles.cell,
-                given ? styles.given : '',
-                wrong ? styles.wrong : '',
-                related(i) ? styles.related : '',
-                v !== 0 && v === selValue ? styles.same : '',
-                i === sel ? styles.selected : '',
-              ].join(' ');
-              return (
-                <button
-                  key={i}
-                  ref={(el) => { cellRefs.current[i] = el; }}
-                  type="button"
-                  className={cls}
-                  tabIndex={i === (sel ?? 0) ? 0 : -1}
-                  aria-label={`Ligne ${Math.floor(i / 9) + 1}, colonne ${(i % 9) + 1}, ${v || 'vide'}${given ? ', donnée' : ''}${wrong ? ', erreur' : ''}`}
-                  onClick={() => setSelected(i)}
-                  onKeyDown={(e) => onKey(e, i)}
-                >
-                  {v || ''}
-                </button>
-              );
-            })}
-          </div>
-          {paused && <p className={`title ${styles.overlay}`}>Pause café</p>}
-          {done && (
-            <div className={styles.finish} role="status">
-              <p className="label">Ligne d’arrivée</p>
-              <p className={`title tabular ${styles.finishTime}`}>{fmt(seconds)}</p>
-              <p>{errors === 0 ? 'Sans une seule erreur. Respect.' : `${errors} erreur${errors > 1 ? 's' : ''} en route. Ça arrive aux meilleurs.`}</p>
-              <button type="button" className={styles.again} onClick={() => newGame(level)}>Nouvelle grille</button>
-            </div>
-          )}
-        </div>
-
-        <div className={styles.pad} aria-label="Pavé de chiffres">
-          {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => (
-            <button key={n} type="button" className={styles.key} onClick={() => play(n)} disabled={remaining(n) === 0} aria-label={`Placer ${n}`}>
-              {n}
-              <span className={styles.left} aria-hidden="true">{remaining(n)}</span>
-            </button>
-          ))}
-          <button type="button" className={`${styles.key} ${styles.erase}`} onClick={() => play(0)}>Effacer</button>
-        </div>
+        {puzzle && (
+          <SudokuBoard key={partie} puzzle={puzzle} solution={solution} values={values} paused={paused} done={done} onPlay={play}>
+            {paused && <p className={`title ${styles.overlay}`}>Pause café</p>}
+            {done && (
+              <div className={styles.finish} role="status">
+                <p className="label">Ligne d’arrivée</p>
+                <p className={`title tabular ${styles.finishTime}`}>{fmt(seconds)}</p>
+                <p>{errors === 0 ? 'Sans une seule erreur. Respect.' : `${errors} erreur${errors > 1 ? 's' : ''} en route. Ça arrive aux meilleurs.`}</p>
+                <button type="button" className={styles.again} onClick={() => newGame(level)}>Nouvelle grille</button>
+              </div>
+            )}
+          </SudokuBoard>
+        )}
 
         <button type="button" className={`label ${styles.newGrid}`} onClick={() => newGame(level)}>Nouvelle grille ↻</button>
       </div>

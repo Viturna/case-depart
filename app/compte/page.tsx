@@ -71,6 +71,7 @@ export default async function ComptePage() {
                         {order.telechargements.map((t) => (
                           <li key={t.nom}>
                             <span>{t.nom}</span>
+                            <a className={styles.orderDownload} href={`/jouer/carnet/${t.slug}`} aria-label={`Jouer en ligne : ${t.nom}`}>Jouer</a>
                             {t.liens.map((l) => <a key={l.format} className={styles.orderDownload} href={l.url} aria-label={`Télécharger ${t.nom}, ${l.format}`}>{l.format}</a>)}
                           </li>
                         ))}

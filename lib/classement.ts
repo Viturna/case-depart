@@ -4,12 +4,19 @@ import { generateDaily, todayUTC, type Level } from '@/lib/dailyChallenge';
 const LEVEL: Level = 'sprint';
 const MODE = 'gratuit';
 
+const secondesDepuis = (debut: string) => Math.max(1, Math.round((Date.now() - new Date(debut).getTime()) / 1000));
+
 export interface DailyGrilleResult {
   puzzle: number[];
   bestSeconds: number | null;
+  /** Secondes écoulées depuis la première ouverture de la grille. */
+  elapsed: number;
 }
 
-/** Démarre/relance une tentative (rafraîchit started_at) et renvoie la grille du jour. */
+/**
+ * Ouvre la grille du jour. Le chrono part à la première ouverture et ne se relance jamais :
+ * sinon il suffirait de résoudre la grille, de la rouvrir et de renvoyer la solution en une seconde.
+ */
 export async function startDailyAttempt(userId: string): Promise<DailyGrilleResult> {
   const admin = createAdminClient();
   const date = todayUTC();
@@ -19,19 +26,16 @@ export async function startDailyAttempt(userId: string): Promise<DailyGrilleResu
     .from('classement_attempts')
     .upsert(
       { user_id: userId, date, level: LEVEL, mode: MODE, started_at: new Date().toISOString() },
-      { onConflict: 'user_id,date,level,mode' }
+      { onConflict: 'user_id,date,level,mode', ignoreDuplicates: true }
     );
 
-  const { data: existing } = await admin
-    .from('classement_scores')
-    .select('seconds')
-    .eq('user_id', userId)
-    .eq('date', date)
-    .eq('level', LEVEL)
-    .eq('mode', MODE)
-    .maybeSingle();
+  const moi = { user_id: userId, date, level: LEVEL, mode: MODE };
+  const [{ data: attempt }, { data: existing }] = await Promise.all([
+    admin.from('classement_attempts').select('started_at').match(moi).maybeSingle(),
+    admin.from('classement_scores').select('seconds').match(moi).maybeSingle(),
+  ]);
 
-  return { puzzle, bestSeconds: existing?.seconds ?? null };
+  return { puzzle, bestSeconds: existing?.seconds ?? null, elapsed: attempt ? secondesDepuis(attempt.started_at) : 0 };
 }
 
 export interface SubmitResult {
@@ -44,7 +48,7 @@ export interface SubmitResult {
 }
 
 /** Vérifie la grille soumise contre la solution recalculée, et le temps contre started_at serveur. */
-export async function submitDailyScore(userId: string, grid: number[], errors: number): Promise<SubmitResult> {
+export async function submitDailyScore(userId: string, grid: number[]): Promise<SubmitResult> {
   if (!Array.isArray(grid) || grid.length !== 81) {
     return { ok: false, error: 'Grille invalide.' };
   }
@@ -71,7 +75,7 @@ export async function submitDailyScore(userId: string, grid: number[], errors: n
     return { ok: false, error: "Aucune tentative en cours, recharge la grille du jour." };
   }
 
-  const seconds = Math.max(1, Math.round((Date.now() - new Date(attempt.started_at).getTime()) / 1000));
+  const seconds = secondesDepuis(attempt.started_at);
 
   const { data: existing } = await admin
     .from('classement_scores')
@@ -93,7 +97,7 @@ export async function submitDailyScore(userId: string, grid: number[], errors: n
         level: LEVEL,
         mode: MODE,
         seconds,
-        errors,
+        errors: 0,
       },
       { onConflict: 'user_id,date,level,mode' }
     );

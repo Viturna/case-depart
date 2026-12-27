@@ -69,7 +69,7 @@ const avantages = [
   { titre: 'Imprime chez toi', texte: 'PDF reçus tout de suite, en A4 et en A5 livret.', icon: 'crayon' },
   { titre: 'Noir et blanc OK', texte: 'Grilles pensées pour ménager ton encre.', icon: 'gomme' },
   { titre: 'Des pauses dedans', texte: 'Des mini-jeux et des histoires vraies entre deux grilles.', icon: 'tasse' },
-  { titre: 'En ligne aussi', texte: 'Une nouvelle grille au chrono chaque jour sur le site.', icon: 'chrono' },
+  { titre: 'En ligne aussi', texte: 'Les grilles d’un carnet acheté se jouent aussi sur le site, au chrono.', icon: 'chrono' },
 ] as const;
 
 const faq = [
@@ -106,7 +106,7 @@ export default function ProductDetailClient({ product, allProducts }: ProductDet
   const soon = product.disponibilite === 'bientot';
   const free = product.prix === 0;
   const priceLabel = free ? 'Gratuit' : product.prix.toFixed(2).replace('.', ',') + ' €';
-  const specs = ['PDF', product.grilles, product.pages, product.format, 'Corrections incluses'].filter(Boolean);
+  const specs = ['PDF', !free && 'Jouable en ligne', product.grilles, product.pages, product.format, 'Corrections incluses'].filter(Boolean);
 
   const handleAddToCart = () => {
     addItem({

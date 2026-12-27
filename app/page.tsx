@@ -81,7 +81,7 @@ const avis = [
 ];
 
 const faq = [
-  { question: 'Comment je reçois mon carnet ?', answer: 'Par e-mail, en PDF, juste après le paiement. Tu l’imprimes chez toi en A4 ou en A5 livret.' },
+  { question: 'Comment je reçois mon carnet ?', answer: 'Par e-mail, en PDF, juste après le paiement. Tu l’imprimes chez toi en A4 ou en A5 livret, ou tu joues ses grilles en ligne depuis ton compte.' },
   { question: 'Il me faut une imprimante couleur ?', answer: 'Non. Les grilles sont pensées pour le noir et blanc. Seules la couverture et les ravitaillements profitent de la couleur.' },
   { question: 'Le jeu en ligne, c’est quoi ?', answer: 'Des grilles à jouer dans le navigateur, avec chrono et classement. Le Pass Podium ajoute l’accès illimité et le défi du lundi.' },
 ];

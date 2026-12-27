@@ -9,8 +9,8 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: 'Connexion requise' }, { status: 401 });
   }
 
-  const { grid, errors } = (await req.json()) as { grid?: number[]; errors?: number };
-  const result = await submitDailyScore(user.id, grid || [], Number(errors) || 0);
+  const { grid } = (await req.json()) as { grid?: number[] };
+  const result = await submitDailyScore(user.id, grid || []);
 
   if (!result.ok) {
     return NextResponse.json({ error: result.error }, { status: 400 });

@@ -42,3 +42,6 @@ next-env.d.ts
 
 # Clés du n8n local
 /automation/.env
+
+# Contient une clé Stripe
+/.agents/mcp_config.json

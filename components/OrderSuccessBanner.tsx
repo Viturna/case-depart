@@ -70,11 +70,13 @@ export default function OrderSuccessBanner() {
             'Tes carnets de Sudoku sont prêts et ton e-mail de confirmation a été expédié !'
           )}
         </p>}
+        {telechargements.length > 0 && <p>Pour jouer en ligne, connecte-toi avec un compte à cette même adresse.</p>}
         {telechargements.length > 0 && (
           <ul style={{ listStyle: 'none', display: 'grid', gap: '12px', marginTop: '8px' }}>
             {telechargements.map((t) => (
               <li key={t.nom} style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center', justifyContent: 'center' }}>
                 <strong>{t.nom}</strong>
+                <Button href={`/jouer/carnet/${t.slug}`} size="sm">Jouer en ligne</Button>
                 {t.liens.map((l) => <Button key={l.format} href={l.url} size="sm" aria-label={`Télécharger ${t.nom}, ${l.format}`}>PDF {l.format}</Button>)}
               </li>
             ))}

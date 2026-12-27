@@ -25,7 +25,7 @@ export default function RankedGame() {
   const [selected, setSelected] = useState<number | null>(null);
   const [seconds, setSeconds] = useState(0);
   const [bestSeconds, setBestSeconds] = useState<number | null>(null);
-  const [result, setResult] = useState<{ seconds: number; rank: number; isNewBest: boolean } | null>(null);
+  const [result, setResult] = useState<{ seconds: number; rank: number } | null>(null);
   const [submitError, setSubmitError] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [leaderboard, setLeaderboard] = useState<LeaderboardEntry[]>([]);
@@ -53,10 +53,11 @@ export default function RankedGame() {
       .then((r) => r.json())
       .then((data) => {
         if (data.puzzle) {
+          setBestSeconds(data.bestSeconds ?? null);
+          if (data.bestSeconds != null) return; // Déjà résolue aujourd'hui.
           setPuzzle(data.puzzle);
           setValues(data.puzzle);
-          setBestSeconds(data.bestSeconds ?? null);
-          setSeconds(0);
+          setSeconds(data.elapsed ?? 0);
           setSelected(null);
         }
       });
@@ -80,14 +81,14 @@ export default function RankedGame() {
     fetch('/api/classement/score', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ grid: values, errors: 0 }),
+      body: JSON.stringify({ grid: values }),
     })
       .then((r) => r.json())
       .then((data) => {
         if (data.error) {
           setSubmitError(data.error);
         } else {
-          setResult({ seconds: data.seconds, rank: data.rank, isNewBest: data.isNewBest });
+          setResult({ seconds: data.seconds, rank: data.rank });
           loadLeaderboard();
         }
       })
@@ -119,7 +120,7 @@ export default function RankedGame() {
   const sel = selected;
   const selValue = sel !== null ? values[sel] : 0;
   const remaining = (n: number) => 9 - values.filter((v) => v === n).length;
-  const myBest = leaderboard.find((e) => e.isYou)?.seconds ?? null;
+  const myBest = bestSeconds ?? leaderboard.find((e) => e.isYou)?.seconds ?? null;
 
   if (!authChecked) return null;
 
@@ -136,9 +137,10 @@ export default function RankedGame() {
     return (
       <div className={rankedStyles.wrap}>
         <div className={rankedStyles.gate}>
-          <p>Une grille Sprint, la même pour tout le monde aujourd’hui. Le chrono démarre quand tu cliques.</p>
-          {myBest !== null && <p className={rankedStyles.empty}>Ton meilleur temps aujourd’hui : {fmt(myBest)}.</p>}
-          <button type="button" className={rankedStyles.gateLink} onClick={loadGrille}>Commencer le défi →</button>
+          <p>Une grille Sprint, la même pour tout le monde aujourd’hui. Le chrono part à ton premier clic et ne s’arrête plus : un seul essai par jour.</p>
+          {myBest !== null
+            ? <p>C’est fait pour aujourd’hui : {fmt(myBest)}. Nouvelle grille demain.</p>
+            : <button type="button" className={rankedStyles.gateLink} onClick={loadGrille}>Commencer le défi →</button>}
         </div>
 
         <aside className={rankedStyles.leaderboard}>
@@ -167,7 +169,6 @@ export default function RankedGame() {
         <div className={styles.bar}>
           <div className={styles.stats}>
             <p className="label muted">Niveau <span>Sprint</span></p>
-            <p className="label muted">Meilleur temps du jour <span className="tabular">{bestSeconds !== null ? fmt(bestSeconds) : '—'}</span></p>
           </div>
         </div>
 
@@ -209,10 +210,8 @@ export default function RankedGame() {
                 <p className="label">Soumis au classement</p>
                 <p className={`title tabular ${styles.finishTime}`}>{fmt(result.seconds)}</p>
                 <p>
-                  {result.isNewBest ? 'Nouveau record du jour. ' : 'Pas mieux que ton essai précédent, mais soumis quand même. '}
-                  Classé {result.rank}{result.rank === 1 ? 'er' : 'e'} aujourd’hui.
+                  Classé {result.rank}{result.rank === 1 ? 'er' : 'e'} aujourd’hui. Nouvelle grille demain.
                 </p>
-                <button type="button" className={styles.again} onClick={loadGrille}>Retenter</button>
               </div>
             )}
           </div>
