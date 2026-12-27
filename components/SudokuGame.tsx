@@ -149,7 +149,7 @@ function SudokuGameInner() {
         <p>
           Tu as joué tes {limit} grilles gratuites d’aujourd’hui. Le Pass Podium débloque les parties illimitées, à vie, pour 4,99 €.
         </p>
-        <a className={styles.gateLink} href="/jouer#podium">Débloquer avec le Pass Podium →</a>
+        <Link className={styles.gateLink} href="/jouer#podium">Débloquer avec le Pass Podium →</Link>
       </div>
     );
   }

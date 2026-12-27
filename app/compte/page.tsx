@@ -1,4 +1,5 @@
 import React from 'react';
+import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import Tag from '@/components/Tag';
@@ -53,7 +54,7 @@ export default async function ComptePage() {
           <div className={styles.section}>
             <h2 className={styles.sectionTitle}>Mes commandes</h2>
             {orders.length === 0 ? (
-              <p className={styles.hint}>Aucune commande pour l&apos;instant. <a href="/carnets">Voir les carnets</a>.</p>
+              <p className={styles.hint}>Aucune commande pour l&apos;instant. <Link href="/carnets">Voir les carnets</Link>.</p>
             ) : (
               <ul className={styles.orderList}>
                 {orders.map((order) => (
@@ -71,7 +72,7 @@ export default async function ComptePage() {
                         {order.telechargements.map((t) => (
                           <li key={t.nom}>
                             <span>{t.nom}</span>
-                            <a className={styles.orderDownload} href={`/jouer/carnet/${t.slug}`} aria-label={`Jouer en ligne : ${t.nom}`}>Jouer</a>
+                            <Link className={styles.orderDownload} href={`/jouer/carnet/${t.slug}`} aria-label={`Jouer en ligne : ${t.nom}`}>Jouer</Link>
                             {t.liens.map((l) => <a key={l.format} className={styles.orderDownload} href={l.url} aria-label={`Télécharger ${t.nom}, ${l.format}`}>{l.format}</a>)}
                           </li>
                         ))}

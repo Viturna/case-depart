@@ -1,4 +1,5 @@
 import React from 'react';
+import Link from 'next/link';
 import PageLegale from '@/components/PageLegale';
 
 export const metadata = {
@@ -32,8 +33,8 @@ export default function MentionsLegalesPage() {
         reproduction ou revente sans accord écrit est interdite.
       </p>
       <p>
-        À lire aussi : les <a href="/cgv">conditions générales de vente</a> et
-        la <a href="/politique-confidentialite">politique de confidentialité</a>.
+        À lire aussi : les <Link href="/cgv">conditions générales de vente</Link> et
+        la <Link href="/politique-confidentialite">politique de confidentialité</Link>.
       </p>
     </PageLegale>
   );

@@ -1,4 +1,5 @@
 import React from 'react';
+import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 
@@ -46,7 +47,7 @@ export default function PolitiqueConfidentialitePage() {
           <p>
             Conformément au RGPD, vous pouvez à tout moment accéder à vos données, les corriger ou
             demander la suppression de votre compte depuis la page{' '}
-            <a href="/compte">Mon compte</a>, ou en nous écrivant à{' '}
+            <Link href="/compte">Mon compte</Link>, ou en nous écrivant à{' '}
             <a href="mailto:contact@viturna.fr">contact@viturna.fr</a>.
           </p>
 

@@ -1,4 +1,5 @@
 import React from 'react';
+import Link from 'next/link';
 import PageLegale from '@/components/PageLegale';
 
 export const metadata = {
@@ -70,7 +71,7 @@ export default function CgvPage() {
       <h2>8. Tes données</h2>
       <p>
         Elles servent à livrer ta commande. Le détail est dans
-        la <a href="/politique-confidentialite">politique de confidentialité</a>.
+        la <Link href="/politique-confidentialite">politique de confidentialité</Link>.
       </p>
 
       <h2>9. En cas de litige</h2>
