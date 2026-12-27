@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
-import { getLatestStarterDownloadUrl, recordStarterLead } from '@/lib/carnetDelivery';
+import { recordStarterLead, telechargementsProduits } from '@/lib/carnetDelivery';
+import { sendStarterEmail } from '@/lib/mailer';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -17,24 +18,11 @@ export async function POST(req: Request) {
 
     await recordStarterLead({ email: trimmedEmail, consentement: true, theme: 'noel', source: 'site' });
 
-    const downloadUrl = await getLatestStarterDownloadUrl();
-    const apiKey = process.env.RESEND_API_KEY;
-    const fromEmail = process.env.EMAIL_FROM || 'Case Départ <contact@viturna.fr>';
-
-    if (apiKey && downloadUrl) {
-      await fetch('https://api.resend.com/emails', {
-        method: 'POST',
-        headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          from: fromEmail,
-          to: trimmedEmail,
-          subject: '🎁 Ton Starter Case Départ est là !',
-          html: `<div style="font-family:Arial,Helvetica,sans-serif;color:#161616;max-width:480px;margin:0 auto;padding:32px 24px;"><p style="font-family:'Arial Black',Impact,Arial,sans-serif;font-size:24px;font-weight:900;letter-spacing:-0.01em;margin:0 0 20px;">Ton Starter est là</p><p style="font-size:16px;line-height:1.5;">Ton Starter Case Départ est prêt. C'est un mini-carnet de 3 grilles pour tester le concept avant de plonger dans le grand bain !</p><p style="margin:28px 0;"><a href="${downloadUrl}" style="display:inline-block;background:#041735;color:#ffffff;padding:14px 28px;border-radius:2px;text-decoration:none;font-weight:700;letter-spacing:0.02em;">Télécharger le Starter</a></p><p style="font-size:16px;line-height:1.5;">Le lien est valable <strong>7 jours</strong>.</p><p style="font-size:16px;">Bonne course ! 🏁</p><p style="font-size:13px;color:#6B6B6B;margin-top:32px;border-top:1px solid #EFEFEF;padding-top:16px;">Case Départ · Sudokus modernes</p></div>`,
-        }),
-      });
+    const telechargements = await telechargementsProduits(['le-starter']);
+    if (telechargements.length === 0 || !(await sendStarterEmail(trimmedEmail, telechargements))) {
+      return NextResponse.json({ error: 'Le Starter n’a pas pu partir. Réessaie dans un instant.' }, { status: 502 });
     }
-
-    return NextResponse.json({ ok: true, delivered: Boolean(downloadUrl) });
+    return NextResponse.json({ ok: true });
   } catch (err) {
     console.error('Starter lead error:', err);
     return NextResponse.json({ error: 'Erreur interne' }, { status: 500 });

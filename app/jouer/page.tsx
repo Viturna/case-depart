@@ -7,12 +7,15 @@ import SudokuGame from '@/components/SudokuGame';
 import RankedGame from '@/components/RankedGame';
 import Tabs from '@/components/Tabs';
 import PodiumBuyButton from '@/components/PodiumBuyButton';
+import { pageMeta } from '@/lib/site';
 import styles from './page.module.css';
 
-export const metadata = {
-  title: 'Jouer en ligne — Case Départ',
-  description: 'Une grille de sudoku à jouer dans le navigateur, trois niveaux et un chrono. Le Pass Podium ajoute le classement.',
-};
+export const metadata = pageMeta({
+  title: 'Sudoku en ligne gratuit : la grille du jour',
+  description: 'Joue au sudoku en ligne, gratuitement et sans rien installer : trois niveaux, un chrono et un défi classé chaque jour.',
+  path: '/jouer',
+  image: 'jouer',
+});
 
 const regles = [
   'Chaque ligne, colonne et bloc 3×3 contient les chiffres de 1 à 9, une seule fois.',

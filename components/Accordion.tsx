@@ -47,11 +47,9 @@ export default function Accordion({
                 +
               </span>
             </button>
-            {isOpen && (
-              <div className={styles.content}>
-                <p>{item.answer}</p>
-              </div>
-            )}
+            <div className={styles.content} hidden={!isOpen}>
+              <p>{item.answer}</p>
+            </div>
           </div>
         );
       })}

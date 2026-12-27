@@ -3,28 +3,32 @@
 import React, { useEffect, useState } from 'react';
 import styles from './CartDrawer.module.css';
 import { useCart } from '@/context/CartContext';
-import { createClient } from '@/lib/supabase/client';
 import Button from './Button';
 import Doodle from './Doodle';
 
+const ERREUR_PAIEMENT = 'Le paiement n’a pas pu démarrer. Rien n’a été débité : réessaie dans un instant.';
+
 export default function CartDrawer() {
-  const { items, removeItem, clearCart, cartTotal, isCartOpen, setIsCartOpen } = useCart();
+  const { items, removeItem, cartTotal, isCartOpen, setIsCartOpen } = useCart();
   const [email, setEmail] = useState('');
   const [accountEmail, setAccountEmail] = useState('');
-  const [isOrdered, setIsOrdered] = useState(false);
   const [loading, setLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
 
   // Si connecté, utilise l'e-mail du compte pour que la commande apparaisse dans l'historique.
+  // Supabase n'est chargé qu'à l'ouverture du panier : il pèse autant que tout le reste de la page.
   useEffect(() => {
-    const supabase = createClient();
-    supabase.auth.getUser().then(({ data: { user } }) => {
-      if (user?.email) {
-        setAccountEmail(user.email);
-        setEmail(user.email);
-      }
-    });
-  }, []);
+    if (!isCartOpen) return;
+    import('@/lib/supabase/client')
+      .then(({ createClient }) => createClient().auth.getUser())
+      .then(({ data: { user } }) => {
+        if (user?.email) {
+          setAccountEmail(user.email);
+          setEmail((saisi) => saisi || user.email!);
+        }
+      })
+      .catch(() => {}); // Sans compte joignable, l'e-mail se saisit à la main.
+  }, [isCartOpen]);
 
   if (!isCartOpen) return null;
 
@@ -41,13 +45,7 @@ export default function CartDrawer() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           items: items.map((item) => ({
-            id: item.id,
             slug: item.slug,
-            title: item.nom,
-            format: item.format,
-            gift: item.isGift,
-            recipientName: item.recipientName,
-            price: item.prix,
           })),
           email: email.trim(),
         }),
@@ -57,23 +55,13 @@ export default function CartDrawer() {
       if (response.ok && data.url) {
         window.location.href = data.url;
       } else {
-        // Fallback simulation si clé de test invalide ou problème réseau
-        console.warn('Fallback simulated order:', data.error);
-        setIsOrdered(true);
+        setErrorMessage(data.error || ERREUR_PAIEMENT);
       }
-    } catch (err) {
-      console.warn('Stripe checkout error, fallback simulated:', err);
-      setIsOrdered(true);
+    } catch {
+      setErrorMessage(ERREUR_PAIEMENT);
     } finally {
       setLoading(false);
     }
-  };
-
-  const handleFinish = () => {
-    clearCart();
-    setIsOrdered(false);
-    setIsCartOpen(false);
-    setEmail('');
   };
 
   return (
@@ -96,23 +84,7 @@ export default function CartDrawer() {
         </div>
 
         <div className={styles.body}>
-          {isOrdered ? (
-            <div className={styles.checkoutSuccess} role="alert">
-              <h3 className={styles.itemName}>Paiement simulé validé !</h3>
-              <p style={{ fontFamily: 'var(--font-body)', fontSize: '15px', lineHeight: 1.5, margin: 0 }}>
-                Merci pour ta commande ! Un e-mail contenant tes liens de téléchargement directs en PDF (A4 &amp; A5 livret) a été simulé et expédié à :
-              </p>
-              <div style={{ fontFamily: 'var(--font-body)', fontWeight: 600, fontSize: '14px', wordBreak: 'break-all' }}>
-                {email}
-              </div>
-              <p className="m" style={{ fontSize: '11px', marginTop: '8px' }}>
-                Mode démo actif : aucun prélèvement bancaire réel.
-              </p>
-              <Button size="md" variant="primary" onClick={handleFinish}>
-                Fermer le panier
-              </Button>
-            </div>
-          ) : items.length === 0 ? (
+          {items.length === 0 ? (
             <div className={styles.empty}>
               <Doodle nom="fantome" className={styles.fantome} />
               <p>Ton panier est vide. Choisis un carnet pour prendre le départ !</p>
@@ -126,8 +98,7 @@ export default function CartDrawer() {
                   <span className={styles.itemPrice}>{item.prixAffiche}</span>
                 </div>
                 <div className={styles.itemMeta}>
-                  <span>Format : {item.format}</span>
-                  {item.isGift && <span> · Version à offrir ({item.recipientName || 'Prénom'})</span>}
+                  <span>PDF A4 et A5 livret</span>
                 </div>
                 <button
                   type="button"
@@ -141,7 +112,7 @@ export default function CartDrawer() {
           )}
         </div>
 
-        {!isOrdered && items.length > 0 && (
+        {items.length > 0 && (
           <div className={styles.footer}>
             <div className={styles.totalRow}>
               <span className={styles.totalLabel}>Total à payer</span>
@@ -164,7 +135,7 @@ export default function CartDrawer() {
                 </div>
               )}
               {errorMessage && (
-                <div style={{ color: 'var(--erreur)', fontSize: 'var(--fs-small)' }}>
+                <div role="alert" style={{ color: 'var(--erreur)', fontSize: 'var(--fs-small)' }}>
                   {errorMessage}
                 </div>
               )}

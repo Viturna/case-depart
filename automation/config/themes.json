@@ -12,19 +12,17 @@
       "accent": "#E8D48A"
     },
     "illustrations": {
-      "couverture": "noel-sapin",
-      "coloriage": "noel-sapin"
+      "coloriage": "sapin"
     },
     "phraseCouverture": "Trente grilles avant le réveillon. Le sapin attendra.",
     "intro": "Un carnet pour tenir jusqu'au 24. Tu commences doucement, tu accélères, tu finis par une grille qui ne te fera aucun cadeau.",
-    "mentionRavitaillements": "Deux pauses : un coloriage après l'Échauffement, un tirage après le Sprint. Le chrono s'arrête. Pas toi.",
+    "mentionRavitaillements": "Deux ravitaillements : vrai ou faux, mots mêlés et coloriage après l'Échauffement, tirage, dessin caché et labyrinthe après le Sprint.",
     "coloriage": {
       "titre": "Le sapin à colorier",
       "consigne": "Quatre couleurs, pas une de plus. Colorie les cases vides, respire, reviens à la grille quand tu veux."
     },
     "tirage": {
       "titre": "Ton année à venir",
-      "consigne": "Repère la case étoilée de la dernière grille Sprint. Le chiffre que tu y écris est ton chiffre clé. Lis le présage qui porte le même numéro.",
       "textes": [
         "Janvier démarre sur une case vide. Remplis-la sans réfléchir, tu corrigeras en février.",
         "Février te mettra face à un 9 récalcitrant. Regarde ailleurs : la solution est dans la ligne d'à côté.",
@@ -47,7 +45,102 @@
       "titre": "#9B1417",
       "encreCouv": "#A82B42",
       "encreGrille": "#A01211",
-      "illustration": "noel"
+      "illustration": "noel",
+      "vif": "#FFBBEF"
+    },
+    "jeux": {
+      "quiz": [
+        {
+          "affirmation": "« Jingle Bells » est la première chanson jouée dans l'espace.",
+          "vrai": true,
+          "reponse": "En décembre 1965, l'équipage de Gemini 6 signale un ovni, puis sort un harmonica et des grelots cachés à bord.",
+          "source": "https://www.guinnessworldrecords.com/world-records/105444-first-song-played-in-space"
+        },
+        {
+          "affirmation": "C'est Coca-Cola qui a habillé le Père Noël en rouge.",
+          "vrai": false,
+          "reponse": "Il portait déjà du rouge. Les publicités lancées en 1931 ont surtout rendu cette tenue célèbre partout.",
+          "source": "https://www.coca-cola.ca/faqs/coca-cola-faqs-history/did-coca-cola-invent-santa-claus"
+        },
+        {
+          "affirmation": "Fêter Noël a déjà été puni d'une amende.",
+          "vrai": true,
+          "reponse": "Dans la colonie du Massachusetts, de 1659 à 1681, il en coûtait cinq shillings.",
+          "source": "https://www.massmoments.org/moment-details/christmas-celebration-outlawed.html"
+        },
+        {
+          "affirmation": "Au Japon, le poulet frit est un classique du repas de Noël.",
+          "vrai": true,
+          "reponse": "Tout part d'une campagne de KFC, en 1974 : « Kentucky for Christmas ». L'habitude est restée.",
+          "source": "https://www.smithsonianmag.com/arts-culture/why-japan-is-obsessed-with-kentucky-fried-chicken-on-christmas-1-161666960"
+        },
+        {
+          "affirmation": "En France, la première réponse du Père Noël par courrier a été écrite par un ministre.",
+          "vrai": false,
+          "reponse": "Par sa sœur ! En 1962, le ministre des Postes Jacques Marette confie la lettre à la psychanalyste Françoise Dolto.",
+          "source": "https://www.laposte.fr/patrimoine/coulisses-secretariat-pere-noel"
+        },
+        {
+          "affirmation": "La chèvre de paille géante de Gävle, en Suède, passe presque toujours les fêtes sans une égratignure.",
+          "vrai": false,
+          "reponse": "Depuis 1966, elle a été abîmée ou détruite une quarantaine de fois, le plus souvent par le feu.",
+          "source": "https://en.wikipedia.org/wiki/G%C3%A4vle_goat"
+        }
+      ],
+      "anecdotes": [
+        {
+          "texte": "On raconte qu'en 1858, une sécheresse priva les Vosges du Nord des pommes qui décoraient les sapins. Un verrier de Goetzenbruck souffla alors des boules en verre pour les remplacer.",
+          "source": "https://www.france.fr/fr/article/massif-des-vosges-fabrication-boule-de-noel/"
+        },
+        {
+          "texte": "Rudolph, le renne au nez rouge, est né en 1939 dans un livret offert aux enfants par une chaîne de grands magasins de Chicago.",
+          "source": "https://si.edu/stories/where-did-rudolph-get-his-shiny-nose"
+        },
+        {
+          "texte": "En 1955, des enfants américains appellent le Père Noël et tombent sur la défense aérienne : mauvais numéro. Le colonel joue le jeu. Depuis, l'armée suit le traîneau chaque année.",
+          "source": "https://www.smithsonianmag.com/blogs/air-space-museum/2020/12/21/why-norad-tracks-santa-claus/"
+        }
+      ],
+      "mots": [
+        "Guirlande",
+        "Traîneau",
+        "Renne",
+        "Lutin",
+        "Sapin",
+        "Bûche",
+        "Cadeau",
+        "Cheminée",
+        "Flocon",
+        "Bonnet",
+        "Marron",
+        "Réveillon"
+      ],
+      "dessin": {
+        "indice": "Il adore l'hiver. Le printemps, beaucoup moins.",
+        "nom": "un bonhomme de neige",
+        "modele": [
+          ".....#####.....",
+          ".....#####.....",
+          ".....#####.....",
+          "...#########...",
+          ".....#####.....",
+          "....##.#.##....",
+          "....#######....",
+          "....###.###....",
+          ".....#####.....",
+          "...#########...",
+          "..#####.#####..",
+          "..###########..",
+          "..#####.#####..",
+          "..###########..",
+          "...#########..."
+        ]
+      },
+      "labyrinthe": {
+        "consigne": "L'étoile s'est décrochée. Ramène-la jusqu'au sapin, sans traverser les murs.",
+        "depart": "etoile",
+        "arrivee": "sapin"
+      }
     }
   },
   "halloween": {
@@ -63,19 +156,17 @@
       "accent": "#E8D48A"
     },
     "illustrations": {
-      "couverture": "grille-generique",
-      "coloriage": "grille-generique"
+      "coloriage": "citrouille"
     },
     "phraseCouverture": "La nuit tombe. Les cases aussi.",
     "intro": "Un carnet pour les soirs où le soleil se couche trop tôt. Trois niveaux, deux pauses, aucune excuse.",
-    "mentionRavitaillements": "Un coloriage après l'Échauffement, un tirage après le Sprint. De quoi survivre à la nuit.",
+    "mentionRavitaillements": "Deux ravitaillements : vrai ou faux, mots mêlés et coloriage après l'Échauffement, tirage, dessin caché et labyrinthe après le Sprint.",
     "coloriage": {
       "titre": "La citrouille à colorier",
       "consigne": "Colorie les cases, laisse les filets respirer. Quatre couleurs maximum, comme un sort bien dosé."
     },
     "tirage": {
       "titre": "Ton destin de la nuit",
-      "consigne": "Repère la case étoilée de la dernière grille Sprint. Le chiffre que tu y écris est ton chiffre clé. Lis le présage qui porte le même numéro.",
       "textes": [
         "Tu es le fantôme : tu apparais, tu disparais, personne ne te voit arriver.",
         "Tu es la citrouille : creuse la question, la lumière est à l'intérieur.",
@@ -98,7 +189,102 @@
       "titre": "#8A2C02",
       "encreCouv": "#A83A06",
       "encreGrille": "#9A3304",
-      "illustration": "halloween"
+      "illustration": "halloween",
+      "vif": "#FEC48C"
+    },
+    "jeux": {
+      "quiz": [
+        {
+          "affirmation": "Les premières lanternes d'Halloween étaient des navets.",
+          "vrai": true,
+          "reponse": "En Irlande et en Écosse, on creusait des navets. La citrouille a pris le relais en Amérique, chez les émigrants.",
+          "source": "https://www.nationalgeographic.com/history/article/the-twisted-transatlantic-tale-of-american-jack-o-lanterns"
+        },
+        {
+          "affirmation": "Pour un botaniste, la citrouille est un légume.",
+          "vrai": false,
+          "reponse": "C'est un fruit, et même une baie. Le mot « légume » appartient à la cuisine.",
+          "source": "https://www.futura-sciences.com/planete/definitions/botanique-citrouille-19757/"
+        },
+        {
+          "affirmation": "Les chauves-souris sont aveugles.",
+          "vrai": false,
+          "reponse": "Leurs petits yeux sont très sensibles. L'écholocation s'ajoute à la vue, elle ne la remplace pas.",
+          "source": "https://www.usgs.gov/faqs/are-bats-blind"
+        },
+        {
+          "affirmation": "Le magicien Houdini est mort un 31 octobre.",
+          "vrai": true,
+          "reponse": "C'était en 1926, le jour d'Halloween.",
+          "source": "https://blogs.loc.gov/loc/2020/10/hollywood-houdini-and-the-halloween-seance-of-1936/"
+        },
+        {
+          "affirmation": "En 1938, « La Guerre des mondes » à la radio a jeté toute l'Amérique dans la rue.",
+          "vrai": false,
+          "reponse": "Quelques auditeurs ont eu peur, pas tout le pays. Les journaux, rivaux de la radio, ont beaucoup exagéré.",
+          "source": "https://www.npr.org/sections/thetwo-way/2013/10/30/241797346/75-years-ago-war-of-the-worlds-started-a-panic-or-did-it"
+        },
+        {
+          "affirmation": "Une citrouille a déjà dépassé 1 400 kilos.",
+          "vrai": true,
+          "reponse": "1 431,5 kilos, en octobre 2026, dans le Rhode Island. Le record précédent avait tenu une semaine.",
+          "source": "https://www.guinnessworldrecords.com/world-records/heaviest-pumpkin"
+        }
+      ],
+      "anecdotes": [
+        {
+          "texte": "Houdini avait promis à sa femme Bess de lui faire signe depuis l'au-delà. Elle a tenu une séance chaque Halloween pendant dix ans. Il n'est jamais venu.",
+          "source": "https://blogs.loc.gov/loc/2020/10/hollywood-houdini-and-the-halloween-seance-of-1936/"
+        },
+        {
+          "texte": "Au Moyen Âge, en Angleterre, on frappait aux portes à la Toussaint pour échanger des prières contre un petit gâteau. Beaucoup y voient l'ancêtre de « un bonbon ou un sort ».",
+          "source": "https://www.history.co.uk/articles/souling-the-forgotten-halloween-tradition"
+        },
+        {
+          "texte": "Une pipistrelle ne pèse que quelques grammes, mais elle peut avaler plusieurs centaines d'insectes en une nuit.",
+          "source": "https://ptes.org/bats-gnats-and-stats/"
+        }
+      ],
+      "mots": [
+        "Citrouille",
+        "Fantôme",
+        "Sorcière",
+        "Squelette",
+        "Vampire",
+        "Araignée",
+        "Chaudron",
+        "Balai",
+        "Momie",
+        "Hibou",
+        "Bonbon",
+        "Minuit"
+      ],
+      "dessin": {
+        "indice": "Il traverse les murs, mais jamais sans faire « bouh ».",
+        "nom": "un fantôme",
+        "modele": [
+          ".....#####.....",
+          "...#########...",
+          "..###########..",
+          "..##..###..##..",
+          ".###..###..###.",
+          ".###..###..###.",
+          ".#############.",
+          ".#####...#####.",
+          ".#####...#####.",
+          ".#############.",
+          ".#############.",
+          ".#############.",
+          ".#############.",
+          ".##.###.###.##.",
+          ".#...#...#...#."
+        ]
+      },
+      "labyrinthe": {
+        "consigne": "La bougie est partie sans sa citrouille. Ramène la lumière à la maison.",
+        "depart": "etoile",
+        "arrivee": "citrouille"
+      }
     }
   },
   "saint-valentin": {
@@ -114,19 +300,17 @@
       "accent": "#E8D48A"
     },
     "illustrations": {
-      "couverture": "grille-generique",
-      "coloriage": "grille-generique"
+      "coloriage": "coeur"
     },
     "phraseCouverture": "Deux crayons, une grille, aucun compromis.",
     "intro": "Un carnet à faire à deux, ou seul si l'autre préfère regarder. Les grilles ne jugent pas.",
-    "mentionRavitaillements": "Un coloriage après l'Échauffement, un tirage après le Sprint. À partager sans se disputer.",
+    "mentionRavitaillements": "Deux ravitaillements : vrai ou faux, mots mêlés et coloriage après l'Échauffement, tirage, dessin caché et labyrinthe après le Sprint.",
     "coloriage": {
       "titre": "Le cœur en cases",
       "consigne": "Colorie les cases du cœur. Si vous êtes deux, chacun choisit deux couleurs et assume."
     },
     "tirage": {
       "titre": "Compatibilité",
-      "consigne": "Repère la case étoilée de la dernière grille Sprint. Le chiffre que tu y écris est votre chiffre clé. Lisez le présage qui porte le même numéro.",
       "textes": [
         "Vous êtes le duo qui se dispute sur la première case, puis se réconcilie sur la dernière.",
         "Vous êtes la paire nue : deux, et personne d'autre ne peut entrer.",
@@ -142,6 +326,114 @@
     "citation": {
       "texte": "L'amour, c'est accepter que l'autre écrive un 7 là où tu voulais un 3.",
       "auteur": "Le crayon"
+    },
+    "coverColors": {
+      "fondCouverture": "#C4123A",
+      "fondGrille": "#FFF1F6",
+      "titre": "#FFDDF0",
+      "encreCouv": "#FFDDF0",
+      "encreGrille": "#B01035",
+      "vif": "#C4123A",
+      "dessins": [
+        "coeur",
+        "fleur",
+        "coeur",
+        "etoile"
+      ]
+    },
+    "jeux": {
+      "quiz": [
+        {
+          "affirmation": "Quand une pieuvre nage, ses trois cœurs battent plus fort.",
+          "vrai": false,
+          "reponse": "Elle en a bien trois, mais celui qui alimente le corps s'arrête quand elle nage. Voilà pourquoi elle préfère marcher.",
+          "source": "https://www.smithsonianmag.com/science-nature/ten-curious-facts-about-octopuses-7625828/"
+        },
+        {
+          "affirmation": "Au Japon, la Saint-Valentin a droit à une réponse un mois plus tard.",
+          "vrai": true,
+          "reponse": "Le 14 mars, c'est le « White Day » : qui a reçu un cadeau en rend un.",
+          "source": "https://web-japan.org/kidsweb/explore/calendar/march/whiteday.html"
+        },
+        {
+          "affirmation": "En Finlande, le 14 février est la fête des amis.",
+          "vrai": true,
+          "reponse": "« Ystävänpäivä » veut dire « jour de l'ami ». On envoie des cartes à ses copains.",
+          "source": "https://finland.fi/life-society/treasure-friendship/"
+        },
+        {
+          "affirmation": "Le duc d'Orléans a envoyé la première carte de Saint-Valentin depuis sa prison.",
+          "vrai": false,
+          "reponse": "Prisonnier à Londres après Azincourt, il a écrit un poème, pas une carte. Et il s'y dit déjà fatigué de l'amour.",
+          "source": "https://wordorigins.org/big-list-entries/valentine"
+        },
+        {
+          "affirmation": "Le cœur d'une baleine bleue peut ralentir jusqu'à deux battements par minute.",
+          "vrai": true,
+          "reponse": "Mesuré en 2019 pendant une plongée. En surface, il remonte à plus de 25.",
+          "source": "https://news.stanford.edu/stories/2019/11/first-ever-recording-blue-whales-heart-rate"
+        },
+        {
+          "affirmation": "Le manchot Adélie fait sa demande avec un seul galet, le plus beau.",
+          "vrai": false,
+          "reponse": "Il en apporte des tas : le galet sert à bâtir le nid. La grande demande en pierre est surtout une jolie légende.",
+          "source": "https://africacheck.org/fact-checks/fbchecks/penguins-use-pebbles-build-nests-they-dont-search-beach-perfect-pebble-present"
+        }
+      ],
+      "anecdotes": [
+        {
+          "texte": "En février 1477, Margery Brews écrit à John Paston et l'appelle son « Valentin ». C'est la plus vieille lettre de Saint-Valentin connue en anglais.",
+          "source": "https://news.artnet.com/art-world/oldest-valentine-medieval-women-british-library-2608210"
+        },
+        {
+          "texte": "Les manchots Adélie se volent des cailloux entre voisins. Les nids au bord de la colonie sont les plus cambriolés.",
+          "source": "https://antarcticsun.usap.gov/science/4684"
+        },
+        {
+          "texte": "Au Japon, le chocolat de la Saint-Valentin remonterait à une publicité de 1936, signée par un confiseur nommé Morozoff.",
+          "source": "https://www.nippon.com/en/features/jg00025/"
+        }
+      ],
+      "mots": [
+        "Amoureux",
+        "Bouquet",
+        "Chocolat",
+        "Tendresse",
+        "Baiser",
+        "Poème",
+        "Rose",
+        "Cupidon",
+        "Lettre",
+        "Secret",
+        "Flèche",
+        "Rendez-vous"
+      ],
+      "dessin": {
+        "indice": "Sur les ponts, on le ferme à deux, puis on perd la clé.",
+        "nom": "un cadenas",
+        "modele": [
+          "....#######....",
+          "...#########...",
+          "...##.....##...",
+          "...##.....##...",
+          "...##.....##...",
+          "...##.....##...",
+          ".#############.",
+          ".#############.",
+          ".###..###..###.",
+          ".##.........##.",
+          ".##.........##.",
+          ".###.......###.",
+          ".#####...#####.",
+          ".######.######.",
+          ".#############."
+        ]
+      },
+      "labyrinthe": {
+        "consigne": "Une fleur, un cœur, et quelques détours entre les deux. Trouve le chemin.",
+        "depart": "fleur",
+        "arrivee": "coeur"
+      }
     }
   },
   "paques": {
@@ -157,19 +449,17 @@
       "accent": "#E8D48A"
     },
     "illustrations": {
-      "couverture": "grille-generique",
-      "coloriage": "grille-generique"
+      "coloriage": "oeuf"
     },
     "phraseCouverture": "Cherche les œufs. Trouve les chiffres.",
     "intro": "Un carnet pour le long week-end. Tu casses des œufs, tu remplis des cases, tu recommences.",
-    "mentionRavitaillements": "Un coloriage après l'Échauffement, un tirage après le Sprint. La chasse est ouverte.",
+    "mentionRavitaillements": "Deux ravitaillements : vrai ou faux, mots mêlés et coloriage après l'Échauffement, tirage, dessin caché et labyrinthe après le Sprint.",
     "coloriage": {
       "titre": "L'œuf mosaïque",
       "consigne": "Colorie chaque zone sans déborder. Quatre couleurs, comme les quatre coins de la grille."
     },
     "tirage": {
       "titre": "Chasse au destin",
-      "consigne": "Repère la case étoilée de la dernière grille Sprint. Le chiffre que tu y écris est ton chiffre clé. Lis le présage qui porte le même numéro.",
       "textes": [
         "L'œuf en chocolat : tu caches bien tes talents, peut-être trop.",
         "L'œuf de Pâques : tu es plein de promesses, il suffit de casser la coquille.",
@@ -185,6 +475,114 @@
     "citation": {
       "texte": "Le lapin ne pond pas. Il livre, c'est différent.",
       "auteur": "La case départ"
+    },
+    "coverColors": {
+      "fondCouverture": "#FFE45C",
+      "fondGrille": "#FFFBE6",
+      "titre": "#2C5A12",
+      "encreCouv": "#2C5A12",
+      "encreGrille": "#2C5A12",
+      "vif": "#FFE45C",
+      "dessins": [
+        "oeuf",
+        "fleur",
+        "soleil",
+        "oeuf"
+      ]
+    },
+    "jeux": {
+      "quiz": [
+        {
+          "affirmation": "Pâques tombe toujours en avril.",
+          "vrai": false,
+          "reponse": "C'est le dimanche qui suit la première pleine lune du printemps : entre le 22 mars et le 25 avril.",
+          "source": "https://saf-astronomie.fr/la-date-de-paques/"
+        },
+        {
+          "affirmation": "L'île de Pâques porte le nom du jour où un Européen l'a vue.",
+          "vrai": true,
+          "reponse": "Le Néerlandais Jacob Roggeveen y arrive le dimanche de Pâques, le 5 avril 1722.",
+          "source": "https://en.wikipedia.org/wiki/Jacob_Roggeveen"
+        },
+        {
+          "affirmation": "En Suède, les enfants se déguisent en sorcières à Pâques.",
+          "vrai": true,
+          "reponse": "Ils frappent aux portes et échangent des cartes dessinées contre des bonbons.",
+          "source": "https://visitsweden.com/what-to-do/culture-history-and-art/swedish-traditions/easter-sweden/"
+        },
+        {
+          "affirmation": "Un œuf brun est plus nourrissant qu'un œuf blanc.",
+          "vrai": false,
+          "reponse": "La couleur dépend de la race de la poule. Ce qui compte, c'est ce qu'elle mange.",
+          "source": "https://cals.cornell.edu/news/2014/09/judging-egg-its-color"
+        },
+        {
+          "affirmation": "En Australie, le lapin de Pâques a un rival à longues oreilles.",
+          "vrai": true,
+          "reponse": "Le bilby, un petit marsupial menacé. On le vend en chocolat, et une part des ventes aide à le protéger.",
+          "source": "https://australiangeographic.com.au/topics/wildlife/2017/04/10-reasons-australians-should-celebrate-bilbies-not-bunnies-this-easter"
+        },
+        {
+          "affirmation": "À Bessières, près de Toulouse, l'omelette géante de Pâques demande 1 500 œufs.",
+          "vrai": false,
+          "reponse": "Il en faut dix fois plus : 15 000, cassés chaque lundi de Pâques.",
+          "source": "https://www.nationalgeographic.com/travel/article/experience-the-festival-of-the-giant-omelette"
+        }
+      ],
+      "anecdotes": [
+        {
+          "texte": "Un ferrailleur américain achète un œuf en or 14 000 dollars pour le fondre. C'était un œuf impérial de Fabergé, perdu depuis des décennies et estimé à plusieurs millions.",
+          "source": "https://www.pbs.org/newshour/arts/flea-market-find-turns-original-faberge-worth-millions"
+        },
+        {
+          "texte": "Regarde les oreilles de la poule : lobes blancs, œufs souvent blancs ; lobes rouges, œufs souvent bruns.",
+          "source": "https://agrilifetoday.tamu.edu/2024/06/03/cracking-the-mystery-on-chicken-eggs/"
+        },
+        {
+          "texte": "Le 25 avril est la date la plus tardive possible pour Pâques. C'est arrivé en 1943. Prochaine fois : 2038.",
+          "source": "https://www.imcce.fr/newsletter/docs/lesdatesdepaques.pdf"
+        }
+      ],
+      "mots": [
+        "Lapin",
+        "Poussin",
+        "Cloche",
+        "Chocolat",
+        "Jardin",
+        "Panier",
+        "Agneau",
+        "Printemps",
+        "Omelette",
+        "Jonquille",
+        "Coquille",
+        "Cachette"
+      ],
+      "dessin": {
+        "indice": "Grandes oreilles, gros planning au printemps.",
+        "nom": "un lapin",
+        "modele": [
+          "...##.....##...",
+          "..####...####..",
+          "..#.##...##.#..",
+          "..#.##...##.#..",
+          "..#.##...##.#..",
+          "..####...####..",
+          "...###...###...",
+          "...#########...",
+          "..###########..",
+          ".####.###.####.",
+          ".#############.",
+          ".######.######.",
+          ".#####...#####.",
+          "..###########..",
+          "....#######...."
+        ]
+      },
+      "labyrinthe": {
+        "consigne": "L'œuf a roulé au fond du jardin. Guide-le jusqu'à la fleur sans le casser.",
+        "depart": "oeuf",
+        "arrivee": "fleur"
+      }
     }
   },
   "fete-musique": {
@@ -200,19 +598,17 @@
       "accent": "#E8D48A"
     },
     "illustrations": {
-      "couverture": "grille-generique",
-      "coloriage": "grille-generique"
+      "coloriage": "portee"
     },
     "phraseCouverture": "Le sol est gratuit. Le solo aussi.",
     "intro": "Un carnet pour les soirées qui commencent tôt et finissent sur une grille. Trois niveaux, deux pauses, un rappel.",
-    "mentionRavitaillements": "Un coloriage après l'Échauffement, un tirage après le Sprint. Le concert continue.",
+    "mentionRavitaillements": "Deux ravitaillements : vrai ou faux, mots mêlés et coloriage après l'Échauffement, tirage, dessin caché et labyrinthe après le Sprint.",
     "coloriage": {
       "titre": "La portée à colorier",
       "consigne": "Colorie les notes, garde les filets visibles. Quatre couleurs, comme une bonne setlist."
     },
     "tirage": {
       "titre": "Quel instrument es-tu ?",
-      "consigne": "Repère la case étoilée de la dernière grille Sprint. Le chiffre que tu y écris est ton chiffre clé. Lis le présage qui porte le même numéro.",
       "textes": [
         "Tu es la batterie : tu donnes le tempo, même quand personne ne t'écoute.",
         "Tu es la guitare : trois accords suffisent pour retourner une soirée.",
@@ -228,6 +624,114 @@
     "citation": {
       "texte": "Le silence aussi est une note. Personne ne veut l'entendre.",
       "auteur": "Le chrono"
+    },
+    "coverColors": {
+      "fondCouverture": "#B4DCFF",
+      "fondGrille": "#F0F7FF",
+      "titre": "#143A94",
+      "encreCouv": "#143A94",
+      "encreGrille": "#143A94",
+      "vif": "#B4DCFF",
+      "dessins": [
+        "note",
+        "disque",
+        "etoile",
+        "note"
+      ]
+    },
+    "jeux": {
+      "quiz": [
+        {
+          "affirmation": "La Fête de la musique est née en France.",
+          "vrai": true,
+          "reponse": "Première édition le 21 juin 1982. Elle se joue aujourd'hui dans 120 pays.",
+          "source": "https://www.culture.gouv.fr/evenements-nationaux/Fete-de-la-musique"
+        },
+        {
+          "affirmation": "Écouter Mozart rend plus intelligent.",
+          "vrai": false,
+          "reponse": "L'étude de 1993 mesurait un petit coup de pouce de 10 à 15 minutes, sur un seul type d'exercice.",
+          "source": "https://en.wikipedia.org/wiki/Mozart_effect"
+        },
+        {
+          "affirmation": "Un concert commencé en Allemagne doit durer jusqu'en 2640.",
+          "vrai": true,
+          "reponse": "À Halberstadt, un orgue joue une pièce de John Cage pendant 639 ans. On vient de loin écouter un changement d'accord.",
+          "source": "https://www.smithsonianmag.com/smart-news/crowds-watch-an-organ-playing-a-639-year-long-song-change-chords-180983750/"
+        },
+        {
+          "affirmation": "La sonde Voyager emporte une chanson des Beatles.",
+          "vrai": false,
+          "reponse": "Le seul rock du disque envoyé vers les étoiles est « Johnny B. Goode », de Chuck Berry.",
+          "source": "https://science.nasa.gov/resource/chuck-berry-and-carl-sagan/"
+        },
+        {
+          "affirmation": "Une étude a trouvé que des vaches donnaient plus de lait avec de la musique lente.",
+          "vrai": true,
+          "reponse": "Environ 3 % de plus, en Angleterre, en 2001. Personne n'a encore confirmé le résultat.",
+          "source": "https://www.npr.org/sections/thesalt/2014/03/06/285314648/secret-life-of-cows-part-deux-milking-mood-music"
+        },
+        {
+          "affirmation": "La plus vieille flûte connue a environ 5 000 ans.",
+          "vrai": false,
+          "reponse": "Au moins 35 000 ans. Elle est taillée dans un os de vautour et vient d'une grotte allemande.",
+          "source": "https://www.nationalgeographic.com/culture/article/bone-flute-is-oldest-instrument--study-says"
+        }
+      ],
+      "anecdotes": [
+        {
+          "texte": "Jusqu'à un procès réglé en 2016, « Happy Birthday » rapportait jusqu'à deux millions de dollars de droits par an. La mélodie, elle, date de 1893.",
+          "source": "https://www.rollingstone.com/music/music-news/warner-music-settles-happy-birthday-lawsuit-for-14-million-182584/"
+        },
+        {
+          "texte": "Un air te trotte dans la tête ? Mâche un chewing-gum. Selon une étude de l'université de Reading, l'air revient moins souvent.",
+          "source": "https://archive.reading.ac.uk/news-events/2015/April/pr631000.html"
+        },
+        {
+          "texte": "En 1982, une enquête compte cinq millions de Français qui jouent d'un instrument. Le ministère de la Culture leur propose de sortir dans la rue : la Fête de la musique est lancée.",
+          "source": "https://www.culture.gouv.fr/evenements-nationaux/Fete-de-la-musique"
+        }
+      ],
+      "mots": [
+        "Guitare",
+        "Batterie",
+        "Trompette",
+        "Violon",
+        "Refrain",
+        "Concert",
+        "Micro",
+        "Piano",
+        "Chorale",
+        "Rythme",
+        "Accordéon",
+        "Partition"
+      ],
+      "dessin": {
+        "indice": "Il te met la musique dans la tête et laisse les voisins tranquilles.",
+        "nom": "un casque audio",
+        "modele": [
+          "....#######....",
+          "..###########..",
+          ".####.....####.",
+          ".##.........##.",
+          "###.........###",
+          "##...........##",
+          "##...........##",
+          "####.......####",
+          "#####.....#####",
+          "#####.....#####",
+          "#####.....#####",
+          "#####.....#####",
+          "#####.....#####",
+          "####.......####",
+          ".##.........##."
+        ]
+      },
+      "labyrinthe": {
+        "consigne": "La note cherche son disque. Aide-la à arriver avant le refrain.",
+        "depart": "note",
+        "arrivee": "disque"
+      }
     }
   },
   "multi-theme": {
@@ -243,19 +747,17 @@
       "accent": "#E8D48A"
     },
     "illustrations": {
-      "couverture": "grille-generique",
-      "coloriage": "grille-generique"
+      "coloriage": "patchwork"
     },
     "phraseCouverture": "Cinq thèmes, une année, aucune ligne droite.",
     "intro": "Un carnet qui traverse l'année : cinq escales, six grilles par escale, une pause à chaque étape.",
-    "mentionRavitaillements": "Un Ravitaillement par thème. Colorie, respire, repars.",
+    "mentionRavitaillements": "Un ravitaillement par thème, avec un jeu à chaque fois. Et un vrai ou faux spécial sudoku pour finir.",
     "coloriage": {
       "titre": "La grille à colorier",
       "consigne": "Colorie les cases comme tu veux. Les filets sont là pour te rappeler l'ordre."
     },
     "tirage": {
       "titre": "Le tirage du voyage",
-      "consigne": "Repère la case étoilée de la dernière grille. Le chiffre que tu y écris est ton chiffre clé. Lis le présage qui porte le même numéro.",
       "textes": [
         "Tu pars à gauche. Tu reviendras par la droite, chargé de cases.",
         "Tu trouveras un raccourci. Il ne mènera nulle part, mais tu auras vu du pays.",
@@ -271,6 +773,60 @@
     "citation": {
       "texte": "Un tour de l'année, c'est long. Heureusement, il y a des cases.",
       "auteur": "Le 1 de la case A1"
+    },
+    "coverColors": {
+      "fondCouverture": "#D8C8FF",
+      "fondGrille": "#F7F3FF",
+      "titre": "#44208C",
+      "encreCouv": "#44208C",
+      "encreGrille": "#44208C",
+      "vif": "#D8C8FF",
+      "dessins": [
+        "sapin",
+        "coeur",
+        "oeuf",
+        "note"
+      ]
+    },
+    "jeux": {
+      "quiz": [
+        {
+          "affirmation": "Le sudoku a été inventé au Japon.",
+          "vrai": false,
+          "reponse": "Par un Américain, Howard Garns, architecte à la retraite. Le magazine Dell le publie en 1979 sous le nom de « Number Place ».",
+          "source": "https://en.wikipedia.org/wiki/Howard_Garns"
+        },
+        {
+          "affirmation": "Le mot « sudoku » parle de chiffres célibataires.",
+          "vrai": true,
+          "reponse": "C'est l'abrégé d'une phrase japonaise : les chiffres doivent rester seuls.",
+          "source": "https://en.wikipedia.org/wiki/Maki_Kaji"
+        },
+        {
+          "affirmation": "Avec 16 chiffres bien placés, on peut faire une grille à solution unique.",
+          "vrai": false,
+          "reponse": "Il en faut au moins 17. Des mathématiciens de Dublin l'ont montré en 2012, après une énorme recherche par ordinateur.",
+          "source": "https://arxiv.org/abs/1201.0749"
+        },
+        {
+          "affirmation": "Un jour, on aura rempli toutes les grilles possibles.",
+          "vrai": false,
+          "reponse": "Il y en a 6 670 903 752 021 072 936 960. Ton crayon peut dormir tranquille.",
+          "source": "https://en.wikipedia.org/wiki/Mathematics_of_Sudoku"
+        },
+        {
+          "affirmation": "Le sudoku doit son succès mondial à un juge à la retraite.",
+          "vrai": true,
+          "reponse": "Wayne Gould découvre le jeu à Tokyo en 1997, écrit un programme, puis convainc le Times de Londres en 2004.",
+          "source": "https://en.wikipedia.org/wiki/Wayne_Gould"
+        },
+        {
+          "affirmation": "L'inventeur du sudoku signait chacune de ses grilles.",
+          "vrai": false,
+          "reponse": "Son nom n'était pas imprimé avec le jeu. On l'a retrouvé plus tard dans la liste des auteurs du magazine.",
+          "source": "https://en.wikipedia.org/wiki/Howard_Garns"
+        }
+      ]
     }
   }
 }

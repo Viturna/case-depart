@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Anton, Bricolage_Grotesque } from 'next/font/google';
 import '@/styles/globals.css';
+import { SITE_NAME, SITE_URL } from '@/lib/site';
 import { CartProvider } from '@/context/CartContext';
 import CartDrawer from '@/components/CartDrawer';
 import Reveal from '@/components/Reveal';
@@ -21,7 +22,9 @@ const bricolage = Bricolage_Grotesque({
 });
 
 export const metadata: Metadata = {
-  title: 'Case Départ — Le sudoku prend un nouveau départ',
+  metadataBase: new URL(SITE_URL),
+  applicationName: SITE_NAME,
+  title: { default: 'Case Départ, carnets de sudoku à imprimer', template: '%s | Case Départ' },
   description: 'Carnets de sudoku thématiques en PDF et jeu en ligne chronométré. Échauffement, Sprint, Marathon.',
   manifest: '/manifest.webmanifest',
   icons: {

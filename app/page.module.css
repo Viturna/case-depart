@@ -7,7 +7,7 @@
 .head {
   display: flex;
   flex-wrap: wrap;
-  align-items: end;
+  align-items: flex-end;
   justify-content: space-between;
   gap: var(--space-4);
   margin-bottom: var(--space-6);
@@ -47,7 +47,7 @@
 .niveau {
   display: flex;
   flex-direction: column;
-  justify-content: end;
+  justify-content: flex-end;
   gap: var(--space-2);
   height: 100%;
   padding: var(--space-5);

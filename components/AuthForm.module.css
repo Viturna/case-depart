@@ -159,6 +159,7 @@
 
 .orderItem {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   gap: var(--space-4);
@@ -172,6 +173,9 @@
   font-size: var(--fs-body);
   margin: 0 0 var(--space-1);
 }
+
+.orderLinks { list-style: none; display: grid; gap: var(--space-2); justify-items: end; }
+.orderLinks li { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: var(--space-2); font-size: var(--fs-small); }
 
 .orderDownload {
   flex: 0 0 auto;

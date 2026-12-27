@@ -8,6 +8,9 @@
     "demo:sudoku": "node scripts/demo-sudoku.js",
     "build:fonts": "node scripts/build-fonts.js",
     "build:workflows": "node scripts/build-workflows.js",
+    "build:pdf": "node scripts/build-pdf.js",
+    "build:images": "node scripts/build-images.js",
+    "publie": "node --env-file=../.env.local scripts/publie-pdf.js",
     "preview": "node scripts/preview.js"
   },
   "engines": {

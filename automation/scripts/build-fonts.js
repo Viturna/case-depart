@@ -2,9 +2,7 @@
 /**
  * Télécharge les polices du design et génère fonts.css + fonts.js.
  *
- * Polices : Anton 400 (titre du site, --font-title) + Inter 400/500.
- * 'BDO Grotesk' (--font-body du site) n'existe pas sur Google Fonts — Inter
- * sert de repli fiable pour le corps de texte du PDF.
+ * Polices : Anton 400 (titres) + Bricolage Grotesque 400/700 (texte), comme le site.
  * Oswald 400/500 : police des pages couverture/grille calquées sur
  * case-depart-template-halloween.html et case-depart-template-noel.html.
  * Les fichiers sont intégrés en base64 pour que le HTML soit autonome.
@@ -20,10 +18,12 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const GOOGLE_CSS_URL =
-  'https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500&family=Oswald:wght@400;500&display=swap';
+  'https://fonts.googleapis.com/css2?family=Anton&family=Bricolage+Grotesque:wght@400;700&family=Oswald:wght@400;500&display=swap';
 
+// Vieux Chrome exprès : Google renvoie alors des polices statiques. Les variables
+// finissent en Type 3 dans le PDF (moins nettes) et sont embarquées une fois par graisse.
 const USER_AGENT =
-  'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36';
+  'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/50.0.2661.102 Safari/537.36';
 
 const ALLOWED_SUBSETS = ['latin', 'latin-ext'];
 const OUTPUT_CSS = path.join(__dirname, '..', 'src', 'html', 'fonts.css');
@@ -126,7 +126,7 @@ async function main() {
 
   const finalCss =
     '/* GÉNÉRÉ PAR scripts/build-fonts.js — NE PAS ÉDITER À LA MAIN. */\n' +
-    '/* Anton 400 · Inter 400/500 */\n\n' +
+    '/* Anton 400 · Bricolage Grotesque 400/700 · Oswald 400/500 */\n\n' +
     output.join('\n\n') +
     '\n';
 

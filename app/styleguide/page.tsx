@@ -9,7 +9,7 @@ import type { ProductItem } from '@/components/Card';
 import productsData from '@/data/products.json';
 import styles from './page.module.css';
 
-export const metadata = { title: 'Styleguide — Case Départ', robots: { index: false } };
+export const metadata = { title: 'Styleguide', robots: { index: false } };
 
 const tons = ['rose', 'rouge', 'peche', 'citron', 'menthe', 'ciel', 'lilas'];
 const dessins: DoodleName[] = [

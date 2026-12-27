@@ -6,159 +6,128 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const fs = require('node:fs');
-const path = require('node:path');
 
-const { getTheme, buildCarnet, PALETTE } = require('../src/carnet.js');
+const { getTheme, buildCarnet } = require('../src/carnet.js');
 const { buildHtml } = require('../src/html/template.js');
+const Illustrations = require('../src/html/pages/illustrations.js');
+const catalog = require('../config/themes.json');
 
-const catalog = JSON.parse(
-  fs.readFileSync(path.join(__dirname, '..', 'config', 'themes.json'), 'utf8')
-);
-// Fixture au style classique (sans coverColors) : saint-valentin n'a pas encore
-// de template dédié. noel/halloween ont leur propre bloc de tests plus bas.
-const theme = getTheme(catalog, 'saint-valentin');
+const construit = (theme, type, extra) =>
+  buildCarnet({ theme: getTheme(catalog, theme), type, catalog, slug: 'test-html', ...extra });
+const pagesDe = (html) => html.split('<section class="page ').slice(1);
 
-const carnet = buildCarnet({
-  theme: theme,
-  type: 'thematique',
-  slug: 'test-html',
-  buyerEmail: null
-});
-
+const carnet = construit('noel', 'thematique');
 const htmlA4 = buildHtml(carnet, { format: 'A4' });
-const htmlA5 = buildHtml(carnet, { format: 'A5' });
-const htmlLivret = buildHtml(carnet, { format: 'A5-livret' });
 
-function countPages(html) {
-  return (html.match(/<section class="page/g) || []).length;
-}
-
-test('HTML — document autonome et complet', () => {
+test('HTML — document autonome, sans ressource externe', () => {
   assert.match(htmlA4, /^<!doctype html>/i);
   assert.match(htmlA4, /<html lang="fr">/);
-  assert.match(htmlA4, /<style>/);
   assert.ok(htmlA4.includes('data:font/woff2;base64,'), 'polices en base64 attendues');
-  assert.ok(!/<link\b/i.test(htmlA4), 'aucune feuille de style externe');
-  assert.ok(!/<img\b/i.test(htmlA4), 'aucune image externe');
-  assert.ok(!/(src|href)="https?:/i.test(htmlA4), 'aucune ressource http(s)');
-  assert.ok(!/url\(https?:/i.test(htmlA4), 'aucune URL http(s) dans le CSS');
+  assert.ok(!/<link\b|<img\b/i.test(htmlA4));
+  assert.ok(!/(src|href)="https?:|url\(https?:/i.test(htmlA4));
 });
 
-test('HTML — palette stricte, aucun dégradé, ombre ou flou', () => {
-  const colors = (htmlA4.match(/#[0-9a-fA-F]{6}\b/g) || []).map((value) =>
-    value.toUpperCase()
-  );
-  for (const color of colors) {
-    assert.ok(PALETTE.includes(color), `couleur hors palette : ${color}`);
+test('HTML — chaque thème a ses couleurs, ses dessins et son coloriage', () => {
+  for (const theme of Object.values(catalog)) {
+    const cc = theme.coverColors;
+    for (const cle of ['fondCouverture', 'fondGrille', 'titre', 'encreCouv', 'encreGrille', 'vif']) {
+      assert.match(cc[cle], /^#[0-9A-F]{6}$/i, `${theme.slug} : ${cle}`);
+    }
+    assert.ok(cc.illustration || cc.dessins.every((d) => Illustrations.MOTIFS[d]), theme.slug);
+    assert.ok(Illustrations.COLORIAGES[theme.illustrations.coloriage], theme.slug);
   }
+});
 
-  assert.ok(!/gradient/i.test(htmlA4), 'aucun dégradé');
-  assert.ok(!/box-shadow/i.test(htmlA4), 'aucune ombre');
-  assert.ok(!/filter\s*:\s*blur/i.test(htmlA4), 'aucun flou');
+test('HTML — nombre de pages par type et par format', () => {
+  const compte = (c, format) => pagesDe(buildHtml(c, { format })).length;
+  assert.equal(pagesDe(htmlA4).length, 45);
+  assert.equal(compte(carnet, 'A5-livret'), 48);
+  assert.equal(compte(construit('noel', 'starter'), 'A4'), 8);
+  assert.equal(compte(construit('noel', 'etape', { level: 'echauffement' }), 'A4'), 19);
+  assert.equal(compte(construit('multi-theme', 'tour-annee'), 'A4'), 50);
+});
 
-  // 15mm : coin arrondi de la grille v2 (case-depart-template-*.html), présent
-  // dans le CSS partagé même pour un carnet au style classique comme ici.
-  const radii = htmlA4.match(/border-radius\s*:\s*[^;}]+/g) || [];
-  radii.forEach((radius) => {
-    assert.match(radius, /border-radius\s*:\s*(50%|15mm)/, `rayon non autorisé : ${radius}`);
+test('HTML — le tirage ne donne jamais la réponse, et renvoie à la bonne grille', () => {
+  for (const c of [carnet, construit('multi-theme', 'tour-annee')]) {
+    const pages = pagesDe(buildHtml(c, { format: 'A4' }));
+    const tirages = pages.flatMap((p, i) => (p.includes('page-tirage') ? [i] : []));
+    assert.ok(tirages.length > 0);
+    for (const i of tirages) {
+      const numero = pages[i].match(/<b>grille (\d+)<\/b>/)[1];
+      assert.ok(pages[i - 1].includes(`GRILLE ${numero}<`), 'la grille citée est celle de la page précédente');
+      assert.ok(pages[i - 1].includes('class="etoile"'), 'elle porte une étoile');
+      assert.ok(!/is-key|RÉSULTAT/i.test(pages[i]));
+      assert.equal((pages[i].match(/<li><b>\d<\/b>/g) || []).length, 9);
+    }
+    // La réponse est dans les corrections, une fois par étoile.
+    assert.equal(pages.join('').match(/class="cle"/g).length, tirages.length);
+  }
+});
+
+test('HTML — chaque jeu imprimé a sa réponse, en fin de carnet seulement', () => {
+  for (const c of [carnet, construit('noel', 'starter'), construit('noel', 'etape', { level: 'sprint' }), construit('multi-theme', 'tour-annee')]) {
+    const pages = pagesDe(buildHtml(c, { format: 'A4' }));
+    const jeux = c.sections.filter((s) => s.jeu);
+    assert.ok(jeux.length > 0);
+    assert.equal(pages.join('').match(/<div class="mini-jeu">/g).length, jeux.length);
+    const jouables = pages.filter((p) => /^page-texte page-ravito/.test(p)).join('');
+    assert.ok(!/stroke-opacity/.test(jouables), 'aucune solution sur une page à jouer');
+    for (const s of c.sections) {
+      if (s.kind === 'dessin') assert.ok(!jouables.includes(s.nom), s.nom);
+      if (s.kind === 'quiz') assert.equal(pages.join('').split(s.questions[0].reponse.slice(0, 12).replace(/'/g, '&#39;')).length, 2);
+    }
+  }
+});
+
+test('HTML — grilles et corrections portent le même numéro', () => {
+  const numeros = Array.from({ length: 31 }, (_, i) => String(i + 1));
+  assert.deepEqual([...htmlA4.matchAll(/<span>GRILLE (\d+)<\/span>/g)].map((m) => m[1]), numeros);
+  assert.deepEqual([...htmlA4.matchAll(/<b>Grille (\d+)<\/b>/g)].map((m) => m[1]), numeros);
+});
+
+test('HTML — les chiffres imprimés sont ceux du carnet', () => {
+  const grilles = pagesDe(htmlA4).filter((p) => p.startsWith('page-grille'));
+  carnet.corrections.forEach((grid, i) => {
+    const cases = [...grilles[i].split('class="grille">')[1].split('</div>')[0].matchAll(/<span>(\d?)/g)];
+    assert.equal(cases.map((m) => m[1] || '0').join(''), grid.puzzle);
   });
 });
 
-test('HTML — pages d\'un carnet thématique complet', () => {
-  assert.equal(countPages(htmlA4), 41);
-  assert.equal(countPages(htmlA5), 43);
-  assert.match(htmlA4, /@page\{size:A4;margin:0\}/);
-  assert.match(htmlA5, /@page\{size:A5;margin:0\}/);
+test('HTML — le mode d\'emploi décrit le carnet : pas d\'étoile annoncée dans un Starter', () => {
+  const starter = buildHtml(construit('noel', 'starter'), { format: 'A4' });
+  assert.ok(htmlA4.includes('Une case étoilée'));
+  assert.ok(!starter.includes('Une case étoilée'));
 });
 
-test('HTML — une grille SVG par grille + une par correction', () => {
-  const grids = (htmlA4.match(/<svg class="sudoku-grid/g) || []).length;
-  assert.ok(grids >= 60, `grilles SVG attendues, trouvées : ${grids}`);
-});
-
-test('HTML — le chiffre clé et la case étoilée sont imprimés', () => {
-  assert.ok(carnet.starred, 'chiffre clé attendu');
-  assert.ok(htmlA4.includes('TON CHIFFRE CLÉ'));
-  assert.ok(htmlA4.includes('CASE ÉTOILÉE'));
-  assert.ok(htmlA4.includes('<span class="key-digit h">' + carnet.starred.digit + '</span>'));
-  assert.ok(htmlA4.includes('GRILLE ' + carnet.starred.gridLabel));
-});
-
-test('HTML — version à offrir : couverture et carte cadeau', () => {
-  const giftCarnet = buildCarnet({
-    theme: theme,
-    type: 'starter',
-    slug: 'test-html-gift',
-    gift: { recipientName: 'Camille', message: 'Bonne grille, et pas de triche.' }
-  });
-  const html = buildHtml(giftCarnet, {
-    format: 'A4',
-    buyerEmail: 'acheteur@exemple.fr'
-  });
-
-  assert.ok(html.includes('POUR CAMILLE'), 'mention cadeau sur la couverture');
-  assert.ok(html.includes('Camille'), 'nom du destinataire');
-  assert.ok(html.includes('Bonne grille, et pas de triche.'));
-  assert.ok(html.includes('acheteur@exemple.fr'), 'e-mail acheteur en pied de page');
-  assert.ok(html.includes('page-gift'));
-  assert.equal(countPages(html), 8);
-});
-
-test('HTML — l\'e-mail acheteur est absent par défaut', () => {
-  assert.ok(!htmlA4.includes('acheteur@exemple.fr'));
-  assert.ok(
-    !htmlA4.includes('<span class="mono buyer-email">'),
-    'pas de pied de page acheteur en mode vitrine'
+test('HTML — version à offrir : couverture, carte et e-mail acheteur', () => {
+  const html = buildHtml(
+    construit('noel', 'starter', { gift: { recipientName: '<Zoé>', message: 'Pas de triche.' } }),
+    { format: 'A4', buyerEmail: 'acheteur@exemple.fr' }
   );
+  const pages = pagesDe(html);
+  assert.ok(pages[0].includes('POUR &lt;ZOÉ&gt;'));
+  assert.ok(pages[1].includes('page-gift') && pages[1].includes('Pas de triche.'));
+  assert.ok(html.includes('acheteur@exemple.fr'));
+  assert.ok(!html.includes('<Zoé>'));
+  assert.ok(!htmlA4.includes('class="buyer-email"'));
 });
 
 test('HTML — corrections désactivables', () => {
   const html = buildHtml(carnet, { format: 'A4', includeCorrections: false });
-  assert.equal(countPages(htmlA4) - countPages(html), 6);
-  assert.ok(!html.includes('CORRECTIONS'));
+  assert.equal(pagesDe(html).length, 41);
+  assert.ok(!html.includes('class="mini-grid"'));
 });
 
-test('HTML — livret A5 : pages complétées à un multiple de 4 et imposées', () => {
-  assert.equal(countPages(htmlLivret) % 4, 0);
-  assert.equal(countPages(htmlLivret), 44);
-  const sheets = (htmlLivret.match(/<div class="sheet">/g) || []).length;
-  const slots = (htmlLivret.match(/<div class="slot">/g) || []).length;
-  assert.equal(sheets, 22);
-  assert.equal(slots, 44);
-  assert.match(htmlLivret, /@page\{size:A4 landscape;margin:0\}/);
-
-  // Première face : dernière page (notes) à gauche, couverture à droite.
-  const firstSheet = htmlLivret.split('<div class="sheet">')[1];
-  assert.ok(firstSheet.indexOf('data-page="44"') < firstSheet.indexOf('page-cover'));
+test('HTML — livret : feuille A4 paysage, quatrième à gauche et couverture à droite', () => {
+  const html = buildHtml(carnet, { format: 'A5-livret' });
+  assert.match(html, /@page\{size:A4 landscape;margin:0\}/);
+  assert.equal((html.match(/<div class="sheet">/g) || []).length, 24);
+  assert.equal((html.match(/<div class="slot">/g) || []).length, 48);
+  const premiere = html.split('<div class="sheet">')[1];
+  assert.ok(premiere.indexOf('page-dos') < premiere.indexOf('page-cover'));
+  assert.ok(premiere.includes('page-dos'));
 });
 
 test('HTML — formats inconnus refusés', () => {
   assert.throws(() => buildHtml(carnet, { format: 'A3' }), /Format inconnu/);
-});
-
-test('HTML — couverture et grilles v2 (calquées sur case-depart-template-*.html)', () => {
-  for (const slug of ['noel', 'halloween']) {
-    const vTheme = getTheme(catalog, slug);
-    assert.ok(vTheme.coverColors, `${slug} doit avoir coverColors`);
-
-    const vCarnet = buildCarnet({ theme: vTheme, type: 'thematique', slug: 'test-v2-' + slug, buyerEmail: null });
-    const html = buildHtml(vCarnet, { format: 'A4' });
-
-    // Couverture : classes et couleurs du template, illustration en data URI JPEG.
-    assert.ok(html.includes('<section class="page couverture"'), 'couverture v2 attendue');
-    assert.ok(html.includes(vTheme.coverColors.titre), 'couleur du titre du thème');
-    assert.ok(html.includes('data:image/jpeg;base64,'), 'illustration embarquée');
-    assert.ok(html.includes('<h1 class="titre">' + vTheme.nom.toUpperCase() + '</h1>'));
-
-    // Grille : classes du template, pas de SVG, 81 cases, numérotation séquentielle propre au thème.
-    assert.ok(html.includes('<section class="page page-grille"'), 'page de grille v2 attendue');
-    assert.ok(!/<svg class="sudoku-grid" viewBox/.test(html.split('page-grille')[1] || ''), 'pas de rendu SVG sur les pages de grille v2');
-    assert.ok(html.includes('GRILLE 1</span>'), 'première grille numérotée 1');
-    assert.ok(html.includes(vTheme.coverColors.encreGrille), 'couleur d\'encre du thème sur les pages de grille');
-
-    const firstGridPage = html.split('<section class="page page-grille"')[1];
-    const spanCount = (firstGridPage.match(/<span/g) || []).length;
-    assert.ok(spanCount >= 81, `81 cases attendues sur la première grille, trouvé ${spanCount}`);
-  }
 });

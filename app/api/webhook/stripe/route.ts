@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
-import { sendOrderConfirmationEmail } from '@/lib/mailer';
-import { recordOrder, DeliveryItem } from '@/lib/carnetDelivery';
+import { estPayee, livreCommande } from '@/lib/commande';
 import { grantPodium } from '@/lib/podium';
+import { signatureValide } from '@/lib/stripe';
 
 export async function POST(req: Request) {
   try {
@@ -9,60 +9,38 @@ export async function POST(req: Request) {
     const signature = req.headers.get('stripe-signature');
     const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET;
 
-    let event: any;
-
-    if (webhookSecret && signature) {
-      // Si le secret webhook est configuré, on pourrait valider la signature avec crypto
-      // Ou parser l'événement JSON directement
-      event = JSON.parse(rawBody);
-    } else {
-      // Mode direct / dev
-      event = JSON.parse(rawBody);
+    if (webhookSecret && !(signature && signatureValide(rawBody, signature, webhookSecret))) {
+      return NextResponse.json({ error: 'Signature invalide' }, { status: 400 });
     }
 
-    if (event.type === 'checkout.session.completed') {
-      const session = event.data?.object;
+    const event = JSON.parse(rawBody);
 
-      if (session?.metadata?.kind === 'podium' && session?.metadata?.user_id) {
-        if (session.payment_status === 'paid') {
-          await grantPodium(session.metadata.user_id);
-        }
+    if (event.type === 'checkout.session.completed') {
+      const secretKey = process.env.STRIPE_SECRET_KEY;
+      if (!secretKey) {
+        return NextResponse.json({ error: 'Clé Stripe non configurée' }, { status: 500 });
+      }
+
+      // L'événement ne sert qu'à connaître l'id : la session fait foi seulement relue chez Stripe.
+      // Un faux événement est donc sans effet, même sans STRIPE_WEBHOOK_SECRET.
+      const stripeRes = await fetch(
+        `https://api.stripe.com/v1/checkout/sessions/${encodeURIComponent(String(event.data?.object?.id))}`,
+        { headers: { Authorization: `Bearer ${secretKey}` }, cache: 'no-store' }
+      );
+      if (!stripeRes.ok) {
+        return NextResponse.json({ error: 'Session introuvable' }, { status: 400 });
+      }
+      const session = await stripeRes.json();
+      if (!estPayee(session)) {
         return NextResponse.json({ received: true });
       }
 
-      const customerEmail = session?.customer_details?.email || session?.customer_email || session?.metadata?.customer_email;
-      const orderNumber = session?.id?.slice(-8).toUpperCase() || 'CD-001';
-      const totalAmount = session?.amount_total ? (session.amount_total / 100).toFixed(2).replace('.', ',') + ' €' : '0,00 €';
-      const itemsSummary = session?.metadata?.items_summary || 'Carnets Case Départ (PDF)';
-      let deliveryItems: DeliveryItem[] = [];
-      try {
-        deliveryItems = JSON.parse(session?.metadata?.items_json || '[]');
-      } catch {
-        deliveryItems = [];
+      if (session?.metadata?.kind === 'podium' && session?.metadata?.user_id) {
+        await grantPodium(session.metadata.user_id);
+        return NextResponse.json({ received: true });
       }
 
-      if (customerEmail) {
-        console.log(`Paiement Stripe reçu pour ${customerEmail}. Envoi de l'email de confirmation...`);
-        const { downloadUrl } = await recordOrder({
-          stripeSessionId: session.id,
-          email: customerEmail,
-          items: deliveryItems,
-          montantCents: session?.amount_total ?? null,
-        });
-        await sendOrderConfirmationEmail({
-          customerEmail,
-          orderNumber,
-          totalAmount,
-          downloadUrl: downloadUrl || undefined,
-          items: [
-            {
-              name: itemsSummary,
-              format: 'A4 & A5 livret',
-              price: totalAmount,
-            },
-          ],
-        });
-      }
+      await livreCommande(session);
     }
 
     return NextResponse.json({ received: true });

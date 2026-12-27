@@ -32,6 +32,7 @@ const WORKFLOWS_DIR = path.join(ROOT, 'workflows');
 const MODULE_FILES = [
   'src/prng.js',
   'src/sudoku.js',
+  'src/jeux.js',
   'src/carnet.js',
   'src/html/helpers.js',
   'src/html/pages/illustrations.js',

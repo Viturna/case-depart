@@ -36,3 +36,6 @@ next-env.d.ts
 
 # App mobile (wrapper Capacitor) — projet local, pas versionné ici
 /mobile/
+
+# PDF des carnets : à vendre, jamais dans le dépôt (npm run build:pdf)
+/automation/out/pdf/

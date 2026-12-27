@@ -39,4 +39,3 @@
 .totalValue { font-family: var(--font-title); font-size: 2.25rem; line-height: 1; }
 .input { height: var(--control-l); padding: 0 var(--space-5); border: 2px solid var(--rouge); border-radius: var(--radius-pill); background: var(--blanc); }
 .checkoutNotice { font-size: var(--fs-small); text-align: center; }
-.checkoutSuccess { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-5); border-radius: var(--radius-m); background: var(--rose); color: var(--rouge); }

@@ -25,7 +25,10 @@ export interface ProductItem {
   grilles?: string;
   pages?: string;
   fenetre?: string;
-  spec?: string;
+  /** Second paragraphe de la fiche produit. */
+  details: string;
+  /** Slugs des carnets à livrer (table Supabase `carnets`). */
+  carnets: string[];
 }
 
 interface CardProps {

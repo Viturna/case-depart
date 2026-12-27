@@ -1,18 +1,20 @@
 'use client';
 
 import React, { useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import Button from '@/components/Button';
-import Doodle, { type DoodleName } from '@/components/Doodle';
+import Doodle from '@/components/Doodle';
+import StarterForm from '@/components/StarterForm';
 import ThemeCover from '@/components/ThemeCover';
 import Split from '@/components/Split';
 import Accordion from '@/components/Accordion';
-import GridPattern from '@/components/GridPattern';
-import ProductCard from '@/components/ProductCard';
+import ProductCard, { Eventail } from '@/components/ProductCard';
 import type { ProductItem } from '@/components/Card';
 import { getTheme } from '@/lib/themes';
+import apercusData from '@/data/apercus.json';
 import { useCart } from '@/context/CartContext';
 import styles from '@/app/carnets/[slug]/page.module.css';
 
@@ -21,107 +23,95 @@ interface ProductDetailClientProps {
   allProducts: ProductItem[];
 }
 
-const pages = [
-  { id: 'couv', label: 'Couverture', legende: 'La couverture, imprimable en A4 et en A5.' },
-  { id: 'grille', label: 'Grille', legende: 'Page 14 : une grille Sprint, avec sa case chrono.' },
-  { id: 'ravito', label: 'Ravitaillement', legende: 'Page 24 : la pause coloriage ou tirage astro.' },
-  { id: 'corrections', label: 'Corrections', legende: 'En fin de carnet : toutes les solutions, pour les jours sans.' },
+const PAGES = [
+  { id: 'couv', label: 'Couverture' },
+  { id: 'grille', label: 'Grille' },
+  { id: 'ravito', label: 'Ravitaillement' },
+  { id: 'corrections', label: 'Corrections' },
 ] as const;
 
-type PageId = (typeof pages)[number]['id'];
+type PageId = (typeof PAGES)[number]['id'];
 
-const parcours = [
-  { titre: 'Ligne de départ', p: 'P. 01–02', desc: 'Règles du jeu et case temps total.' },
-  { titre: 'Échauffement ›', p: 'P. 03–12', desc: '10 grilles faciles pour se mettre en jambes.' },
-  { titre: 'Ravitaillement n°1', p: 'P. 13', desc: 'Coloriage grand format.' },
-  { titre: 'Sprint ››', p: 'P. 14–23', desc: '10 grilles moyennes, le chrono chauffe.' },
-  { titre: 'Ravitaillement n°2', p: 'P. 24', desc: 'Tirage astro « Ton année à venir ».' },
-  { titre: 'Marathon ›››', p: 'P. 25–34', desc: '10 grilles difficiles, endurance pure.' },
-  { titre: 'Ligne d’arrivée', p: 'P. 35', desc: 'La grille finale qui boucle le carnet.' },
-  { titre: 'Corrections', p: 'P. 37–46', desc: 'Toutes les solutions.' },
-];
+// Pages, numéros et parcours lus dans les vrais PDF (automation/scripts/build-images.js).
+const APERCUS = apercusData as Record<string, {
+  total: number;
+  niveauGrille: string;
+  pages: Record<PageId, number>;
+  parcours: { titre: string; de: number; a: number; texte: string }[];
+}>;
+
+/** La Collection n'a pas de PDF à elle : ses pages intérieures viennent du Tour de l'année. */
+const apercuSlug = (product: ProductItem) => (product.slug in APERCUS ? product.slug : 'tour-de-l-annee');
+
+function legende(id: PageId, product: ProductItem) {
+  const { pages, niveauGrille } = APERCUS[apercuSlug(product)];
+  return {
+    couv: 'La couverture, imprimable en A4 et en A5.',
+    grille: `Page ${pages.grille} : une grille ${niveauGrille}, avec sa case chrono.`,
+    ravito: `Page ${pages.ravito} : la pause jeux.`,
+    corrections: 'En fin de carnet : toutes les solutions, pour les jours sans.',
+  }[id];
+}
+
+function parcoursDe(product: ProductItem, allProducts: ProductItem[]) {
+  if (product.slug in APERCUS) {
+    return APERCUS[product.slug].parcours.map((e) => ({
+      titre: e.titre, texte: e.texte, page: e.de === e.a ? `P. ${e.de}` : `P. ${e.de} à ${e.a}`,
+    }));
+  }
+  return product.carnets.flatMap((carnet) => {
+    const p = allProducts.find((a) => a.carnets.length === 1 && a.carnets[0] === carnet);
+    return p ? [{ titre: p.nom, texte: p.disponibilite === 'bientot' ? `Sortie : ${p.dateDispo}.` : `${p.grilles}, disponible tout de suite.`, page: p.pages }] : [];
+  });
+}
 
 const avantages = [
-  { titre: 'Imprime chez toi', texte: 'PDF reçu tout de suite, en A4 ou en A5 livret.', icon: 'crayon' },
+  { titre: 'Imprime chez toi', texte: 'PDF reçus tout de suite, en A4 et en A5 livret.', icon: 'crayon' },
   { titre: 'Noir et blanc OK', texte: 'Grilles pensées pour ménager ton encre.', icon: 'gomme' },
-  { titre: 'Trois allures', texte: 'De l’Échauffement au Marathon, sans sauter d’étape.', icon: 'tasse' },
-  { titre: 'En ligne aussi', texte: 'Rejoue les grilles au chrono sur le site.', icon: 'chrono' },
+  { titre: 'Des pauses dedans', texte: 'Des mini-jeux et des histoires vraies entre deux grilles.', icon: 'tasse' },
+  { titre: 'En ligne aussi', texte: 'Une nouvelle grille au chrono chaque jour sur le site.', icon: 'chrono' },
 ] as const;
 
 const faq = [
-  { question: 'Je reçois quoi exactement ?', answer: 'Un lien de téléchargement avec deux PDF : la version A4 pleine page et la version A5 livret à plier.' },
+  { question: 'Je reçois quoi exactement ?', answer: 'Un e-mail avec deux PDF par carnet : la version A4 pleine page et la version A5 livret à plier. Les liens restent aussi dans ton compte si tu en as un.' },
+  { question: 'Comment imprimer la version livret ?', answer: 'Imprime le PDF « A5 livret » en A4 paysage, recto-verso, retournement sur les bords courts, à 100 %. Plie la pile en deux, agrafe au milieu : les pages sont déjà dans le bon ordre.' },
   { question: 'Ça s’imprime bien en noir et blanc ?', answer: 'Oui. Grilles et chiffres sont tracés en contraste franc, lisibles sur n’importe quelle imprimante de bureau.' },
-  { question: 'Je débute, c’est pour moi ?', answer: 'Oui. Le carnet commence par les règles et 10 grilles d’Échauffement avant d’accélérer.' },
+  { question: 'Je débute, c’est pour moi ?', answer: 'Oui. Les règles sont sur la première page, et les grilles d’Échauffement ont déjà 38 à 45 chiffres posés sur 81.' },
 ];
 
-// Vraies pages extraites du PDF final (pas des mockups) — seulement pour les
-// thèmes qui en ont (automation/case-depart-template-*.html).
-const REAL_PAGES: Record<string, Record<PageId, string>> = {
-  'carnet-noel': {
-    couv: '/covers/noel.jpg',
-    grille: '/covers/noel-grille.jpg',
-    ravito: '/covers/noel-ravito.jpg',
-    corrections: '/covers/noel-corrections.jpg',
-  },
-  'carnet-halloween': {
-    couv: '/covers/halloween.jpg',
-    grille: '/covers/halloween-grille.jpg',
-    ravito: '/covers/halloween-ravito.jpg',
-    corrections: '/covers/halloween-corrections.jpg',
-  },
-};
-
-const RAVITO: Record<string, DoodleName> = { noel: 'boule', 'saint-valentin': 'coeur', paques: 'oeuf', 'fete-musique': 'note' };
-
-// Aperçu d'une page du carnet
-function PageMock({ id, product }: { id: PageId; product: ProductItem }) {
-  const theme = getTheme(product.theme);
-  if (id === 'couv') return <ThemeCover product={product} className={styles.couverture} />;
-  const realPage = REAL_PAGES[product.slug]?.[id];
-  if (realPage) {
-    return (
-      <div className={styles.sheet}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={realPage} alt={pages.find((p) => p.id === id)!.label + ' du ' + product.nom} />
-      </div>
-    );
+// Une vraie page du carnet
+function Page({ id, product, sizes, priority }: { id: PageId; product: ProductItem; sizes: string; priority?: boolean }) {
+  if (id === 'couv') {
+    return product.slug in APERCUS
+      ? <ThemeCover product={product} className={styles.couverture} sizes={sizes} priority={priority} />
+      : <Eventail className={styles.eventail} />;
   }
   return (
-    <div className={styles.sheet} style={{ color: theme.fonce }}>
-      <div className={`label ${styles.sheetHead}`}>
-        <span>{theme.label}</span>
-        <span>{id === 'grille' ? 'Sprint ››' : id === 'ravito' ? 'Ravitaillement' : 'Corrections'}</span>
-      </div>
-      {id === 'grille' && (<><GridPattern className={styles.sheetGrid} /><span className="label">Chrono : __ : __</span></>)}
-      {id === 'ravito' && <Doodle nom={RAVITO[product.theme] ?? 'tasse'} className={styles.ravito} />}
-      {id === 'corrections' && (
-        <div className={styles.miniGrids}>
-          {Array.from({ length: 4 }, (_, i) => <GridPattern key={i} className={styles.miniGrid} />)}
-        </div>
-      )}
-    </div>
+    <Image
+      src={`/covers/${apercuSlug(product)}-${id}.webp`}
+      alt={`${PAGES.find((p) => p.id === id)!.label} : ${product.nom}`}
+      className={styles.sheet}
+      width={900}
+      height={1273}
+      sizes={sizes}
+    />
   );
 }
 
 export default function ProductDetailClient({ product, allProducts }: ProductDetailClientProps) {
   const { addItem } = useCart();
   const [page, setPage] = useState<PageId>('couv');
-  const [format, setFormat] = useState<'A4' | 'A5 livret'>('A4');
 
   const theme = getTheme(product.theme);
   const soon = product.disponibilite === 'bientot';
   const free = product.prix === 0;
   const priceLabel = free ? 'Gratuit' : product.prix.toFixed(2).replace('.', ',') + ' €';
-  const specs = ['PDF', product.grilles, product.format, product.pages, 'Corrections incluses'].filter(Boolean);
-  const current = pages.find((p) => p.id === page)!;
+  const specs = ['PDF', product.grilles, product.pages, product.format, 'Corrections incluses'].filter(Boolean);
 
   const handleAddToCart = () => {
     addItem({
       slug: product.slug,
       nom: product.nom,
-      format,
-      // Version à offrir retirée de la vente : la livraison n'envoie que le PDF standard (lib/carnetDelivery.ts).
-      isGift: false,
       prix: product.prix,
       prixAffiche: priceLabel,
       theme: product.theme,
@@ -142,59 +132,47 @@ export default function ProductDetailClient({ product, allProducts }: ProductDet
 
       <main style={{ '--curseur': theme.fonce } as React.CSSProperties}>
         <nav className={`container label ${styles.crumbs}`} aria-label="Fil d'Ariane">
+          <Link href="/">Accueil</Link>
+          <span aria-hidden="true">/</span>
           <Link href="/carnets">Carnets</Link>
           <span aria-hidden="true">/</span>
-          <span className="muted">{theme.label}</span>
+          <span className="muted" aria-current="page">{product.nom}</span>
         </nav>
 
         {/* Achat : visuel à gauche, infos à droite */}
         <section className={`container ${styles.buy}`} aria-labelledby="produit-titre">
           <div className={styles.gallery}>
             <div className={styles.stage} style={{ '--fond': theme.bg } as React.CSSProperties}>
-              <div key={page} className={styles.page}><PageMock id={page} product={product} /></div>
+              <div key={page} className={styles.page}><Page id={page} product={product} sizes="(min-width: 768px) 460px, 80vw" priority /></div>
             </div>
             <div className={styles.thumbs} role="group" aria-label="Pages du carnet">
-              {pages.map((p) => (
+              {PAGES.map((p) => (
                 <button key={p.id} type="button" className={styles.thumb} aria-pressed={page === p.id} onClick={() => setPage(p.id)}>
                   {p.label}
                 </button>
               ))}
             </div>
-            <p className={`muted ${styles.legend}`} aria-live="polite">{current.legende}</p>
+            <p className={`muted ${styles.legend}`} aria-live="polite">{legende(page, product)}</p>
           </div>
 
           <div className={styles.info}>
             <Split as="h1" id="produit-titre" trigger="load" className={`title ${styles.h1}`} lines={[product.nom]} />
-            <p className={styles.desc}>{product.description}</p>
+            <div className={styles.desc}>
+              <p>{product.description}</p>
+              <p className={styles.details}>{product.details}</p>
+            </div>
 
             <p className={`title tabular ${styles.price}`}>
               {soon ? 'Bientôt' : priceLabel}
               {product.prixBarre && !soon && <s className={`muted ${styles.priceOld}`}>{product.prixBarre}</s>}
             </p>
 
-            {!soon && (
-              <>
-                <fieldset className={styles.field}>
-                  <legend className="label muted">Format d’impression</legend>
-                  <div className={styles.options}>
-                    {(['A4', 'A5 livret'] as const).map((f) => (
-                      <button key={f} type="button" className={styles.option} aria-pressed={format === f} onClick={() => setFormat(f)}>
-                        <strong>{f}</strong>
-                        <span className="muted">{f === 'A4' ? 'Pleine page, à plat' : 'Recto-verso, à plier'}</span>
-                      </button>
-                    ))}
-                  </div>
-                </fieldset>
-
-              </>
-            )}
-
             {soon ? (
-              <Button size="lg" fullWidth disabled>Bientôt disponible</Button>
+              <Button size="lg" fullWidth disabled>Sortie : {product.dateDispo}</Button>
+            ) : free ? (
+              <StarterForm />
             ) : (
-              <Button size="lg" fullWidth onClick={handleAddToCart}>
-                {free ? 'Je le veux, c’est gratuit' : `Ajouter au panier · ${priceLabel}`}
-              </Button>
+              <Button size="lg" fullWidth onClick={handleAddToCart}>{`Ajouter au panier · ${priceLabel}`}</Button>
             )}
 
             <p className={`label ${styles.specs}`}>{specs.join(' · ')}</p>
@@ -220,19 +198,19 @@ export default function ProductDetailClient({ product, allProducts }: ProductDet
             <Split as="h2" id="apercu-titre" className={`title ${styles.h2}`} lines={['Ce qu’il y a dedans']} />
           </div>
           <div className={styles.previews}>
-            {pages.map((p) => (
+            {PAGES.map((p) => (
               <figure key={p.id} className={styles.preview} data-reveal>
-                <PageMock id={p.id} product={product} />
+                <Page id={p.id} product={product} sizes="(min-width: 768px) 320px, 45vw" />
                 <figcaption className="label muted">{p.label}</figcaption>
               </figure>
             ))}
           </div>
           <ol className={styles.parcours}>
-            {parcours.map((e) => (
+            {parcoursDe(product, allProducts).map((e) => (
               <li key={e.titre} className={styles.etape}>
                 <span className={styles.etapeTitre}>{e.titre}</span>
-                <span className={`muted ${styles.etapeDesc}`}>{e.desc}</span>
-                <span className={`label tabular ${styles.etapePage}`}>{e.p}</span>
+                <span className={`muted ${styles.etapeDesc}`}>{e.texte}</span>
+                <span className={`label tabular ${styles.etapePage}`}>{e.page}</span>
               </li>
             ))}
           </ol>

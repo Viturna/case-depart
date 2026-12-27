@@ -6,9 +6,6 @@ export interface CartItem {
   id: string;
   slug: string;
   nom: string;
-  format: string;
-  isGift: boolean;
-  recipientName?: string;
   prix: number;
   prixAffiche: string;
   theme: string;
@@ -37,7 +34,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       const saved = localStorage.getItem('cd_cart');
       if (saved) {
         // Version à offrir retirée de la vente : on l'enlève des paniers déjà enregistrés.
-        setItems((JSON.parse(saved) as CartItem[]).filter((i) => !i.isGift));
+        setItems((JSON.parse(saved) as (CartItem & { isGift?: boolean })[]).filter((i) => !i.isGift));
       }
     } catch {
       // ignore
@@ -54,11 +51,8 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   }, [items]);
 
   const addItem = (item: Omit<CartItem, 'id'>) => {
-    const newItem: CartItem = {
-      ...item,
-      id: `${item.slug}-${item.format}-${item.isGift ? 'gift' : 'std'}-${Date.now()}`,
-    };
-    setItems((prev) => [...prev, newItem]);
+    // Un PDF ne s'achète qu'une fois.
+    setItems((prev) => (prev.some((i) => i.slug === item.slug) ? prev : [...prev, { ...item, id: item.slug }]));
     setIsCartOpen(true);
   };
 

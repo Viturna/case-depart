@@ -1,21 +1,31 @@
 import { NextResponse } from 'next/server';
+import productsData from '@/data/products.json';
 
 interface CartItem {
-  id: string;
   slug: string;
-  title: string;
-  format: 'A4' | 'A5';
-  gift: boolean;
-  recipientName?: string;
-  price: number;
 }
+
+// Une valeur de metadata Stripe est limitée à 500 caractères : au-delà, le webhook ne saurait plus quoi livrer.
+const MAX_ITEMS = 8;
 
 export async function POST(req: Request) {
   try {
-    const { items, email } = (await req.json()) as { items: CartItem[]; email?: string };
+    const { items: panier, email } = (await req.json()) as { items: CartItem[]; email?: string };
 
-    if (!items || items.length === 0) {
+    if (!Array.isArray(panier) || panier.length === 0) {
       return NextResponse.json({ error: 'Le panier est vide' }, { status: 400 });
+    }
+    if (panier.length > MAX_ITEMS) {
+      return NextResponse.json({ error: `${MAX_ITEMS} carnets maximum par commande.` }, { status: 400 });
+    }
+
+    // Nom et prix viennent du catalogue, jamais du navigateur.
+    const items = panier.flatMap((i) => {
+      const produit = productsData.find((p) => p.slug === i?.slug && p.disponibilite === 'dispo');
+      return produit ? [{ slug: produit.slug, title: produit.nom, price: produit.prix }] : [];
+    });
+    if (items.length !== panier.length) {
+      return NextResponse.json({ error: 'Un carnet de ton panier n’est plus disponible. Retire-le puis réessaie.' }, { status: 400 });
     }
 
     const secretKey = process.env.STRIPE_SECRET_KEY;
@@ -35,19 +45,17 @@ export async function POST(req: Request) {
     }
 
     // Pass metadata to identify the items in webhooks or verification
-    params.append('metadata[items_summary]', items.map((i) => `${i.title} (${i.format})`).join(', ').slice(0, 490));
+    params.append('metadata[items_summary]', items.map((i) => i.title).join(', ').slice(0, 490));
     params.append('metadata[customer_email]', email || '');
-    // Permet au webhook de retrouver le vrai carnet (slug/format) pour le lien de téléchargement.
+    // Permet au webhook de retrouver les vrais carnets pour les liens de téléchargement.
     params.append(
       'metadata[items_json]',
-      JSON.stringify(
-        items.map((i) => ({ slug: i.slug, format: i.format, gift: i.gift, recipientName: i.recipientName || null }))
-      ).slice(0, 490)
+      JSON.stringify(items.map((i) => ({ slug: i.slug })))
     );
 
     items.forEach((item, index) => {
       const unitAmountInCents = Math.round(item.price * 100);
-      const name = `${item.title} (Format ${item.format})${item.gift ? ' + Emballage Cadeau' : ''}`;
+      const name = `${item.title} (PDF A4 et A5 livret)`;
 
       params.append(`line_items[${index}][price_data][currency]`, 'eur');
       params.append(`line_items[${index}][price_data][unit_amount]`, unitAmountInCents.toString());
@@ -69,8 +77,8 @@ export async function POST(req: Request) {
     if (!stripeRes.ok) {
       console.error('Stripe API error:', data);
       return NextResponse.json(
-        { error: data.error?.message || 'Erreur lors de la création de la session Stripe' },
-        { status: stripeRes.status }
+        { error: 'Le paiement est indisponible pour le moment. Rien n’a été débité.' },
+        { status: 502 }
       );
     }
 

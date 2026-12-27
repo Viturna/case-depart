@@ -2,7 +2,11 @@ import React from 'react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 
-export const metadata = { title: 'Politique de confidentialité — Case Départ' };
+export const metadata = {
+  title: 'Politique de confidentialité',
+  description: 'Les données que Case Départ collecte, pourquoi, où elles sont hébergées et comment les faire effacer.',
+  alternates: { canonical: '/politique-confidentialite' },
+};
 
 export default function PolitiqueConfidentialitePage() {
   return (

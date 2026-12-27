@@ -8,8 +8,6 @@ import { getOrdersForEmail } from '@/lib/carnetDelivery';
 import { ProfileForm, ChangePasswordForm, DeleteAccountForm, SignOutButton } from './CompteForms';
 import styles from '@/components/AuthForm.module.css';
 
-export const metadata = { title: 'Mon compte — Case Départ' };
-
 function formatPrice(cents: number | null) {
   if (cents == null) return '—';
   return (cents / 100).toFixed(2).replace('.', ',') + ' €';
@@ -62,15 +60,21 @@ export default async function ComptePage() {
                   <li key={order.id} className={styles.orderItem}>
                     <div>
                       <p className={styles.orderTitle}>
-                        {order.carnetLabel} — {order.format}
-                        {order.gift ? ' · Cadeau' : ''}
+                        {order.nom}
                       </p>
                       <p className={styles.hint}>
                         {formatDate(order.createdAt)} · {formatPrice(order.montantCents)} · {STATUT_LABEL[order.statut] || order.statut}
                       </p>
                     </div>
-                    {order.downloadUrl ? (
-                      <a className={styles.orderDownload} href={order.downloadUrl}>Télécharger</a>
+                    {order.telechargements.length > 0 ? (
+                      <ul className={styles.orderLinks}>
+                        {order.telechargements.map((t) => (
+                          <li key={t.nom}>
+                            <span>{t.nom}</span>
+                            {t.liens.map((l) => <a key={l.format} className={styles.orderDownload} href={l.url} aria-label={`Télécharger ${t.nom}, ${l.format}`}>{l.format}</a>)}
+                          </li>
+                        ))}
+                      </ul>
                     ) : (
                       <span className={styles.hint}>Pas encore livrée</span>
                     )}

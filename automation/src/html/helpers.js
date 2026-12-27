@@ -2,15 +2,11 @@
  * Helpers HTML partagés — Case Départ
  */
 
-(function (root, factory) {
+(function (factory) {
   var api = factory();
-  if (typeof module !== 'undefined' && module.exports) {
-    module.exports = api;
-  }
-  if (typeof globalThis !== 'undefined') {
-    globalThis.CaseDepartHtmlHelpers = api;
-  }
-})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  globalThis.CaseDepartHtmlHelpers = api;
+})(function () {
   'use strict';
 
   function escapeHtml(value) {
@@ -22,98 +18,62 @@
       .replace(/'/g, '&#39;');
   }
 
-  function mono(value) {
-    return '<span class="mono">' + escapeHtml(value) + '</span>';
+  /** Couleurs du thème, posées en variables CSS sur la page. */
+  function themeStyle(theme) {
+    var c = theme.coverColors;
+    return (
+      'style="--papier:' + c.fondGrille + ';--encre:' + c.encreGrille +
+      ';--vif:' + c.vif + ';--sur-vif:' + c.titre + '"'
+    );
   }
 
-  function pageNumberLabel(number) {
-    return number < 10 ? '0' + number : String(number);
+  /** Taille (en mm A4) pour qu'un titre Anton tienne sur une ligne. */
+  function ajuste(texte, max, largeur) {
+    return Math.min(max, largeur / (String(texte).length * 0.44)).toFixed(2);
+  }
+
+  function entete(gauche, droite) {
+    return (
+      '<div class="entete"><span>' + escapeHtml(gauche) + '</span><span>' + escapeHtml(droite) + '</span></div>'
+    );
   }
 
   /**
-   * Enveloppe une page dans le cadre commun (bandeau, filet, pied).
+   * Page courante : bandeau, contenu, folio.
    *
-   * @param {object} carnet
-   * @param {object} options
-   * @param {{number:number, section?:string, meta?:string, content:string, className?:string}} config
-   * @returns {string}
+   * @param {{number:number, titre:string, meta?:string, theme?:object, content:string, className:string}} config
    */
   function pageShell(carnet, options, config) {
-    options = options || {};
-    var section = config.section ? escapeHtml(config.section) : '';
-    var meta = config.meta ? escapeHtml(config.meta) : '';
-    var buyer = options.buyerEmail
-      ? '<span class="mono buyer-email">' + escapeHtml(options.buyerEmail) + '</span>'
+    var theme = config.theme || carnet.theme;
+    var buyer = options && options.buyerEmail
+      ? '<span class="buyer-email">' + escapeHtml(options.buyerEmail) + '</span>'
       : '';
-
-    // Un thème avec coverColors (Halloween, Noël…) reskinne toutes ses pages
-    // via pageShell, pas seulement la couverture et les grilles : --sable et
-    // --sapin sont les variables globales lues par le CSS existant (fond,
-    // filets, pied de page), on les redéfinit juste localement sur la page.
-    var cc = carnet.theme && carnet.theme.coverColors;
-    var style = cc
-      ? ' style="--sable:' + cc.fondGrille + ';--sapin:' + cc.encreGrille +
-        ';--font-body:\'Oswald\',Arial,sans-serif"'
-      : '';
-
     return (
-      '<section class="page ' +
-      (config.className || '') +
-      '"' + style + ' data-page="' +
-      config.number +
-      '">' +
-      '<div class="page-inner">' +
-      '<div class="page-head mono"><span class="page-head-left">' +
-      section +
-      '</span><span class="page-head-right">' +
-      meta +
-      '</span></div>' +
-      '<div class="hairline"></div>' +
-      '<div class="page-content">' +
+      '<section class="page page-texte ' + config.className + '" ' + themeStyle(theme) +
+      ' data-page="' + config.number + '">' +
+      entete(theme.nom, config.meta || '') +
+      '<h2 class="gros" style="--taille:' + ajuste(config.titre, 22, 178) + '">' + escapeHtml(config.titre) + '</h2>' +
       config.content +
-      '</div>' +
-      '<div class="page-foot">' +
-      '<span class="mono foot-brand">' +
-      escapeHtml(carnet.title) +
-      ' — ' +
-      escapeHtml(carnet.edition) +
-      '</span>' +
-      buyer +
-      '<span class="mono foot-number">' +
-      pageNumberLabel(config.number) +
-      '</span>' +
-      '</div>' +
-      '</div>' +
+      '<div class="folio"><span>' + escapeHtml(carnet.title + ' · ' + carnet.edition) + '</span>' +
+      buyer + '<span>' + config.number + '</span></div>' +
       '</section>'
     );
   }
 
-  function sectionMeta(carnet, extra) {
-    var parts = [];
-    if (carnet && carnet.slug) {
-      parts.push(String(carnet.slug).toUpperCase());
-    }
-    if (extra) {
-      parts.push(extra);
-    }
-    return parts.join(' · ');
-  }
-
   function levelConfig(level) {
-    var map = {
-      echauffement: { label: 'Échauffement', arrows: '›', clues: '38–45 indices' },
-      sprint: { label: 'Sprint', arrows: '››', clues: '30–36 indices' },
-      marathon: { label: 'Marathon', arrows: '›››', clues: '24–29 indices' }
-    };
-    return map[level] || { label: level, arrows: '', clues: '' };
+    return {
+      echauffement: { label: 'Échauffement', arrows: '›', clues: '38 à 45 chiffres donnés' },
+      sprint: { label: 'Sprint', arrows: '››', clues: '30 à 36 chiffres donnés' },
+      marathon: { label: 'Marathon', arrows: '›››', clues: '24 à 29 chiffres donnés' }
+    }[level];
   }
 
   return {
     escapeHtml: escapeHtml,
-    mono: mono,
-    pageNumberLabel: pageNumberLabel,
+    themeStyle: themeStyle,
+    ajuste: ajuste,
+    entete: entete,
     pageShell: pageShell,
-    sectionMeta: sectionMeta,
     levelConfig: levelConfig
   };
 });

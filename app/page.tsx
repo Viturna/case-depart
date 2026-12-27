@@ -15,7 +15,39 @@ import OrderSuccessBanner from '@/components/OrderSuccessBanner';
 import type { ProductItem } from '@/components/Card';
 import { getTheme } from '@/lib/themes';
 import productsData from '@/data/products.json';
+import JsonLd from '@/components/JsonLd';
+import { pageMeta, SITE_NAME, SITE_URL } from '@/lib/site';
 import styles from './page.module.css';
+
+export const metadata = pageMeta({
+  title: 'Carnets de sudoku à imprimer et sudoku en ligne | Case Départ',
+  absolute: true,
+  description: 'Des carnets de sudoku à imprimer pour Noël, Halloween, Pâques et le reste de l’année, et une grille gratuite à jouer en ligne chaque jour.',
+  path: '/',
+  image: 'accueil',
+});
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${SITE_URL}/#organisation`,
+      name: SITE_NAME,
+      url: SITE_URL,
+      logo: `${SITE_URL}/icons/icon-512.png`,
+      email: 'contact@viturna.fr',
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE_URL}/#site`,
+      name: SITE_NAME,
+      url: SITE_URL,
+      inLanguage: 'fr-FR',
+      publisher: { '@id': `${SITE_URL}/#organisation` },
+    },
+  ],
+};
 
 const products = productsData as ProductItem[];
 const bySlug = (s: string) => products.find((p) => p.slug === s)!;
@@ -32,11 +64,11 @@ const etapes = [
   { titre: 'Choisis ton thème', texte: 'Halloween, Noël, Pâques… ou tous à la fois, on ne te demandera pas de choisir ton préféré.' },
   { titre: 'Reçois ton PDF', texte: 'Il arrive par e-mail juste après le paiement. Pas de facteur, pas d’attente.' },
   { titre: 'Imprime', texte: 'En A4 à plat ou en A5 livret. Le noir et blanc suffit, ton encre te dit merci.' },
-  { titre: 'Remplis, souffle, recommence', texte: 'Entre les niveaux, des pauses ravitaillement : coloriage ou tirage astro.' },
+  { titre: 'Remplis, souffle, recommence', texte: 'Entre les niveaux, des ravitaillements : mots mêlés, labyrinthe, dessin caché, vrai ou faux.' },
 ];
 
 const gamme: { label: string; slugs: string[]; note: string }[] = [
-  { label: 'Gratuit', slugs: ['le-starter'], note: '3 grilles et un coloriage contre ton e-mail. On appelle ça une mise en jambe.' },
+  { label: 'Gratuit', slugs: ['le-starter'], note: '3 grilles et un dessin caché contre ton e-mail. On appelle ça une mise en jambe.' },
   { label: 'Petit pack', slugs: ['etape-noel'], note: '10 grilles d’un seul niveau, pour tester sans s’engager.' },
   { label: 'Produit phare', slugs: ['carnet-noel', 'carnet-halloween', 'carnet-saint-valentin', 'carnet-paques', 'tour-de-l-annee'], note: '30 grilles sur 3 niveaux, corrections et ravitaillements inclus.' },
   { label: 'Bundle', slugs: ['la-collection'], note: 'Tous les carnets, d’un coup. Pour celles et ceux qui ne font rien à moitié.' },
@@ -71,6 +103,7 @@ export default function HomePage() {
       <Header />
 
       <main>
+        <JsonLd data={schema} />
         {/* Hero : une couverture de carnet géante, dont la grille se joue */}
         <section className={`bloc ton-rose ${styles.hero}`} aria-labelledby="hero-titre">
           <Doodle nom="chauve-souris" className={`${styles.dessin} ${styles.dChauve}`} />

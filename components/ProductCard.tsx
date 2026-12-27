@@ -6,10 +6,19 @@ import { getTheme } from '@/lib/themes';
 import type { ProductItem } from './Card';
 
 const EVENTAIL = [
-  { slug: 'carnet-saint-valentin', nom: '', theme: 'saint-valentin', grilles: '' },
+  { slug: 'carnet-saint-valentin', nom: 'Carnet Saint-Valentin', theme: 'saint-valentin' },
   { slug: 'carnet-halloween', nom: 'Carnet d’Halloween', theme: 'halloween' },
   { slug: 'carnet-noel', nom: 'Carnet de Noël', theme: 'noel' },
 ];
+
+// La Collection : trois couvertures en éventail, dans une boîte positionnée par le parent.
+export function Eventail({ className = '' }: { className?: string }) {
+  return (
+    <div className={`${styles.eventail} ${className}`}>
+      {EVENTAIL.map((c) => <ThemeCover key={c.slug} product={c} className={styles.cover} />)}
+    </div>
+  );
+}
 
 // Carte produit : la couverture posée sur un fond clair de son thème, qui se redresse au survol.
 export default function ProductCard({ product, href }: { product: ProductItem; href?: string }) {
@@ -21,9 +30,7 @@ export default function ProductCard({ product, href }: { product: ProductItem; h
       <Link href={href ?? `/carnets/${product.slug}`} className={styles.link}>
         <div className={styles.visual} style={{ '--fond': theme.bg } as React.CSSProperties}>
           {product.slug === 'la-collection' ? (
-            <div className={styles.eventail}>
-              {EVENTAIL.map((c) => <ThemeCover key={c.slug} product={c} className={styles.cover} />)}
-            </div>
+            <Eventail />
           ) : (
             <ThemeCover product={product} className={styles.cover} />
           )}

@@ -34,7 +34,9 @@
     loadModule('./sudoku.js', 'CaseDepartSudoku');
   var prng =
     loadModule('./prng.js', 'CaseDepartPrng');
-  var api = factory(sudoku, prng);
+  var jeux =
+    loadModule('./jeux.js', 'CaseDepartJeux');
+  var api = factory(sudoku, prng, jeux);
 
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = api;
@@ -42,7 +44,7 @@
   if (typeof globalThis !== 'undefined') {
     globalThis.CaseDepartCarnet = api;
   }
-})(typeof globalThis !== 'undefined' ? globalThis : this, function (Sudoku, Prng) {
+})(typeof globalThis !== 'undefined' ? globalThis : this, function (Sudoku, Prng, Jeux) {
   'use strict';
 
   if (!Sudoku || typeof Sudoku.generateCarnetGrids !== 'function') {
@@ -50,6 +52,9 @@
   }
   if (!Prng || typeof Prng.createRng !== 'function') {
     throw new Error('CaseDepartCarnet : le module prng.js est introuvable.');
+  }
+  if (!Jeux || typeof Jeux.motsMeles !== 'function') {
+    throw new Error('CaseDepartCarnet : le module jeux.js est introuvable.');
   }
 
   var PALETTE = ['#FFFFFF', '#041735', '#161616', '#E8D48A'];
@@ -253,9 +258,35 @@
       number: number,
       theme: theme,
       title: theme.tirage.titre,
-      consigne: theme.tirage.consigne,
       textes: theme.tirage.textes.slice(),
       starred: starred
+    };
+  }
+
+  /** Vrai ou faux : l'explication est la vraie récompense, elle attend en fin de carnet. */
+  function sectionQuiz(theme) {
+    return { kind: 'quiz', theme: theme, title: 'Vrai ou faux ?', questions: theme.jeux.quiz };
+  }
+
+  /** Un mini-jeu tiré de la graine du carnet, avec une anecdote du thème en bas de page. */
+  function sectionJeu(kind, theme, graine) {
+    var jeux = theme.jeux;
+    if (kind === 'mots') {
+      return {
+        kind: kind, theme: theme, title: 'Mots mêlés', anecdote: jeux.anecdotes[0].texte,
+        jeu: Jeux.motsMeles(jeux.mots, graine)
+      };
+    }
+    if (kind === 'dessin') {
+      return {
+        kind: kind, theme: theme, title: 'Le dessin caché', anecdote: jeux.anecdotes[1].texte,
+        indice: jeux.dessin.indice, nom: jeux.dessin.nom, jeu: Jeux.dessinCache(jeux.dessin.modele)
+      };
+    }
+    return {
+      kind: 'labyrinthe', theme: theme, title: 'Le labyrinthe', anecdote: jeux.anecdotes[2].texte,
+      consigne: jeux.labyrinthe.consigne, depart: jeux.labyrinthe.depart, arrivee: jeux.labyrinthe.arrivee,
+      jeu: Jeux.labyrinthe(graine)
     };
   }
 
@@ -321,13 +352,14 @@
       });
 
       sections.push(sectionGrids('echauffement', echauffement));
-      sections.push(sectionColoriage(theme, 1));
+      sections.push(sectionQuiz(theme), sectionJeu('mots', theme, slug), sectionColoriage(theme, 1));
       sections.push(sectionGrids('sprint', sprint));
 
       if (sprint.length > 0) {
         starred = attachStar(sprint[sprint.length - 1], slug + '-tirage', sprint[sprint.length - 1].label);
       }
-      sections.push(sectionTirage(theme, 2, starred));
+      // Le tirage suit toujours la grille étoilée, qui annonce « la page suivante ».
+      sections.push(sectionTirage(theme, 2, starred), sectionJeu('dessin', theme, slug), sectionJeu('labyrinthe', theme, slug));
       sections.push(sectionGrids('marathon', marathon));
     } else if (type === 'starter') {
       var starter = generateThemeGrids(
@@ -344,7 +376,7 @@
         arrows: '› ›› ›››',
         grids: grids
       });
-      sections.push(sectionColoriage(theme, 1));
+      sections.push(sectionJeu('dessin', theme, slug));
     } else if (type === 'etape') {
       var level = options.level;
       assert(LEVEL_ORDER.indexOf(level) !== -1, 'Niveau obligatoire pour un carnet L\'Étape.');
@@ -362,6 +394,7 @@
       } else {
         sections.push(sectionColoriage(theme, 1));
       }
+      sections.push(sectionJeu('mots', theme, slug), sectionJeu('labyrinthe', theme, slug));
     } else if (type === 'tour-annee') {
       var catalog = options.catalog;
       assert(catalog && typeof catalog === 'object', 'Le catalogue de thèmes est requis pour un Tour de l\'année.');
@@ -405,22 +438,44 @@
         } else {
           sections.push(sectionColoriage(currentTheme, index + 1));
         }
+        sections.push(index === 0
+          ? sectionQuiz(currentTheme)
+          : sectionJeu(['dessin', 'mots', 'labyrinthe'][(index - 1) % 3], currentTheme, slug + '-t' + (index + 1)));
       });
+      // Pour finir : le vrai ou faux du catalogue, consacré au sudoku lui-même.
+      sections.push(sectionQuiz(theme));
     }
+
+    // Numéro imprimé sur la page, dans le tirage et dans les corrections.
+    grids.concat(finalGrid ? [finalGrid] : []).forEach(function (grid, index) {
+      grid.numero = index + 1;
+    });
 
     var carnet = {
       slug: slug,
       type: type,
       version: version,
       theme: theme,
-      title: theme.titre,
+      title:
+        type === 'etape'
+          ? 'L\'Étape ' + LEVEL_LABEL[options.level] + ' · ' + theme.nom
+          : type === 'starter'
+            ? 'Le Starter · ' + theme.nom
+            : theme.titre,
       subtitle: theme.sousTitre || edition,
       edition: edition,
-      intro: theme.intro,
+      // L'intro du thème raconte trois niveaux et une grille finale : fausse pour les petits formats.
+      intro:
+        type === 'etape'
+          ? 'Dix grilles, un seul niveau, trois jeux au bout. De quoi trouver ton rythme.'
+          : type === 'starter'
+            ? 'Trois grilles, une par niveau, pour trouver ton allure. Puis un dessin caché pour souffler.'
+            : theme.intro,
       coverPhrase: theme.phraseCouverture,
       mentionRavitaillements: theme.mentionRavitaillements,
       citation: theme.citation,
       grids: grids,
+      level: options.level || null,
       finalGrid: finalGrid,
       starred: starred,
       sections: sections,

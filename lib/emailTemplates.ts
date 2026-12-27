@@ -1,135 +1,81 @@
-export interface OrderEmailItem {
-  name: string;
-  format: string;
-  isGift?: boolean;
-  price: string;
+import type { Telechargement } from './carnetDelivery';
+import { SITE_URL } from './site';
+
+const CONTACT = 'contact@viturna.fr';
+const CORPS = "font-family:'Bricolage Grotesque',Helvetica,Arial,sans-serif;font-size:16px;line-height:1.5;color:#35060F;";
+const TITRE = "font-family:Anton,Impact,'Arial Narrow Bold',sans-serif;font-weight:400;text-transform:uppercase;line-height:1.15;";
+
+const echappe = (texte: string) =>
+  texte.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const p = (contenu: string) => `<p style="margin:0 0 16px;${CORPS}">${contenu}</p>`;
+const bouton = (url: string, label: string) =>
+  `<a href="${echappe(url)}" style="display:inline-block;margin:8px 8px 0 0;padding:13px 22px;border-radius:999px;background:#A30F1E;color:#FFFFFF;font-family:Helvetica,Arial,sans-serif;font-size:16px;font-weight:700;text-decoration:none;">${echappe(label)}</a>`;
+
+function gabarit(titre: string, apercu: string, contenu: string) {
+  return `<!DOCTYPE html>
+<html lang="fr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${titre}</title></head>
+<body style="margin:0;padding:16px 8px;background:#FFFFFF;">
+<div style="display:none;max-height:0;overflow:hidden;">${apercu}</div>
+<table role="presentation" align="center" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;margin:0 auto;">
+  <tr><td style="padding:36px 32px 30px;border-radius:32px;background:#FFB9F0;color:#A30F1E;">
+    <p style="margin:0 0 18px;font-family:Helvetica,Arial,sans-serif;font-size:15px;font-weight:700;">Case Départ</p>
+    <h1 style="margin:0;font-size:42px;${TITRE}">${titre}</h1>
+  </td></tr>
+  <tr><td style="padding:28px 32px 12px;">${contenu}</td></tr>
+  <tr><td style="padding:20px 32px;border-radius:32px;background:#A30F1E;font-family:Helvetica,Arial,sans-serif;font-size:14px;line-height:1.6;color:#FFB9F0;">
+    Une question ? <a href="mailto:${CONTACT}" style="color:#FFB9F0;">${CONTACT}</a><br>
+    <a href="${SITE_URL}" style="color:#FFB9F0;">case-depart.viturna.fr</a>
+  </td></tr>
+</table>
+</body>
+</html>`;
 }
+
+const blocs = (telechargements: Telechargement[]) =>
+  telechargements
+    .map((t) => `<div style="margin:0 0 12px;padding:18px 22px 22px;border-radius:20px;background:#FFEDFB;">
+      <h2 style="margin:0;font-size:22px;color:#A30F1E;${TITRE}">${echappe(t.nom)}</h2>
+      ${t.liens.map((l) => bouton(l.url, `PDF ${l.format}`)).join('')}
+    </div>`)
+    .join('');
+
+const IMPRIMER = p(
+  '<strong>Pour imprimer.</strong> A4 : à 100 %, à plat. A5 livret : en A4 paysage, recto-verso, retournement sur les bords courts, puis plie en deux.'
+);
 
 export interface EmailOrderDetails {
   customerEmail: string;
-  customerName?: string;
-  items: OrderEmailItem[];
-  totalAmount: string;
   orderNumber: string;
-  downloadUrl?: string;
+  totalAmount: string;
+  articles: string;
+  telechargements: Telechargement[];
+  /** Faux si un carnet acheté n'est pas encore publié. */
+  complet: boolean;
 }
 
-export function generateOrderConfirmationHtml(details: EmailOrderDetails): string {
-  const { customerEmail, items, totalAmount, orderNumber, downloadUrl } = details;
-
-  const itemsHtml = items
-    .map(
-      (item) => `
-    <tr>
-      <td style="padding: 12px 16px; border-bottom: 1px solid #041735; font-family: 'Inter', sans-serif; font-size: 15px; color: #041735;">
-        <strong>${item.name}</strong>
-        <div style="font-size: 12px; font-family: 'BDO Grotesk', 'Inter', Arial, sans-serif; color: #041735; opacity: 0.8; margin-top: 4px;">
-          Format : ${item.format} ${item.isGift ? '· Version à offrir' : ''}
-        </div>
-      </td>
-      <td style="padding: 12px 16px; border-bottom: 1px solid #041735; font-family: 'BDO Grotesk', 'Inter', Arial, sans-serif; font-size: 15px; font-weight: 600; color: #041735; text-align: right; white-space: nowrap;">
-        ${item.price}
-      </td>
-    </tr>
-  `
-    )
-    .join('');
-
-  return `
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="utf-8">
-  <title>Tes carnets Case Départ sont prêts !</title>
-</head>
-<body style="margin: 0; padding: 32px 16px; background-color: #FFFFFF; font-family: 'BDO Grotesk', 'Inter', -apple-system, sans-serif; color: #041735;">
-  <table align="center" border="0" cellpadding="0" cellspacing="0" width="100%" style="max-width: 600px; background-color: #FFFFFF; border: 2px solid #041735;">
-    <!-- HEADER -->
-    <tr>
-      <td style="padding: 24px 32px; background-color: #041735; text-align: left;">
-        <span style="font-family: 'BDO Grotesk', 'Inter', Arial, sans-serif; font-size: 11px; letter-spacing: 0.08em; color: #E8D48A; text-transform: uppercase; display: block; margin-bottom: 4px;">
-          ■ CASE DÉPART · COMMANDE #${orderNumber}
-        </span>
-        <h1 style="margin: 0; font-family: 'Anton', 'Impact', sans-serif; font-weight: 900; font-size: 26px; color: #FFFFFF; text-transform: uppercase; letter-spacing: -0.02em;">
-          LIGNE D'ARRIVÉE FRANCHIE !
-        </h1>
-      </td>
-    </tr>
-
-    <!-- MESSAGE INTRO -->
-    <tr>
-      <td style="padding: 32px 32px 16px;">
-        <p style="margin: 0 0 16px; font-size: 16px; line-height: 1.5; color: #041735;">
-          Salut à toi !
-        </p>
-        <p style="margin: 0 0 20px; font-size: 16px; line-height: 1.5; color: #041735;">
-          Ton paiement est validé. Tes carnets de Sudoku en PDF haute résolution (formats A4 à plat et A5 livret recto-verso) sont immédiatement disponibles ci-dessous.
-        </p>
-      </td>
-    </tr>
-
-    <!-- BOUTON TÉLÉCHARGEMENT -->
-    <tr>
-      <td style="padding: 0 32px 32px; text-align: center;">
-        <a href="${downloadUrl || 'mailto:' + (process.env.CONTACT_EMAIL || 'contact@viturna.fr')}" style="display: block; background-color: #161616; color: #FFFFFF; text-decoration: none; padding: 18px 24px; font-family: 'BDO Grotesk', 'Inter', Arial, sans-serif; font-weight: 600; font-size: 16px; text-align: center; text-transform: uppercase; border: 1px solid #041735;">
-          ${downloadUrl ? 'TÉLÉCHARGER MES CARNETS PDF →' : 'NOUS CONTACTER POUR TON PDF →'}
-        </a>
-        <span style="display: block; font-family: 'BDO Grotesk', 'Inter', Arial, sans-serif; font-size: 11px; color: #041735; margin-top: 10px; opacity: 0.8;">
-          ${downloadUrl ? 'Lien valable 7 jours.' : 'Ton carnet est en préparation, on te répond vite.'}
-        </span>
-      </td>
-    </tr>
-
-    <!-- RECAPITULATIF DE COMMANDE -->
-    <tr>
-      <td style="padding: 0 32px 24px;">
-        <div style="font-family: 'BDO Grotesk', 'Inter', Arial, sans-serif; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: #041735; margin-bottom: 8px;">
-          RÉCAPITULATIF DE TA COMMANDE
-        </div>
-        <table border="0" cellpadding="0" cellspacing="0" width="100%" style="border-collapse: collapse; border: 1px solid #041735; background: #FFFFFF;">
-          ${itemsHtml}
-          <tr>
-            <td style="padding: 14px 16px; font-family: 'BDO Grotesk', 'Inter', Arial, sans-serif; font-size: 14px; font-weight: 600; text-transform: uppercase; color: #041735; background: #E8D48A;">
-              TOTAL RÉGLÉ
-            </td>
-            <td style="padding: 14px 16px; font-family: 'BDO Grotesk', 'Inter', Arial, sans-serif; font-size: 16px; font-weight: 600; text-align: right; color: #041735; background: #E8D48A;">
-              ${totalAmount}
-            </td>
-          </tr>
-        </table>
-      </td>
-    </tr>
-
-    <!-- CONSEILS D'IMPRESSION -->
-    <tr>
-      <td style="padding: 0 32px 32px;">
-        <div style="border-left: 3px solid #161616; padding: 12px 16px; background-color: rgba(49, 90, 84, 0.05);">
-          <div style="font-family: 'BDO Grotesk', 'Inter', Arial, sans-serif; font-size: 12px; font-weight: 600; text-transform: uppercase; color: #161616; margin-bottom: 4px;">
-            ■ CONSEIL D'IMPRESSION
-          </div>
-          <p style="margin: 0; font-size: 13px; line-height: 1.5; color: #041735;">
-            • <strong>Format A4</strong> : Idéal pour poser à plat sur la table.<br>
-            • <strong>Format A5 Livret</strong> : Coche "Livret / Recto-verso reliure petit côté" dans les options de ton imprimante, plie en deux, et emporte-le partout.
-          </p>
-        </div>
-      </td>
-    </tr>
-
-    <!-- FOOTER -->
-    <tr>
-      <td style="padding: 24px 32px; background-color: #041735; text-align: center;">
-        <p style="margin: 0 0 6px; font-family: 'Anton', 'Impact', sans-serif; font-size: 16px; color: #FFFFFF; text-transform: uppercase;">
-          CASE DÉPART
-        </p>
-        <p style="margin: 0; font-family: 'BDO Grotesk', 'Inter', Arial, sans-serif; font-size: 10px; color: #FFFFFF; opacity: 0.7;">
-          Échauffement · Sprint · Marathon · Fin de grille<br>
-          Besoin d'aide ? Écris-nous directement à <a href="mailto:contact@viturna.fr" style="color: #E8D48A; text-decoration: underline;">contact@viturna.fr</a>.
-        </p>
-      </td>
-    </tr>
-  </table>
-</body>
-</html>
-  `.trim();
+export function generateOrderConfirmationHtml(d: EmailOrderDetails): string {
+  const attente = d.telechargements.length > 0
+    ? 'Un ou plusieurs carnets de ta commande ne sont pas encore sortis. Ils apparaîtront dans ton compte, créé avec cette adresse, le jour de leur sortie.'
+    : `Tes PDF ne sont pas encore prêts à partir. Réponds à cet e-mail ou écris à <a href="mailto:${CONTACT}" style="color:#A30F1E;">${CONTACT}</a> : on te les envoie.`;
+  return gabarit(
+    'À tes crayons',
+    `Commande ${d.orderNumber} : tes PDF sont là.`,
+    p('Ton paiement est validé, merci.') +
+      blocs(d.telechargements) +
+      (d.complet ? '' : p(attente)) +
+      (d.telechargements.length > 0 ? p('Les liens sont valables 7 jours. Avec un compte à cette adresse, tu les retrouves quand tu veux.') + IMPRIMER : '') +
+      p(`Commande ${d.orderNumber}<br>${echappe(d.articles)}<br><strong>Total réglé : ${d.totalAmount}</strong>`)
+  );
 }
 
+export function generateStarterHtml(telechargements: Telechargement[]): string {
+  return gabarit(
+    'Ton Starter est là',
+    'Trois grilles et un dessin caché pour te mettre en jambe.',
+    p('Trois grilles, une par niveau, et un dessin caché à révéler. Le temps d’un café.') +
+      blocs(telechargements) +
+      p('Les liens sont valables 7 jours.') + IMPRIMER +
+      p(`Envie de plus long ? <a href="${SITE_URL}/carnets" style="color:#A30F1E;">Tous les carnets sont ici</a>.`)
+  );
+}

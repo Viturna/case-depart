@@ -197,6 +197,20 @@ Remplace les `price_PLACEHOLDER_...` par tes vrais price_id Stripe, puis relance
 
 ## 7. Produire le Carnet Noël
 
+### Sans n8n, depuis l'ordinateur
+
+Dans `automation/`, avec Chrome, poppler (`pdftoppm`) et `cwebp` installés :
+
+```bash
+npm test                          # grilles, jeux, gabarit, workflows
+npm run build:pdf                 # les PDF, dans out/pdf/
+npm run build:images              # aperçus et images de partage du site
+npm run publie -- 1.1.0           # montre ce qui changerait dans Supabase
+npm run publie -- 1.1.0 --oui     # met les PDF en ligne
+```
+
+Les jeux des Ravitaillements se règlent dans `config/themes.json`, champ `jeux` de chaque thème : vrai ou faux, anecdotes, mots, dessin caché, labyrinthe. Chaque fait garde sa `source`. Après une modification, relance `npm run build:workflows`.
+
 ### 7a. Prévisualisation locale (optionnel)
 
 ```bash
