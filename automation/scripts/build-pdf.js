@@ -24,11 +24,13 @@ const CHROME = process.env.CHROME_PATH || '/Applications/Google Chrome.app/Conte
 const OUT = path.join(__dirname, '..', 'out', 'pdf');
 const FORMATS = ['A4', 'A5-livret'];
 const EDITION = 'edition-2026';
+/** Les fêtes dont la première vente tombe en 2027. */
+const EDITIONS = { 'saint-valentin': 'edition-2027' };
 
 /** Tous les carnets vendus. Le slug sert de graine : le changer change les grilles. */
 const CARNETS = [
   ...['noel', 'halloween', 'saint-valentin', 'paques', 'fete-musique'].map((theme) => ({
-    slug: `${theme}-${EDITION}`, theme, type: 'thematique'
+    slug: `${theme}-${EDITIONS[theme] || EDITION}`, theme, type: 'thematique'
   })),
   { slug: `multi-theme-tour-annee-${EDITION}`, theme: 'multi-theme', type: 'tour-annee' },
   { slug: `noel-etape-echauffement-${EDITION}`, theme: 'noel', type: 'etape', level: 'echauffement' },
@@ -36,7 +38,7 @@ const CARNETS = [
 ];
 
 function construit({ slug, theme, type, level }) {
-  return buildCarnet({ slug, type, level, catalog, theme: getTheme(catalog, theme) });
+  return buildCarnet({ slug, edition: `Édition ${slug.slice(-4)}`, type, level, catalog, theme: getTheme(catalog, theme) });
 }
 
 function imprime(html, pdf, travail) {
