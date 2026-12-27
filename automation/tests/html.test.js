@@ -10,6 +10,7 @@ const assert = require('node:assert/strict');
 const { getTheme, buildCarnet } = require('../src/carnet.js');
 const { buildHtml } = require('../src/html/template.js');
 const Illustrations = require('../src/html/pages/illustrations.js');
+const Mascotte = require('../src/html/pages/mascotte.js');
 const catalog = require('../config/themes.json');
 
 const construit = (theme, type, extra) =>
@@ -30,12 +31,18 @@ test('HTML — document autonome, sans ressource externe', () => {
 test('HTML — chaque thème a ses couleurs, ses dessins et son coloriage', () => {
   for (const theme of Object.values(catalog)) {
     const cc = theme.coverColors;
-    for (const cle of ['fondCouverture', 'fondGrille', 'titre', 'encreCouv', 'encreGrille', 'vif']) {
+    for (const cle of ['fondCouverture', 'fondGrille', 'titre', 'encreCouv', 'encreGrille', 'vif', 'pop', 'kaz']) {
       assert.match(cc[cle], /^#[0-9A-F]{6}$/i, `${theme.slug} : ${cle}`);
     }
     assert.ok(cc.illustration || cc.dessins.every((d) => Illustrations.MOTIFS[d]), theme.slug);
     assert.ok(Illustrations.COLORIAGES[theme.illustrations.coloriage], theme.slug);
+    assert.ok(Mascotte.ACCESSOIRES[theme.slug], `${theme.slug} : accessoire de Kaz`);
   }
+});
+
+test('HTML — Kaz a une couleur différente dans chaque thème', () => {
+  const couleurs = Object.values(catalog).map((t) => t.coverColors.kaz);
+  assert.equal(new Set(couleurs).size, couleurs.length);
 });
 
 test('HTML — nombre de pages par type et par format', () => {
@@ -73,6 +80,7 @@ test('HTML — chaque jeu imprimé a sa réponse, en fin de carnet seulement', (
     const jouables = pages.filter((p) => /^page-texte page-ravito/.test(p)).join('');
     assert.ok(!/stroke-opacity/.test(jouables), 'aucune solution sur une page à jouer');
     for (const s of c.sections) {
+      if (s.kind === 'mots') assert.ok(!jouables.includes(`>${s.bonus.mot}<`) && pages.join('').includes(`bonus : ${s.bonus.mot}`.replace(' :', '\u00a0:')), s.bonus.mot);
       if (s.kind === 'dessin') assert.ok(!jouables.includes(s.nom), s.nom);
       if (s.kind === 'quiz') assert.equal(pages.join('').split(s.questions[0].reponse.slice(0, 12).replace(/'/g, '&#39;')).length, 2);
     }
@@ -83,6 +91,17 @@ test('HTML — grilles et corrections portent le même numéro', () => {
   const numeros = Array.from({ length: 31 }, (_, i) => String(i + 1));
   assert.deepEqual([...htmlA4.matchAll(/<span>GRILLE (\d+)<\/span>/g)].map((m) => m[1]), numeros);
   assert.deepEqual([...htmlA4.matchAll(/<b>Grille (\d+)<\/b>/g)].map((m) => m[1]), numeros);
+});
+
+test('HTML — un défi par grille, jamais deux fois le même dans un carnet', () => {
+  for (const c of [...Object.keys(catalog).filter((s) => s !== 'multi-theme').map((s) => construit(s, 'thematique')), construit('multi-theme', 'tour-annee')]) {
+    const html = buildHtml(c, { format: 'A4' });
+    const defis = [...html.matchAll(/Défi<\/b><p>(.+?)<\/p>/g)].map((m) => m[1]);
+    const etoiles = html.match(/Case étoilée<\/b>/g).length;
+    assert.equal(defis.length + etoiles, c.corrections.length, c.slug);
+    assert.equal(new Set(defis).size, defis.length, c.theme.slug);
+    assert.ok(html.includes(`____ / ${defis.length}<`), 'le récap compte les défis imprimés');
+  }
 });
 
 test('HTML — les chiffres imprimés sont ceux du carnet', () => {

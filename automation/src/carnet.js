@@ -265,7 +265,7 @@
 
   /** Vrai ou faux : l'explication est la vraie récompense, elle attend en fin de carnet. */
   function sectionQuiz(theme) {
-    return { kind: 'quiz', theme: theme, title: 'Vrai ou faux ?', questions: theme.jeux.quiz };
+    return { kind: 'quiz', theme: theme, title: 'Info ou mytho ?', questions: theme.jeux.quiz };
   }
 
   /** Un mini-jeu tiré de la graine du carnet, avec une anecdote du thème en bas de page. */
@@ -274,7 +274,8 @@
     if (kind === 'mots') {
       return {
         kind: kind, theme: theme, title: 'Mots mêlés', anecdote: jeux.anecdotes[0].texte,
-        jeu: Jeux.motsMeles(jeux.mots, graine)
+        // Le mot bonus est rangé en dernier : la page ne donne que son indice.
+        bonus: jeux.motBonus, jeu: Jeux.motsMeles(jeux.mots.concat(jeux.motBonus.mot), graine)
       };
     }
     if (kind === 'dessin') {
@@ -467,9 +468,9 @@
       // L'intro du thème raconte trois niveaux et une grille finale : fausse pour les petits formats.
       intro:
         type === 'etape'
-          ? 'Dix grilles, un seul niveau, trois jeux au bout. De quoi trouver ton rythme.'
+          ? 'Dix grilles au même niveau, trois jeux au bout. Le format parfait pour un trajet, un dimanche ou une réunion un peu longue.'
           : type === 'starter'
-            ? 'Trois grilles, une par niveau, pour trouver ton allure. Puis un dessin caché pour souffler.'
+            ? 'Trois grilles, une par niveau, et du pixel art à la fin. Juste assez pour devenir accro.'
             : theme.intro,
       coverPhrase: theme.phraseCouverture,
       mentionRavitaillements: theme.mentionRavitaillements,

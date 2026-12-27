@@ -12,21 +12,22 @@
     }
   }
   var api = factory(
-    load('../helpers.js', 'CaseDepartHtmlHelpers')
+    load('../helpers.js', 'CaseDepartHtmlHelpers'),
+    load('./mascotte.js', 'CaseDepartMascotte')
   );
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   globalThis.CaseDepartPageLigneDepart = api;
-})(function (H) {
+})(function (H, M) {
   'use strict';
 
-  var TAGLINES = {
-    echauffement: 'Tu t\'étires. Les cases se remplissent presque toutes seules.',
-    sprint: 'Le crayon chauffe. Il faut regarder un peu plus loin.',
-    marathon: 'Pas de raccourci. Juste toi, 81 cases et ce qu\'il reste de ta dignité.'
+  var ALLURES = {
+    echauffement: ['content', 'Tranquille. Tu peux même papoter en même temps.'],
+    sprint: ['malin', 'Là, tu arrêtes de papoter.'],
+    marathon: ['ko', 'Là, tu ne sais plus comment tu t\'appelles.']
   };
 
   function regle(titre, texte) {
-    return '<div class="regle"><h3>' + H.escapeHtml(titre) + '</h3><p>' + H.escapeHtml(texte) + '</p></div>';
+    return '<div class="regle carte"><h3>' + H.escapeHtml(titre) + '</h3><p>' + H.texte(texte) + '</p></div>';
   }
 
   /** Les règles décrivent CE carnet : un Starter n'a ni tirage ni case étoilée. */
@@ -37,13 +38,10 @@
     var pauses = carnet.sections.filter(function (s) { return !s.grids; });
 
     var content =
-      '<p class="chapo">' + H.escapeHtml(carnet.intro) + '</p>' +
       '<div class="regles">' +
-      regle('Une grille, neuf chiffres', 'Chaque ligne, chaque colonne et chaque bloc de 3 × 3 contient les chiffres de 1 à 9, une seule fois.') +
-      (niveaux.length > 1
-        ? regle('Trois allures', 'Moins il y a de chiffres donnés, plus ça grimpe. Tu peux changer d\'allure entre deux grilles, pas au milieu.')
-        : regle('Une seule allure', 'Toutes les grilles de ce carnet se courent au même rythme. Trouve le tien.')) +
-      regle(pauses.length > 1 ? 'Des ravitaillements' : 'Un ravitaillement', 'Un jeu, une histoire vraie, et le chrono s\'arrête. Les réponses sont à la fin du carnet.') +
+      regle('La seule règle', 'Chaque ligne, chaque colonne et chaque bloc de 3 × 3 contient les chiffres de 1 à 9, une seule fois. Voilà, tu sais jouer.') +
+      regle('Un défi par grille', 'Il est écrit dessous. Réussi ? Coche la case. Puis entoure la tête de Kaz qui te ressemble.') +
+      regle(pauses.length > 1 ? 'Des vraies pauses' : 'Une vraie pause', 'Un jeu, et le chrono s\'arrête. Les réponses sont à la fin. Oui, on te fait confiance.') +
       (carnet.starred
         ? regle('Une case étoilée', 'Une étoile dans une case ? Retiens le chiffre que tu y écris : il ouvre le tirage de la page suivante.')
         : regle('Un chrono, si tu veux', 'Note ton temps sous chaque grille. Ou pas. Personne ne vérifie.')) +
@@ -52,14 +50,16 @@
       niveaux.map(function (niveau) {
         var config = H.levelConfig(niveau);
         return (
-          '<div class="allure"><h3>' + config.label + ' ' + config.arrows + '</h3>' +
-          '<p>' + H.escapeHtml(TAGLINES[niveau]) + '</p><p class="indices">' + config.clues + '</p></div>'
+          '<div class="allure carte">' + M.tete(ALLURES[niveau][0]) + '<h3>' + config.label + ' ' + config.arrows + '</h3>' +
+          '<p>' + H.escapeHtml(ALLURES[niveau][1]) + '</p><p class="indices">' + config.clues + '</p></div>'
         );
       }).join('') +
       '</div>';
 
     return H.pageShell(carnet, options, {
-      number: pageNumber, titre: 'Ligne de départ', meta: 'Mode d\'emploi', content: content, className: 'page-rules'
+      number: pageNumber, titre: 'Ligne de départ', meta: 'Mode d\'emploi', content: content, className: 'page-rules',
+      chapo: H.texte(carnet.intro) + ' <b>À droite, c\'est Kaz\u00a0: une case qui a un avis sur tout.</b>',
+      kaz: M.kaz(carnet.theme, 'content')
     });
   }
 

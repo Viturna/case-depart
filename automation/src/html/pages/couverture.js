@@ -13,11 +13,12 @@
   }
   var api = factory(
     load('../helpers.js', 'CaseDepartHtmlHelpers'),
-    load('./illustrations.js', 'CaseDepartIllustrations')
+    load('./illustrations.js', 'CaseDepartIllustrations'),
+    load('./mascotte.js', 'CaseDepartMascotte')
   );
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   globalThis.CaseDepartPageCouverture = api;
-})(function (H, I) {
+})(function (H, I, M) {
   'use strict';
 
   // Dessins dans les marges, autour de la grille, pour les thèmes sans illustration dédiée.
@@ -44,7 +45,7 @@
     var cc = theme.coverColors;
     return (
       ' style="--fond-couverture:' + cc.fondCouverture + ';--titre:' + cc.titre +
-      ';--encre-couv:' + cc.encreCouv + '"'
+      ';--encre-couv:' + cc.encreCouv + ';--papier:' + cc.fondGrille + ';--encre:' + cc.encreGrille + ';--sur-vif:' + cc.encreCouv + ';--kaz:' + cc.kaz + '"'
     );
   }
 
@@ -82,8 +83,8 @@
     return (
       '<section class="' + classes(theme) + ' page-dos"' + style(theme) + '>' +
       decor(theme) +
-      '<div class="dos-texte"><p class="dos-titre">Tête<br>vidée.</p>' +
-      '<p>Il te reste de la mine ? D\'autres carnets et une grille par jour t\'attendent sur</p>' +
+      '<div class="dos-texte">' + M.kaz(theme, 'dodo') + '<p class="dos-titre">Tête<br>vidée.</p>' +
+      '<p>Encore un peu de mine ? Une grille par jour et d\'autres carnets t\'attendent sur</p>' +
       '<p class="dos-adresse">case-depart.viturna.fr</p></div>' +
       '</section>'
     );

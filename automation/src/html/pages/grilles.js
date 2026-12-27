@@ -13,12 +13,36 @@
   }
   var api = factory(
     load('../helpers.js', 'CaseDepartHtmlHelpers'),
-    load('./illustrations.js', 'CaseDepartIllustrations')
+    load('./illustrations.js', 'CaseDepartIllustrations'),
+    load('./mascotte.js', 'CaseDepartMascotte')
   );
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   globalThis.CaseDepartPageGrilles = api;
-})(function (H, I) {
+})(function (H, I, M) {
   'use strict';
+
+  // Les grilles impaires prennent les défis de leur thème, les paires ceux-ci : de quoi en changer d'un carnet à l'autre.
+  var DEFIS = [
+    'Parie sur ton temps : ____ min. À une minute près, c\'est gagné.',
+    'Une erreur, un squat. Ou une minute de honte, au choix.',
+    'Au stylo. Raté ? Transforme le chiffre en petit bonhomme.',
+    'Duel : envoie la grille en photo. Qui finit en premier gagne un café.',
+    'Avec ta mauvaise main. Entoure ton plus beau chiffre.',
+    'Une chanson, un bloc. Elle se termine ? Tu changes de bloc.',
+    'Zéro petite note dans les coins. Tu as droit à deux jokers.',
+    'Commente ta grille en direct, comme une finale de Coupe du monde.',
+    'Les dix dernières cases en moins d\'une minute. Top.',
+    'Retourne le carnet, finis à l\'envers. Attention aux 6 et aux 9.',
+    'Donne un prénom à cette grille : ________. Ça aide pour râler.',
+    'Ça coince depuis 3 minutes ? Change de pièce, puis reprends.',
+    'En deux fois, à deux endroits. Le plus insolite : ________.',
+    'Compte tes « ah mais oui ! ». Record à battre : cinq.',
+    'Bats ton temps de la grille 22. Elle s\'en souvient.'
+  ];
+
+  function defi(theme, numero) {
+    return numero % 2 ? theme.defis[((numero - 1) / 2) % theme.defis.length] : DEFIS[(numero / 2 - 1) % DEFIS.length];
+  }
 
   /** Page à jouer, calquée sur case-depart-template-halloween.html / -noel.html. */
   function page(theme, grid, pageNumber, titre) {
@@ -33,9 +57,14 @@
       H.entete(theme.nom, titre || config.label + ' ' + config.arrows) +
       '<div class="grille">' + cases + '</div>' +
       '<div class="pied"><span>CHRONO : __ : __</span><span>GRILLE ' + grid.numero + '</span></div>' +
+      '<div class="sous-grille"><div class="defi">' +
       (grid.starCell != null
-        ? '<p class="note-etoile">' + I.etoile('') + ' Retiens le chiffre de cette case : il ouvre le tirage de la page suivante.</p>'
-        : '') +
+        ? '<b>' + I.etoile('') + ' Case étoilée</b><p>Retiens le chiffre que tu y écris : il ouvre le tirage de la page suivante.</p>'
+        : '<b><i class="coche"></i>Défi</b><p>' + H.texte(defi(theme, grid.numero)) + '</p>') +
+      '</div><div class="humeurs">' +
+      [['content', 'Facile'], ['malin', 'Ça passe'], ['ko', 'KO']].map(function (h) {
+        return '<span>' + M.tete(h[0]) + h[1] + '</span>';
+      }).join('') + '</div></div>' +
       '</section>'
     );
   }

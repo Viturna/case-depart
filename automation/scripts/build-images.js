@@ -30,10 +30,10 @@ const products = require('../../data/products.json');
 const RAVITOS = {
   coloriage: 'un dessin à colorier.',
   tirage: 'un tirage à débloquer avec la case étoilée.',
-  quiz: 'six affirmations, à toi de trancher.',
-  mots: 'douze mots cachés et une anecdote.',
+  quiz: 'six affirmations, un score, un verdict.',
+  mots: 'douze mots cachés, un treizième en bonus.',
   dessin: 'des cases à noircir, une image à révéler.',
-  labyrinthe: 'un seul chemin, beaucoup de murs.'
+  labyrinthe: 'un seul chemin, trois étoiles à ramasser.'
 };
 
 /** Page de chaque aperçu et parcours du carnet, d'après son vrai contenu. */
@@ -59,7 +59,7 @@ function decrit(carnet) {
     }
   }
   if (carnet.finalGrid) ajoute('Dernière grille', 1, 'Celle qui boucle le carnet.');
-  if (carnet.type !== 'starter') ajoute('Ligne d’arrivée', 1, 'Le tableau de tes temps.');
+  if (carnet.type !== 'starter') ajoute('Ligne d’arrivée', 1, 'Ton récap à remplir et à partager.');
   const reponses = pages.filter((p) => p.startsWith('page-texte page-reponses')).length;
   ajoute('Corrections', pages.length - n - reponses, 'Toutes les solutions, pour les jours sans.');
   if (reponses) ajoute('Réponses des jeux', reponses, 'Les solutions des ravitaillements et les histoires vraies.');

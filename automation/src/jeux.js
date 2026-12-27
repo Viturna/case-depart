@@ -148,6 +148,28 @@
     return { grille: grille, lignes: lignes, colonnes: cols };
   }
 
+  /** Trois culs-de-sac hors du chemin, les plus éloignés possible les uns des autres. */
+  function etoiles(droite, bas, chemin) {
+    var taille = droite.length;
+    var fin = taille - 1;
+    var pris = [[0, 0], [fin, fin]];
+    var impasses = [];
+    for (var l = 0; l < taille; l++) {
+      for (var c = 0; c < taille; c++) {
+        var murs = [droite[l][c], c === 0 || droite[l][c - 1], bas[l][c], l === 0 || bas[l - 1][c]].filter(Boolean).length;
+        var surChemin = chemin.some(function (p) { return p[0] === l && p[1] === c; });
+        if (murs === 3 && !surChemin) impasses.push([l, c]);
+      }
+    }
+    function ecart(p) {
+      return Math.min.apply(null, pris.map(function (q) { return Math.abs(p[0] - q[0]) + Math.abs(p[1] - q[1]); }));
+    }
+    for (var n = 0; n < 3; n++) {
+      pris.push(impasses.reduce(function (a, b) { return ecart(b) > ecart(a) ? b : a; }));
+    }
+    return pris.slice(2);
+  }
+
   /**
    * Labyrinthe parfait : un seul chemin de l'entrée (en haut à gauche) à la sortie (en bas à droite).
    * `droite[l][c]` et `bas[l][c]` disent s'il reste un mur de ce côté de la case.
@@ -178,7 +200,7 @@
       vue[la[0]][la[1]] = false;
       pile.push(la);
     }
-    return { taille: taille, droite: droite, bas: bas, chemin: chemin };
+    return { taille: taille, droite: droite, bas: bas, chemin: chemin, etoiles: etoiles(droite, bas, chemin) };
   }
 
   return { lettres: lettres, occurrences: occurrences, motsMeles: motsMeles, dessinCache: dessinCache, labyrinthe: labyrinthe };

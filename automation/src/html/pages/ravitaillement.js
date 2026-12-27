@@ -13,17 +13,15 @@
   }
   var api = factory(
     load('../helpers.js', 'CaseDepartHtmlHelpers'),
-    load('./illustrations.js', 'CaseDepartIllustrations')
+    load('./illustrations.js', 'CaseDepartIllustrations'),
+    load('./mascotte.js', 'CaseDepartMascotte')
   );
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   globalThis.CaseDepartPageRavitaillement = api;
-})(function (H, I) {
+})(function (H, I, M) {
   'use strict';
 
-  /** Texte français : espaces insécables devant la ponctuation double et dans les guillemets. */
-  function texte(valeur) {
-    return H.escapeHtml(valeur).replace(/ ([?!:;»])/g, '\u00a0$1').replace(/« /g, '«\u00a0').replace(/(\d) (?=\d)/g, '$1\u00a0');
-  }
+  var texte = H.texte;
 
   /** Jeu de lettres en SVG ; avec `solution`, les mots sont surlignés. */
   function svgMots(jeu, solution) {
@@ -97,9 +95,12 @@
     function motif(nom, x, y) {
       return '<g transform="translate(' + x + ' ' + y + ') scale(.24)" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">' + I.MOTIFS[nom] + '</g>';
     }
+    var bonus = jeu.etoiles.map(function (p) {
+      return '<g transform="translate(' + (p[1] * 10 + 1.2) + ' ' + (p[0] * 10 + 1) + ') scale(.076)" fill="currentColor">' + I.MOTIFS.etoile + '</g>';
+    }).join('');
     return (
       '<svg viewBox="' + -marge + ' -2 ' + (t + 2 * marge) + ' ' + (t + 4) + '" role="img" aria-label="Labyrinthe">' +
-      '<path d="' + murs + '" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>' +
+      '<path d="' + murs + '" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>' + bonus +
       (solution
         ? '<path d="M' + jeu.chemin.map(function (p) { return (p[1] * 10 + 5) + ' ' + (p[0] * 10 + 5); }).join('L') +
           '" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-width="4.5" stroke-linejoin="round"/>'
@@ -108,30 +109,52 @@
     );
   }
 
+  /** « Ravitaillement 2/6 » : où en est-on des pauses du carnet. */
+  function etape(carnet, section) {
+    var pauses = carnet.sections.filter(function (s) { return !s.grids; });
+    return 'Ravitaillement' + (pauses.length > 1 ? ' ' + (pauses.indexOf(section) + 1) + '/' + pauses.length : '');
+  }
+
   function quizContenu(section) {
     return (
-      '<p class="chapo">Coche, puis file à la fin du carnet : la vraie histoire est souvent meilleure que la réponse.</p>' +
       '<ol class="questions">' +
       section.questions.map(function (q, i) {
-        return '<li><b>' + (i + 1) + '</b><p>' + texte(q.affirmation) + '</p><div class="choix"><span>Vrai</span><span>Faux</span></div></li>';
+        return '<li><p>' + texte(q.affirmation) + '</p><div class="choix"><b>' + (i + 1) + '</b><span>Info</span><span>Mytho</span></div></li>';
       }).join('') +
-      '</ol>'
+      '</ol>' +
+      '<div class="score"><h3>Ton score<br>____ / 6</h3><ul>' +
+      ['<b>0 à 2</b> Tu crois tout ce qu\'on te dit. On t\'adore.', '<b>3 ou 4</b> Tu dis « il paraît que… » avant chaque info.', '<b>5 ou 6</b> Détecteur de mythos. On n\'ose plus te mentir.']
+        .map(function (l) { return '<li>' + l + '</li>'; }).join('') + '</ul></div>'
     );
   }
 
-  function jeuContenu(section) {
-    var consigne = {
-      mots: 'Douze mots cachés dans tous les sens, même à l\'envers et en diagonale. Une lettre peut servir deux fois. Les accents sont restés au vestiaire.',
-      dessin: 'Chaque nombre donne la longueur d\'une suite de cases à noircir, dans l\'ordre. Deux suites sont séparées par au moins une case vide. Un indice : ' + (section.indice || ''),
+  function consigneJeu(section) {
+    return {
+      quiz: 'Trois secondes par carte, pas plus. Suis ton instinct. La vraie histoire est à la fin du carnet.',
+      mots: 'Douze mots planqués dans tous les sens, même à l\'envers. Une lettre peut servir deux fois. Les accents ont pris leur soirée.',
+      dessin: 'Du pixel art à l\'aveugle. Chaque nombre : une suite de cases à noircir, dans l\'ordre, avec au moins une case vide entre deux suites. Indice : ' + (section.indice || ''),
       labyrinthe: section.consigne
     }[section.kind];
+  }
+
+  /** Le petit plus de chaque jeu, pour qui a fini trop vite. */
+  function bonusJeu(section) {
+    return '<b>Bonus</b> ' + {
+      mots: function () { return 'Un 13<sup>e</sup> mot se cache, et il n\'est pas dans la liste. ' + texte(section.bonus.indice) + ' <span class="trou">' + '_ '.repeat(section.bonus.mot.length).trim() + '</span>'; },
+      dessin: function () { return 'Donne un titre à ton œuvre, le plus prétentieux possible : ______________'; },
+      labyrinthe: function () { return 'Sortir, c\'est bien. Sortir avec les trois étoiles, c\'est la légende. Demi-tours autorisés.'; }
+    }[section.kind]();
+  }
+
+  function jeuContenu(section) {
     var svg = section.kind === 'mots' ? svgMots(section.jeu) : section.kind === 'dessin' ? svgDessin(section.jeu) : svgLabyrinthe(section);
     return (
-      '<p class="chapo">' + texte(consigne) + '</p><div class="jeu">' + svg + '</div>' +
+      '<div class="jeu carte">' + svg +
       (section.kind === 'mots'
-        ? '<div class="mots">' + section.jeu.mots.map(function (m) { return '<span>' + H.escapeHtml(m.mot) + '</span>'; }).join('') + '</div>'
-        : '') +
-      '<div class="anecdote"><h3>Le savais-tu\u00a0?</h3><p>' + texte(section.anecdote) + '</p></div>'
+        ? '<div class="mots">' + section.jeu.mots.slice(0, -1).map(function (m) { return '<span>' + H.escapeHtml(m.mot) + '</span>'; }).join('') + '</div>'
+        : '') + '</div>' +
+      '<div class="bonus">' + bonusJeu(section) + '</div>' +
+      '<div class="anecdote"><h3>À ressortir à table</h3><p>' + texte(section.anecdote) + '</p></div>'
     );
   }
 
@@ -139,9 +162,11 @@
     return H.pageShell(carnet, options, {
       number: pageNumber,
       titre: section.title,
-      meta: 'Ravitaillement',
+      meta: etape(carnet, section),
       theme: section.theme,
       className: 'page-ravito page-' + section.kind,
+      chapo: texte(consigneJeu(section)),
+      kaz: M.kaz(section.theme, { quiz: 'choc', mots: 'malin', dessin: 'content', labyrinthe: 'choc' }[section.kind]),
       content: section.kind === 'quiz' ? quizContenu(section) : jeuContenu(section)
     });
   }
@@ -150,7 +175,7 @@
   function miniJeux(sections) {
     var blocs = sections.map(function (s) {
       var svg = s.kind === 'mots' ? svgMots(s.jeu, true) : s.kind === 'dessin' ? svgDessin(s.jeu, true) : svgLabyrinthe(s, true);
-      var titre = s.kind === 'dessin' ? 'Le dessin caché : ' + s.nom : s.title;
+      var titre = s.kind === 'dessin' ? 'Le dessin caché : ' + s.nom : s.kind === 'mots' ? 'Mots mêlés, bonus : ' + s.bonus.mot : s.title;
       return '<div class="mini-jeu"><b>' + texte(titre) + '</b>' + svg + '</div>';
     });
     return '<div class="mini-jeux">' + blocs.join('') + '</div>';
@@ -165,13 +190,13 @@
       return H.pageShell(carnet, options, {
         number: startPageNumber + i,
         titre: 'Réponses des jeux',
-        meta: section ? 'Vrai ou faux' : 'Ravitaillement',
+        meta: section ? 'Info ou mytho' : 'Ravitaillement',
         theme: section ? section.theme : carnet.theme,
         className: 'page-reponses',
         content:
           (section
             ? '<ol class="reponses">' + section.questions.map(function (q, k) {
-                return '<li><b>' + (k + 1) + '</b><p><strong>' + texte(q.affirmation) + '</strong>' + (q.vrai ? 'Vrai. ' : 'Faux. ') + texte(q.reponse) + '</p></li>';
+                return '<li><b>' + (k + 1) + '</b><p><strong>' + texte(q.affirmation) + '</strong>' + (q.vrai ? '<em>Info</em> ' : '<em>Mytho</em> ') + texte(q.reponse) + '</p></li>';
               }).join('') + '</ol>'
             : '') +
           miniJeux(jeux.slice(i * parPage, (i + 1) * parPage))
@@ -183,13 +208,15 @@
     return H.pageShell(carnet, options, {
       number: pageNumber,
       titre: section.title,
-      meta: 'Ravitaillement',
+      meta: etape(carnet, section),
       theme: section.theme,
       className: 'page-ravito page-coloriage',
+      kaz: M.kaz(section.theme, 'fete'),
       content:
-        '<p class="chapo">' + H.escapeHtml(section.consigne) + '</p>' +
-        '<div class="coloriage">' + I.coloriage(section.illustration) + '</div>' +
-        '<div class="palette"><span>Tes quatre couleurs</span><i></i><i></i><i></i><i></i></div>'
+        '<p class="chapo">' + texte(section.consigne) + '</p>' +
+        '<div class="coloriage carte">' + I.coloriage(section.illustration) + '</div>' +
+        '<div class="palette"><span>Tes quatre<br>couleurs</span><i></i><i></i><i></i><i></i>' +
+        '<div class="cartel"><b>Titre</b><u></u><b>Signé</b><u></u><b>Estimé à</b><u>millions</u></div></div>'
     });
   }
 
@@ -198,19 +225,23 @@
     return H.pageShell(carnet, options, {
       number: pageNumber,
       titre: section.title,
-      meta: 'Ravitaillement',
+      meta: etape(carnet, section),
       theme: section.theme,
       className: 'page-ravito page-tirage',
+      kaz: M.kaz(section.theme, 'malin'),
       content:
         '<div class="cle-boite"><div class="cle-case">' + I.etoile('') + '</div>' +
-        '<p>Recopie ici le chiffre que tu as écrit dans la case étoilée de la <b>grille ' + numeroGrille +
-        '</b>. Puis lis la ligne qui porte le même numéro.</p></div>' +
-        '<ol class="presages">' +
-        section.textes.map(function (texte, i) {
-          return '<li><b>' + (i + 1) + '</b><p>' + H.escapeHtml(texte) + '</p></li>';
+        '<p>Recopie ici le chiffre de la case étoilée de la <b>grille ' + numeroGrille +
+        '</b>. Ta case, c\'est celle qui porte ce numéro. Pas de deuxième tirage.</p></div>' +
+        '<ol class="presages carte">' +
+        section.textes.map(function (ligne, i) {
+          // « Titre : phrase » ; sans titre, la phrase seule.
+          var coupe = ligne.indexOf(' : ');
+          return '<li><b>' + (i + 1) + '</b>' + (coupe > 0 ? '<h3>' + H.escapeHtml(ligne.slice(0, coupe)) + '</h3>' : '') +
+            '<p>' + texte(coupe > 0 ? ligne.charAt(coupe + 3).toUpperCase() + ligne.slice(coupe + 4) : ligne) + '</p></li>';
         }).join('') +
         '</ol>' +
-        '<p class="note">Une seule ligne est pour toi. Les autres sont là pour te faire douter.</p>'
+        '<p class="note"><b>Bonus :</b> demande un chiffre à quelqu\'un, puis lis-lui sa case sans rire.</p>'
     });
   }
 

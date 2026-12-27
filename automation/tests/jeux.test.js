@@ -36,6 +36,13 @@ test('mots mêlés — douze mots, chacun présent une seule fois', () => {
   }
 });
 
+test('mots mêlés — le mot bonus tient dans la grille et n’est pas dans la liste', () => {
+  for (const { slug, jeux } of themes) {
+    assert.ok(!jeux.mots.includes(jeux.motBonus.mot), slug);
+    assert.equal(Jeux.motsMeles(jeux.mots.concat(jeux.motBonus.mot), slug).mots.length, 13);
+  }
+});
+
 test('mots mêlés — accents, ligatures et traits d’union', () => {
   assert.equal(Jeux.lettres('Rendez-vous'), 'RENDEZVOUS');
   assert.equal(Jeux.lettres('Cœur brûlé'), 'COEURBRULE');
@@ -52,7 +59,7 @@ test('dessin caché — résoluble sans deviner, modèle ambigu refusé', () => 
 
 test('labyrinthe — toutes les cases reliées, un seul chemin', () => {
   for (const graine of ['a', 'b', 'c']) {
-    const { taille, droite, bas, chemin } = Jeux.labyrinthe(graine);
+    const { taille, droite, bas, chemin, etoiles } = Jeux.labyrinthe(graine);
     const ouvert = ([l, c], [m, d]) => (l === m ? !droite[l][Math.min(c, d)] : !bas[Math.min(l, m)][c]);
     assert.deepEqual([chemin[0], chemin.at(-1)], [[0, 0], [taille - 1, taille - 1]]);
     chemin.slice(1).forEach((p, i) => {
@@ -73,5 +80,7 @@ test('labyrinthe — toutes les cases reliées, un seul chemin', () => {
       }
     }
     assert.equal(vues.size, taille * taille);
+    assert.equal(new Set(etoiles.map(String)).size, 3);
+    for (const e of etoiles) assert.ok(!chemin.some((p) => String(p) === String(e)), 'une étoile oblige à un détour');
   }
 });

@@ -15,29 +15,29 @@
       "coloriage": "sapin"
     },
     "phraseCouverture": "Trente grilles avant le réveillon. Le sapin attendra.",
-    "intro": "Un carnet pour tenir jusqu'au 24. Tu commences doucement, tu accélères, tu finis par une grille qui ne te fera aucun cadeau.",
-    "mentionRavitaillements": "Deux ravitaillements : vrai ou faux, mots mêlés et coloriage après l'Échauffement, tirage, dessin caché et labyrinthe après le Sprint.",
+    "intro": "31 grilles pour survivre aux fêtes. Ça commence tranquille, ça finit par une grille qui ne t'offrira rien.",
+    "mentionRavitaillements": "Deux ravitaillements : info ou mytho, mots mêlés et coloriage après l'Échauffement, tirage, dessin caché et labyrinthe après le Sprint.",
     "coloriage": {
-      "titre": "Le sapin à colorier",
-      "consigne": "Quatre couleurs, pas une de plus. Colorie les cases vides, respire, reviens à la grille quand tu veux."
+      "titre": "Habille le sapin",
+      "consigne": "Il sort de la douche, il n'a rien à se mettre. Quatre couleurs, zéro pression, le bon goût est facultatif."
     },
     "tirage": {
       "titre": "Ton année à venir",
       "textes": [
-        "Janvier démarre sur une case vide. Remplis-la sans réfléchir, tu corrigeras en février.",
-        "Février te mettra face à un 9 récalcitrant. Regarde ailleurs : la solution est dans la ligne d'à côté.",
-        "Mars sera une paire nue. Deux possibilités, une seule tient debout.",
-        "Avril sentira la gomme. C'est bon signe : tu progresses.",
-        "Mai te réserve un chiffre caché. Il ne se voit pas, mais il t'attend.",
-        "Juin sera rapide. Trop rapide, peut-être. Pose le crayon avant de vérifier.",
-        "Juillet te proposera un raccourci. Refuse. Le chemin long est le seul qui compte.",
-        "Août sera silencieux. Profites-en pour remplir une grille sans chrono.",
-        "Décembre revient toujours à la case départ. Cette fois, tu sauras quoi en faire."
+        "Le grand tri : tu vas ranger ton téléphone. 4 000 captures d'écran, un seul survivant.",
+        "La révélation : un légume que tu détestais va devenir ta personnalité.",
+        "Le glow up : il arrive en mars. Il vient en bus, sois patient.",
+        "Le message : tu vas enfin répondre à ce message. Il date d'octobre.",
+        "La chance : tu trouveras une place assise. Tous les jours. Pendant une semaine.",
+        "Le talent : tu vas découvrir un don. Il ne rapporte rien, mais quel don.",
+        "Le plan annulé : le meilleur de l'année. Tu seras déjà en pyjama.",
+        "La plante : elle va survivre. Tout le monde sera surpris, surtout elle.",
+        "Le grand jour : tu finiras un truc commencé il y a longtemps. Ce carnet, par exemple."
       ]
     },
     "citation": {
-      "texte": "Le sapin n'a jamais rempli une grille. Il préfère regarder.",
-      "auteur": "Le 9 de la case I9"
+      "texte": "Le sapin me regarde remplir des cases depuis trois jours. Je crois qu'il juge.",
+      "auteur": "Kaz, sous le bonnet"
     },
     "coverColors": {
       "fondCouverture": "#FFBBEF",
@@ -46,7 +46,9 @@
       "encreCouv": "#A82B42",
       "encreGrille": "#A01211",
       "illustration": "noel",
-      "vif": "#FFBBEF"
+      "vif": "#FFBBEF",
+      "pop": "#D9F24B",
+      "kaz": "#5FD07F"
     },
     "jeux": {
       "quiz": [
@@ -137,11 +139,33 @@
         ]
       },
       "labyrinthe": {
-        "consigne": "L'étoile s'est décrochée. Ramène-la jusqu'au sapin, sans traverser les murs.",
+        "consigne": "L'étoile est tombée du sapin. Personne n'a rien vu, évidemment. Ramène-la sans traverser les murs.",
         "depart": "etoile",
         "arrivee": "sapin"
+      },
+      "motBonus": {
+        "mot": "Igloo",
+        "indice": "Une maison qui déteste le printemps."
       }
-    }
+    },
+    "defis": [
+      "Finis-la avant que quelqu'un crie « à table ! ».",
+      "Un truc de Noël sur la tête jusqu'au bout. Une guirlande, ça marche.",
+      "Une papillote en jeu : moins de 10 minutes, elle est à toi.",
+      "Place tous les 5 que tu peux avant la fin d'une chanson de Noël.",
+      "Échange un chiffre contre un secret de famille.",
+      "Téléfilm de Noël en fond. Devine sa fin avant de finir ta grille.",
+      "Un bloc fini, un compliment à la personne la plus proche. Le chat compte.",
+      "Esquive la vaisselle grâce à cette grille. Tiens au moins 10 minutes.",
+      "Chuchote jusqu'à la fin, comme si le Père Noël dormait à côté.",
+      "Boisson chaude obligatoire. Finis avant qu'elle refroidisse.",
+      "Trouve quelqu'un qui a deux fois ton âge. Un bloc chacun.",
+      "Transforme chaque 8 que tu places en bonhomme de neige.",
+      "Place un chiffre à chaque « de mon temps » entendu à table.",
+      "Lumière éteinte, guirlande allumée. Bon courage pour les 3 et les 8.",
+      "Offre ta dernière case à quelqu'un. Emballage facultatif.",
+      "Boss final. Finie sans aide ? Tu choisis le prochain film."
+    ]
   },
   "halloween": {
     "slug": "halloween",
@@ -159,29 +183,29 @@
       "coloriage": "citrouille"
     },
     "phraseCouverture": "La nuit tombe. Les cases aussi.",
-    "intro": "Un carnet pour les soirs où le soleil se couche trop tôt. Trois niveaux, deux pauses, aucune excuse.",
-    "mentionRavitaillements": "Deux ravitaillements : vrai ou faux, mots mêlés et coloriage après l'Échauffement, tirage, dessin caché et labyrinthe après le Sprint.",
+    "intro": "31 grilles pour les soirs où il fait nuit à 17 h. Ça commence gentil, ça finit dans la cave.",
+    "mentionRavitaillements": "Deux ravitaillements : info ou mytho, mots mêlés et coloriage après l'Échauffement, tirage, dessin caché et labyrinthe après le Sprint.",
     "coloriage": {
-      "titre": "La citrouille à colorier",
-      "consigne": "Colorie les cases, laisse les filets respirer. Quatre couleurs maximum, comme un sort bien dosé."
+      "titre": "Maquille la citrouille",
+      "consigne": "Elle sort ce soir et elle compte sur toi. Quatre couleurs, et on ne rate pas les yeux."
     },
     "tirage": {
       "titre": "Ton destin de la nuit",
       "textes": [
-        "Tu es le fantôme : tu apparais, tu disparais, personne ne te voit arriver.",
-        "Tu es la citrouille : creuse la question, la lumière est à l'intérieur.",
-        "Tu es le chat noir : trois pas à gauche, un regard, et la grille se retourne.",
-        "Tu es la chauve-souris : tu voles mieux quand tu lâches la ligne.",
-        "Tu es le château : solide en façade, un peu vide à l'intérieur. Ça arrive.",
-        "Tu es la sorcière : ton remède est dans le chaudron, pas dans la notice.",
-        "Tu es le zombie : tu avances lentement, mais tu ne t'arrêtes jamais.",
-        "Tu es la momie : tu as tout le temps, même celui qui est déjà passé.",
-        "Tu es la lune : tu éclaires sans te presser. La nuit t'appartient."
+        "Le fantôme : tu lis les messages, tu ne réponds pas. Hanter, c'est un métier.",
+        "La citrouille : lumineux dehors, un peu creux après 22 h. On t'aime comme ça.",
+        "Le chat noir : tu ne portes pas malheur. Tu fais juste tomber les verres.",
+        "La chauve-souris : tu vis la nuit, tu dors n'importe comment, tu captes tout.",
+        "Le château : grand, froid, mal chauffé. Mais quelle ambiance.",
+        "La sorcière : tu as un remède pour tout. Personne ne demande ce qu'il y a dedans.",
+        "Le zombie : ça marche, ça parle, mais seulement après le deuxième réveil.",
+        "La momie : sous un plaid depuis septembre. Aucune intention d'en sortir.",
+        "La pleine lune : à ton contact, les gens deviennent bizarres. C'est un talent."
       ]
     },
     "citation": {
-      "texte": "Les fantômes n'ont pas peur du vide. Ils y habitent.",
-      "auteur": "La gomme"
+      "texte": "J'ai vu un 4 dans une colonne où il y avait déjà un 4. Je ne dors plus.",
+      "auteur": "Kaz, sous le chapeau"
     },
     "coverColors": {
       "fondCouverture": "#FFFFFF",
@@ -190,7 +214,9 @@
       "encreCouv": "#A83A06",
       "encreGrille": "#9A3304",
       "illustration": "halloween",
-      "vif": "#FEC48C"
+      "vif": "#FEC48C",
+      "pop": "#E0CCFF",
+      "kaz": "#B58CFF"
     },
     "jeux": {
       "quiz": [
@@ -284,8 +310,30 @@
         "consigne": "La bougie est partie sans sa citrouille. Ramène la lumière à la maison.",
         "depart": "etoile",
         "arrivee": "citrouille"
+      },
+      "motBonus": {
+        "mot": "Zombie",
+        "indice": "Il a faim, et il en a après ton cerveau."
       }
-    }
+    },
+    "defis": [
+      "Éclaire-toi seulement avec ton téléphone. Ambiance crypte.",
+      "Rire diabolique à chaque bloc terminé. Plus fort. Encore.",
+      "Un bonbon par ligne finie. Zéro bonbon d'avance.",
+      "Compte les 0 de la grille. Il n'y en a pas ? Alors qui a écrit ça ?",
+      "Un bruit bizarre ? Finis ta ligne avant d'aller voir.",
+      "Film d'horreur en fond. Tu lèves les yeux, tu perds.",
+      "Parle comme un vampire jusqu'à la dernière case.",
+      "Dessine des yeux dans trois cases avant d'y écrire. Elles te regardent.",
+      "Place tous les 6 que tu peux en premier. Ils te suivent.",
+      "Raconte une histoire qui fait peur. Un chiffre placé, une phrase de plus.",
+      "Fais-la après 22 h. Avant, ça ne compte pas.",
+      "Fais sursauter quelqu'un avant la fin. Gentiment.",
+      "Immobile comme une statue. Seule ta main a le droit de bouger.",
+      "Maudis un chiffre au choix. Place-le toujours en dernier.",
+      "Laisse une case vide toute la nuit. Vérifie demain qu'elle l'est encore.",
+      "Boss final. Personne n'en est revenu avec la gomme propre."
+    ]
   },
   "saint-valentin": {
     "slug": "saint-valentin",
@@ -303,29 +351,29 @@
       "coloriage": "coeur"
     },
     "phraseCouverture": "Deux crayons, une grille, aucun compromis.",
-    "intro": "Un carnet à faire à deux, ou seul si l'autre préfère regarder. Les grilles ne jugent pas.",
-    "mentionRavitaillements": "Deux ravitaillements : vrai ou faux, mots mêlés et coloriage après l'Échauffement, tirage, dessin caché et labyrinthe après le Sprint.",
+    "intro": "31 grilles à faire à deux, en solo, ou en attendant une réponse à ton message. Ici, au moins, tout finit par s'emboîter.",
+    "mentionRavitaillements": "Deux ravitaillements : info ou mytho, mots mêlés et coloriage après l'Échauffement, tirage, dessin caché et labyrinthe après le Sprint.",
     "coloriage": {
-      "titre": "Le cœur en cases",
-      "consigne": "Colorie les cases du cœur. Si vous êtes deux, chacun choisit deux couleurs et assume."
+      "titre": "Répare ce cœur",
+      "consigne": "Il est en morceaux, mais bien rangés. Quatre couleurs. À deux, chacun en choisit deux et assume."
     },
     "tirage": {
       "titre": "Compatibilité",
       "textes": [
-        "Vous êtes le duo qui se dispute sur la première case, puis se réconcilie sur la dernière.",
-        "Vous êtes la paire nue : deux, et personne d'autre ne peut entrer.",
-        "Vous êtes les amoureux du 6 et du 9 : même forme, sens opposé, complément parfaits.",
-        "Vous êtes la ligne et la colonne : vous vous croisez sans jamais vous perdre.",
-        "Vous êtes le bloc 3×3 : proches, un peu étouffants, mais solides.",
-        "Vous êtes la case vide : tout est possible, il faut juste oser écrire.",
-        "Vous êtes le crayon et la gomme : l'un propose, l'autre pardonne.",
-        "Vous êtes le chrono : ensemble, vous battez des records. Séparés, vous stressez.",
-        "Vous êtes le 9 : à deux, vous fermez la grille."
+        "Les deux 7 : pareils en tout. Impossible de tenir sur la même ligne.",
+        "Le 6 et le 9 : même forme, sens opposé. Étrangement, ça marche.",
+        "Le slow burn : trois mois à se dire « on se capte ». Et puis un jour, on se capte.",
+        "Le vieux couple : vous finissez les phrases de l'autre. Souvent mal.",
+        "Le chrono : ensemble, vous allez trop vite. Et c'est très bien.",
+        "Le crayon et la gomme : l'un fonce, l'autre répare. Équipe solide.",
+        "Le partage de frites : tout est à nous, sauf la dernière. Restez honnêtes.",
+        "La case vide : célibataire, disponible, et franchement en paix avec ça.",
+        "Le bloc 3 × 3 : trop proches, un peu à l'étroit, zéro envie de bouger."
       ]
     },
     "citation": {
-      "texte": "L'amour, c'est accepter que l'autre écrive un 7 là où tu voulais un 3.",
-      "auteur": "Le crayon"
+      "texte": "On s'est mis ensemble dans la même colonne. Ça ne pouvait pas marcher : on était deux 7.",
+      "auteur": "Kaz, le cœur en vrac"
     },
     "coverColors": {
       "fondCouverture": "#C4123A",
@@ -339,7 +387,9 @@
         "fleur",
         "coeur",
         "etoile"
-      ]
+      ],
+      "pop": "#FFE27A",
+      "kaz": "#FF9CCB"
     },
     "jeux": {
       "quiz": [
@@ -433,8 +483,30 @@
         "consigne": "Une fleur, un cœur, et quelques détours entre les deux. Trouve le chemin.",
         "depart": "fleur",
         "arrivee": "coeur"
+      },
+      "motBonus": {
+        "mot": "Câlin",
+        "indice": "Ça se donne avec les deux bras."
       }
-    }
+    },
+    "defis": [
+      "À deux : une case chacun, sans se parler. Les regards sont permis.",
+      "Dédie cette grille à ton crush. Ne lui dis surtout pas.",
+      "Un compliment par bloc fini. À toi-même, c'est valable.",
+      "Lance la chanson d'amour la plus gênante que tu connaisses. Finis avant elle.",
+      "À deux, un seul crayon. Celui qui râle le rend.",
+      "Ne regarde pas ton téléphone. S'il t'aime, il attendra.",
+      "Fais deviner ton type en trois mots à chaque ligne finie.",
+      "Duel : une photo de la grille chacun. Le dernier paie les frites.",
+      "Dessine un cœur autour du chiffre qui t'a résisté le plus longtemps.",
+      "Jeu du « ni oui ni non » jusqu'à la dernière case.",
+      "Écris le prénom de ton premier crush dans la marge. Puis gomme.",
+      "À deux : l'un voit la grille, l'autre écrit les yeux fermés.",
+      "Trouve un 6 et un 9 côte à côte. Donne un nom au couple : ________.",
+      "Un secret chacun à mi-parcours. En solo ? Dis-le à ta plante.",
+      "Laisse ton chiffre préféré à quelqu'un que tu aimes bien.",
+      "Boss final. À deux et sans dispute : là, c'est du sérieux."
+    ]
   },
   "paques": {
     "slug": "paques",
@@ -452,29 +524,29 @@
       "coloriage": "oeuf"
     },
     "phraseCouverture": "Cherche les œufs. Trouve les chiffres.",
-    "intro": "Un carnet pour le long week-end. Tu casses des œufs, tu remplis des cases, tu recommences.",
-    "mentionRavitaillements": "Deux ravitaillements : vrai ou faux, mots mêlés et coloriage après l'Échauffement, tirage, dessin caché et labyrinthe après le Sprint.",
+    "intro": "31 grilles pour un long week-end, du chocolat et zéro culpabilité. Les œufs sont cachés, les chiffres aussi.",
+    "mentionRavitaillements": "Deux ravitaillements : info ou mytho, mots mêlés et coloriage après l'Échauffement, tirage, dessin caché et labyrinthe après le Sprint.",
     "coloriage": {
-      "titre": "L'œuf mosaïque",
-      "consigne": "Colorie chaque zone sans déborder. Quatre couleurs, comme les quatre coins de la grille."
+      "titre": "Customise ton œuf",
+      "consigne": "Édition limitée, une seule pièce au monde : la tienne. Quatre couleurs, et personne ne le mangera."
     },
     "tirage": {
       "titre": "Chasse au destin",
       "textes": [
-        "L'œuf en chocolat : tu caches bien tes talents, peut-être trop.",
-        "L'œuf de Pâques : tu es plein de promesses, il suffit de casser la coquille.",
-        "Le lapin : tu bondis de case en case, parfois sans regarder où tu atterris.",
-        "Le panier : tu portes les autres avant de te porter toi-même.",
-        "La cloche : on t'entend avant de te voir. Assume.",
-        "Le jardin : tu pousses lentement, mais tu tiens bon.",
-        "Le soleil : tu réchauffes la pièce sans faire de bruit.",
-        "La pluie : tu arrives sans prévenir, tu repars en laissant une odeur de terre.",
-        "Le chemin : tu n'es pas encore arrivé, et c'est très bien comme ça."
+        "L'œuf en chocolat : tu fonds vite. Surtout quand on te dit merci.",
+        "L'œuf dur : solide, pratique, un peu sec avant 10 h.",
+        "Le lapin : trois projets lancés, zéro terminé. Mais quelle énergie.",
+        "Le panier : tu portes toujours les affaires de tout le monde. Pose ça.",
+        "La cloche : on t'entend arriver avant de te voir. Ne change rien.",
+        "La poule : tu as fait un truc énorme aujourd'hui et personne ne l'a remarqué.",
+        "Le poussin : nouveau partout, mignon partout. Profites-en, ça dure peu.",
+        "L'œuf introuvable : tu es là, mais personne ne sait où. Le rêve.",
+        "Le dernier chocolat : tout le monde te veut. Reste digne."
       ]
     },
     "citation": {
-      "texte": "Le lapin ne pond pas. Il livre, c'est différent.",
-      "auteur": "La case départ"
+      "texte": "J'ai cherché un 9 pendant vingt minutes. Il était dans la ligne. Comme les œufs : sous mon nez.",
+      "auteur": "Kaz, tout ouïe"
     },
     "coverColors": {
       "fondCouverture": "#FFE45C",
@@ -488,7 +560,9 @@
         "fleur",
         "soleil",
         "oeuf"
-      ]
+      ],
+      "pop": "#FFB3D6",
+      "kaz": "#8FD3FF"
     },
     "jeux": {
       "quiz": [
@@ -582,8 +656,30 @@
         "consigne": "L'œuf a roulé au fond du jardin. Guide-le jusqu'à la fleur sans le casser.",
         "depart": "oeuf",
         "arrivee": "fleur"
+      },
+      "motBonus": {
+        "mot": "Poule",
+        "indice": "C'est elle qui a fait tout le travail."
       }
-    }
+    },
+    "defis": [
+      "Un œuf en chocolat à la fin. Pas avant. PAS AVANT.",
+      "Un petit saut à chaque bloc fini. Assis, ça compte aussi.",
+      "Place tous les 8 que tu peux en premier : ce sont deux œufs empilés.",
+      "Cache ton crayon, compte jusqu'à 20, retrouve-le. Commence.",
+      "Fais-la dehors. Un balcon ou une fenêtre ouverte, ça passe.",
+      "Décore trois chiffres comme des œufs de Pâques.",
+      "Un chocolat à qui trouve ton prochain chiffre. Négocie la taille.",
+      "Fais-la en croquant une carotte. Le lapin approuve.",
+      "Finis avant que ton chocolat fonde dans ta main.",
+      "Imite une poule à chaque erreur. Oui, même dans le train.",
+      "Cache le carnet. Quelqu'un doit le retrouver pour que tu finisses.",
+      "Trouve cinq chiffres sans faire un seul bruit. Le lapin est là.",
+      "Écris un indice de chasse au trésor dans la marge. Pour qui passera après.",
+      "Un œuf dur, une grille. Le premier fini attend l'autre.",
+      "Prête la grille à un enfant pour une case. Assume le résultat.",
+      "Boss final. Finie sans gomme, tu gagnes le dernier chocolat."
+    ]
   },
   "fete-musique": {
     "slug": "fete-musique",
@@ -601,29 +697,29 @@
       "coloriage": "portee"
     },
     "phraseCouverture": "Le sol est gratuit. Le solo aussi.",
-    "intro": "Un carnet pour les soirées qui commencent tôt et finissent sur une grille. Trois niveaux, deux pauses, un rappel.",
-    "mentionRavitaillements": "Deux ravitaillements : vrai ou faux, mots mêlés et coloriage après l'Échauffement, tirage, dessin caché et labyrinthe après le Sprint.",
+    "intro": "31 grilles entre l'échauffement et le rappel. Lance une playlist, prends un crayon, c'est toi la tête d'affiche.",
+    "mentionRavitaillements": "Deux ravitaillements : info ou mytho, mots mêlés et coloriage après l'Échauffement, tirage, dessin caché et labyrinthe après le Sprint.",
     "coloriage": {
-      "titre": "La portée à colorier",
-      "consigne": "Colorie les notes, garde les filets visibles. Quatre couleurs, comme une bonne setlist."
+      "titre": "Mets la couleur à fond",
+      "consigne": "Quatre couleurs, comme quatre potes dans un garage. Ça déborde un peu, et c'est ça qui est beau."
     },
     "tirage": {
       "titre": "Quel instrument es-tu ?",
       "textes": [
-        "Tu es la batterie : tu donnes le tempo, même quand personne ne t'écoute.",
-        "Tu es la guitare : trois accords suffisent pour retourner une soirée.",
-        "Tu es le piano : tu veux tout jouer, mains gauche et droite.",
-        "Tu es la contrebasse : discret, mais sans toi le groupe tombe.",
-        "Tu es la trompette : tu montes haut, tu assumes le solo.",
-        "Tu es le violon : précis, sensible, un peu dramatique.",
-        "Tu es la flûte : léger, aérien, tu passes entre les lignes.",
-        "Tu es le saxophone : tu prends ton temps, et tout le monde attend.",
-        "Tu es le triangle : un seul coup au bon moment, et c'est parfait."
+        "La batterie : tu tapes sur tout ce qui passe, tables comprises. Tes voisins te connaissent.",
+        "La guitare : trois accords et tu te sens invincible. Tu as raison.",
+        "Le piano : tu veux tout gérer des deux mains. Respire entre les morceaux.",
+        "La basse : personne ne te remarque. Sans toi, tout s'écroule.",
+        "La trompette : le volume est ta première langue. La nuance viendra.",
+        "Le violon : sensible, précis, un peu dramatique. Magnifique, donc.",
+        "La flûte : légère, aérienne, avec un vieux souvenir du collège.",
+        "Le saxo : tu arrives en retard et l'ambiance monte quand même.",
+        "Le triangle : une seule note en deux heures. La bonne. Légende."
       ]
     },
     "citation": {
-      "texte": "Le silence aussi est une note. Personne ne veut l'entendre.",
-      "auteur": "Le chrono"
+      "texte": "J'ai demandé le silence pour me concentrer. On m'a répondu en do mineur.",
+      "auteur": "Kaz, au casque"
     },
     "coverColors": {
       "fondCouverture": "#B4DCFF",
@@ -637,7 +733,9 @@
         "disque",
         "etoile",
         "note"
-      ]
+      ],
+      "pop": "#FFB199",
+      "kaz": "#FF9468"
     },
     "jeux": {
       "quiz": [
@@ -731,8 +829,30 @@
         "consigne": "La note cherche son disque. Aide-la à arriver avant le refrain.",
         "depart": "note",
         "arrivee": "disque"
+      },
+      "motBonus": {
+        "mot": "Rappel",
+        "indice": "Le public le réclame, l'artiste fait semblant d'hésiter."
       }
-    }
+    },
+    "defis": [
+      "Un seul morceau en boucle jusqu'à la fin. Choisis bien.",
+      "Solo de guitare imaginaire à chaque bloc fini. Avec la grimace.",
+      "Tape un rythme avec ton crayon. Quelqu'un doit deviner la chanson.",
+      "Chante chaque chiffre que tu places. L'air est libre.",
+      "Lance la chanson que tu caches à tout le monde. À fond.",
+      "Un album entier. Finis avant le dernier morceau.",
+      "Laisse quelqu'un choisir la musique. Interdit de soupirer.",
+      "Remplace un mot de refrain par « sudoku ». Garde-le en tête jusqu'à la fin.",
+      "Bouge la tête en rythme. Tu t'arrêtes, tu repasses au bloc d'avant.",
+      "Dans le silence complet. Le plus dur de tous.",
+      "Écoute un genre que tu détestes. Trouve un truc bien : ________.",
+      "Joue du piano sur la table à chaque ligne finie.",
+      "Trouve ton nom de scène avant la dernière case : ________.",
+      "Mets la chanson de tes 12 ans. Tu connais encore les paroles ?",
+      "Salue ton public à la fin. Même s'il n'y a que le frigo.",
+      "Boss final. Finie ? Joue ton morceau de victoire, fenêtre ouverte."
+    ]
   },
   "multi-theme": {
     "slug": "multi-theme",
@@ -750,29 +870,29 @@
       "coloriage": "patchwork"
     },
     "phraseCouverture": "Cinq thèmes, une année, aucune ligne droite.",
-    "intro": "Un carnet qui traverse l'année : cinq escales, six grilles par escale, une pause à chaque étape.",
-    "mentionRavitaillements": "Un ravitaillement par thème, avec un jeu à chaque fois. Et un vrai ou faux spécial sudoku pour finir.",
+    "intro": "Cinq fêtes, 30 grilles, zéro valise. Six grilles par escale, une pause à chaque arrêt, et l'année y passe.",
+    "mentionRavitaillements": "Un ravitaillement par thème, avec un jeu à chaque fois. Et un info ou mytho spécial sudoku pour finir.",
     "coloriage": {
-      "titre": "La grille à colorier",
-      "consigne": "Colorie les cases comme tu veux. Les filets sont là pour te rappeler l'ordre."
+      "titre": "Neuf petits tableaux",
+      "consigne": "Colorie-les comme tu veux. Ils n'ont rien en commun, comme un bon groupe de potes."
     },
     "tirage": {
       "titre": "Le tirage du voyage",
       "textes": [
-        "Tu pars à gauche. Tu reviendras par la droite, chargé de cases.",
-        "Tu trouveras un raccourci. Il ne mènera nulle part, mais tu auras vu du pays.",
-        "Tu feras une pause. Elle durera plus longtemps que prévu. C'est le but.",
-        "Tu croiseras un chiffre que tu n'aimes pas. Apprends à le supporter.",
-        "Tu perdras une gomme. Tu en retrouveras deux.",
-        "Tu rempliras une grille sans faute. Personne ne te croira.",
-        "Tu voudras tout finir d'un coup. Le carnet te dira non.",
-        "Tu reviendras sur une case. Elle t'attendait.",
-        "Tu arriveras au bout. La ligne d'arrivée est une ligne, pas un mur."
+        "Le raccourci : il ne mène nulle part. La vue est incroyable.",
+        "Le retard : ton train aussi en a. Vous allez bien vous entendre.",
+        "La valise : trop pleine pour deux jours. Comme d'habitude.",
+        "Le détour : tu y trouveras la meilleure anecdote du voyage.",
+        "Le hublot : tu n'as pas réservé, tu l'auras quand même.",
+        "La carte postale : tu l'achètes, tu l'écris, elle dort dans ton sac pour toujours.",
+        "La rencontre : quelqu'un qui cherche aussi la sortie. Restez en contact.",
+        "La sieste : prévue vingt minutes. Bonne nuit.",
+        "Le retour : tu rentres avec du sable dans un livre et de très bonnes idées."
       ]
     },
     "citation": {
-      "texte": "Un tour de l'année, c'est long. Heureusement, il y a des cases.",
-      "auteur": "Le 1 de la case A1"
+      "texte": "J'ai fait le tour de l'année sans sortir de ma case. Franchement, bon trajet.",
+      "auteur": "Kaz, en vacances"
     },
     "coverColors": {
       "fondCouverture": "#D8C8FF",
@@ -786,7 +906,9 @@
         "coeur",
         "oeuf",
         "note"
-      ]
+      ],
+      "pop": "#FFD54A",
+      "kaz": "#FFC93D"
     },
     "jeux": {
       "quiz": [
