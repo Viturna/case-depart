@@ -1,5 +1,5 @@
 /**
- * Pages « Ravitaillement » : coloriage, tirage, jeux et leurs réponses — Case Départ
+ * Pages « Ravitaillement » : tirage, jeux et leurs réponses — Case Départ
  */
 
 (function (factory) {
@@ -22,30 +22,6 @@
   'use strict';
 
   var texte = H.texte;
-
-  /** Jeu de lettres en SVG ; avec `solution`, les mots sont surlignés. */
-  function svgMots(jeu, solution) {
-    var t = jeu.taille * 10;
-    return (
-      '<svg viewBox="-3 -3 ' + (t + 6) + ' ' + (t + 6) + '" role="img" aria-label="Grille de lettres">' +
-      '<rect x="-2" y="-2" width="' + (t + 4) + '" height="' + (t + 4) + '" rx="9" fill="none" stroke="currentColor" stroke-width="1"/>' +
-      (solution
-        ? jeu.mots.map(function (m) {
-            var a = m.cases[0];
-            var z = m.cases[m.cases.length - 1];
-            return '<path d="M' + (a[1] * 10 + 5) + ' ' + (a[0] * 10 + 5) + 'L' + (z[1] * 10 + 5) + ' ' + (z[0] * 10 + 5) +
-              '" stroke="currentColor" stroke-opacity=".28" stroke-width="8" stroke-linecap="round"/>';
-          }).join('')
-        : '') +
-      '<g text-anchor="middle" font-size="6.6">' +
-      jeu.grille.map(function (ligne, l) {
-        return ligne.map(function (lettre, c) {
-          return '<text x="' + (c * 10 + 5) + '" y="' + (l * 10 + 7.4) + '">' + lettre + '</text>';
-        }).join('');
-      }).join('') +
-      '</g></svg>'
-    );
-  }
 
   /** Dessin caché : indices autour d'une grille vide, ou dessin rempli si `solution`. */
   function svgDessin(jeu, solution) {
@@ -80,32 +56,30 @@
     return svg + '</svg>';
   }
 
-  function svgLabyrinthe(section, solution) {
-    var jeu = section.jeu;
-    var t = jeu.taille * 10;
-    // Le départ et l'arrivée sont dessinés hors des murs, l'entrée à gauche et la sortie à droite.
-    var marge = solution ? 2 : 26;
-    var murs = 'M0 10V' + t + 'H' + t + 'M' + t + ' ' + (t - 10) + 'V0H0';
-    jeu.droite.forEach(function (ligne, l) {
-      ligne.forEach(function (mur, c) {
-        if (mur && c < jeu.taille - 1) murs += 'M' + (c + 1) * 10 + ' ' + l * 10 + 'v10';
-        if (jeu.bas[l][c] && l < jeu.taille - 1) murs += 'M' + c * 10 + ' ' + (l + 1) * 10 + 'h10';
-      });
-    });
-    function motif(nom, x, y) {
-      return '<g transform="translate(' + x + ' ' + y + ') scale(.24)" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">' + I.MOTIFS[nom] + '</g>';
-    }
-    var bonus = jeu.etoiles.map(function (p) {
-      return '<g transform="translate(' + (p[1] * 10 + 1.2) + ' ' + (p[0] * 10 + 1) + ') scale(.076)" fill="currentColor">' + I.MOTIFS.etoile + '</g>';
-    }).join('');
+  function majuscule(mot) {
+    return mot.charAt(0).toUpperCase() + mot.slice(1);
+  }
+
+  function famillesContenu(section) {
     return (
-      '<svg viewBox="' + -marge + ' -2 ' + (t + 2 * marge) + ' ' + (t + 4) + '" role="img" aria-label="Labyrinthe">' +
-      '<path d="' + murs + '" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>' + bonus +
-      (solution
-        ? '<path d="M' + jeu.chemin.map(function (p) { return (p[1] * 10 + 5) + ' ' + (p[0] * 10 + 5); }).join('L') +
-          '" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-width="4.5" stroke-linejoin="round"/>'
-        : motif(section.depart, -26, -6) + motif(section.arrivee, t + 2, t - 18)) +
-      '</svg>'
+      '<div class="familles">' + section.jeu.mots.map(function (m) { return '<span>' + H.escapeHtml(majuscule(m)) + '</span>'; }).join('') + '</div>' +
+      '<div class="liens carte"><h3>Le point commun</h3>' + ['Facile', 'Ça va', 'Costaud', 'Tordu'].map(function (n) {
+        return '<p><b>' + n + '</b><u></u></p>';
+      }).join('') + '</div>'
+    );
+  }
+
+  function enqueteContenu(section) {
+    var e = section.enquete;
+    // L'ordre du fichier suit la solution : on range les colonnes par ordre alphabétique.
+    var colonnes = e.objets.slice().sort().concat(e.lieux.slice().sort());
+    return (
+      '<ol class="indices-enquete">' + e.indices.map(function (indice) { return '<li>' + texte(indice.texte) + '</li>'; }).join('') + '</ol>' +
+      '<div class="carte tableau"><table><thead><tr><th></th><th colspan="4">Avait quoi ?</th><th colspan="4">Était où ?</th></tr><tr><th></th>' +
+      colonnes.map(function (c) { return '<td>' + H.escapeHtml(majuscule(c)) + '</td>'; }).join('') + '</tr></thead><tbody>' +
+      e.suspects.map(function (s) { return '<tr><th>' + H.escapeHtml(s) + '</th>' + colonnes.map(function () { return '<td></td>'; }).join('') + '</tr>'; }).join('') +
+      '</tbody></table></div>' +
+      '<div class="preuve"><p><b>La preuve</b> ' + texte(e.preuve[0]) + '</p><h3>Coupable : ______________</h3></div>'
     );
   }
 
@@ -131,31 +105,26 @@
   function consigneJeu(section) {
     return {
       quiz: 'Trois secondes par carte, pas plus. Suis ton instinct. La vraie histoire est à la fin du carnet.',
-      mots: 'Douze mots planqués dans tous les sens, même à l\'envers. Une lettre peut servir deux fois. Les accents ont pris leur soirée.',
+      familles: 'Seize mots, quatre familles de quatre. Une couleur par famille. Attention : certains mots font semblant d\'aller ailleurs.',
       dessin: 'Du pixel art à l\'aveugle. Chaque nombre : une suite de cases à noircir, dans l\'ordre, avec au moins une case vide entre deux suites. Indice : ' + (section.indice || ''),
-      labyrinthe: section.consigne
+      bingo: 'Emporte la page avec toi. Coche ce qui arrive en vrai. Quatre cases alignées : tu cries bingo, même si c\'est gênant.',
+      enquete: section.enquete && section.enquete.pitch + ' Un objet et un lieu par personne : croix pour non, rond pour oui.'
     }[section.kind];
   }
 
-  /** Le petit plus de chaque jeu, pour qui a fini trop vite. */
-  function bonusJeu(section) {
-    return '<b>Bonus</b> ' + {
-      mots: function () { return 'Un 13<sup>e</sup> mot se cache, et il n\'est pas dans la liste. ' + texte(section.bonus.indice) + ' <span class="trou">' + '_ '.repeat(section.bonus.mot.length).trim() + '</span>'; },
-      dessin: function () { return 'Donne un titre à ton œuvre, le plus prétentieux possible : ______________'; },
-      labyrinthe: function () { return 'Sortir, c\'est bien. Sortir avec les trois étoiles, c\'est la légende. Demi-tours autorisés.'; }
-    }[section.kind]();
+  function bingoContenu(section) {
+    return (
+      '<div class="bingo carte">' + section.cases.map(function (c) { return '<span>' + texte(c) + '</span>'; }).join('') + '</div>' +
+      '<div class="score"><h3>Verdict</h3><ul><li><b>1 ligne</b> Journée normale.</li><li><b>3 lignes</b> Tu attires ce genre de choses.</li>' +
+      '<li><b>Tout</b> Ce n\'est plus un bingo, c\'est un documentaire.</li></ul></div>'
+    );
   }
 
   function jeuContenu(section) {
-    var svg = section.kind === 'mots' ? svgMots(section.jeu) : section.kind === 'dessin' ? svgDessin(section.jeu) : svgLabyrinthe(section);
-    return (
-      '<div class="jeu carte">' + svg +
-      (section.kind === 'mots'
-        ? '<div class="mots">' + section.jeu.mots.slice(0, -1).map(function (m) { return '<span>' + H.escapeHtml(m.mot) + '</span>'; }).join('') + '</div>'
-        : '') + '</div>' +
-      '<div class="bonus">' + bonusJeu(section) + '</div>' +
-      '<div class="anecdote"><h3>À ressortir à table</h3><p>' + texte(section.anecdote) + '</p></div>'
-    );
+    var corps = section.kind === 'familles' ? famillesContenu(section)
+      : section.kind === 'enquete' ? enqueteContenu(section)
+        : '<div class="jeu carte">' + svgDessin(section.jeu) + '</div><div class="bonus"><b>Bonus</b> Donne un titre à ton œuvre, le plus prétentieux possible : __________</div>';
+    return corps + '<div class="anecdote"><h3>À ressortir à table</h3><p>' + texte(section.anecdote) + '</p></div>';
   }
 
   function jeuPage(carnet, options, section, pageNumber) {
@@ -166,19 +135,24 @@
       theme: section.theme,
       className: 'page-ravito page-' + section.kind,
       chapo: texte(consigneJeu(section)),
-      kaz: M.kaz(section.theme, { quiz: 'choc', mots: 'malin', dessin: 'content', labyrinthe: 'choc' }[section.kind]),
-      content: section.kind === 'quiz' ? quizContenu(section) : jeuContenu(section)
+      kaz: M.kaz(section.theme, { quiz: 'choc', familles: 'content', bingo: 'fete', dessin: 'content', enquete: 'malin' }[section.kind]),
+      content: section.kind === 'quiz' ? quizContenu(section) : section.kind === 'bingo' ? bingoContenu(section) : jeuContenu(section)
     });
   }
 
-  /** Solutions en petit de tous les jeux dessinés du carnet. */
+  /** Solutions en petit de tous les jeux à solution du carnet. */
   function miniJeux(sections) {
-    var blocs = sections.map(function (s) {
-      var svg = s.kind === 'mots' ? svgMots(s.jeu, true) : s.kind === 'dessin' ? svgDessin(s.jeu, true) : svgLabyrinthe(s, true);
-      var titre = s.kind === 'dessin' ? 'Le dessin caché : ' + s.nom : s.kind === 'mots' ? 'Mots mêlés, bonus : ' + s.bonus.mot : s.title;
-      return '<div class="mini-jeu"><b>' + texte(titre) + '</b>' + svg + '</div>';
-    });
-    return '<div class="mini-jeux">' + blocs.join('') + '</div>';
+    return '<div class="mini-jeux">' + sections.map(function (s) {
+      var titre = s.kind === 'dessin' ? 'Le dessin caché : ' + s.nom : s.title;
+      var solution = s.kind === 'dessin' ? svgDessin(s.jeu, true)
+        : s.kind === 'familles' ? s.familles.map(function (f) {
+          return '<p><strong>' + texte(f.nom) + '</strong> ' + H.escapeHtml(f.mots.join(', ')) + '</p>';
+        }).join('')
+          : '<p class="coupable">C\'était ' + H.escapeHtml(s.jeu.coupable.suspect) + '.</p>' + s.jeu.solution.map(function (l) {
+            return '<p><strong>' + H.escapeHtml(l.suspect) + '</strong> ' + H.escapeHtml(l.objet + ', ' + l.lieu) + '</p>';
+          }).join('');
+      return '<div class="mini-jeu"><b>' + texte(titre) + '</b>' + solution + '</div>';
+    }).join('') + '</div>';
   }
 
   /** Une page par vrai ou faux ; les jeux dessinés se répartissent dessous. */
@@ -201,22 +175,6 @@
             : '') +
           miniJeux(jeux.slice(i * parPage, (i + 1) * parPage))
       });
-    });
-  }
-
-  function coloringPage(carnet, options, section, pageNumber) {
-    return H.pageShell(carnet, options, {
-      number: pageNumber,
-      titre: section.title,
-      meta: etape(carnet, section),
-      theme: section.theme,
-      className: 'page-ravito page-coloriage',
-      kaz: M.kaz(section.theme, 'fete'),
-      content:
-        '<p class="chapo">' + texte(section.consigne) + '</p>' +
-        '<div class="coloriage carte">' + I.coloriage(section.illustration) + '</div>' +
-        '<div class="palette"><span>Tes quatre<br>couleurs</span><i></i><i></i><i></i><i></i>' +
-        '<div class="cartel"><b>Titre</b><u></u><b>Signé</b><u></u><b>Estimé à</b><u>millions</u></div></div>'
     });
   }
 
@@ -245,5 +203,5 @@
     });
   }
 
-  return { coloringPage: coloringPage, tiragePage: tiragePage, jeuPage: jeuPage, miniJeux: miniJeux, reponsesPages: reponsesPages };
+  return { tiragePage: tiragePage, jeuPage: jeuPage, miniJeux: miniJeux, reponsesPages: reponsesPages };
 });

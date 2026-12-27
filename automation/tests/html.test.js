@@ -80,7 +80,8 @@ test('HTML — chaque jeu imprimé a sa réponse, en fin de carnet seulement', (
     const jouables = pages.filter((p) => /^page-texte page-ravito/.test(p)).join('');
     assert.ok(!/stroke-opacity/.test(jouables), 'aucune solution sur une page à jouer');
     for (const s of c.sections) {
-      if (s.kind === 'mots') assert.ok(!jouables.includes(`>${s.bonus.mot}<`) && pages.join('').includes(`bonus : ${s.bonus.mot}`.replace(' :', '\u00a0:')), s.bonus.mot);
+      if (s.kind === 'familles') for (const f of s.familles) assert.ok(!jouables.includes(`<strong>${f.nom}`), f.nom);
+      if (s.kind === 'enquete') assert.ok(!jouables.includes('C\'était') && pages.join('').includes(`C'était ${s.jeu.coupable.suspect}.`), s.title);
       if (s.kind === 'dessin') assert.ok(!jouables.includes(s.nom), s.nom);
       if (s.kind === 'quiz') assert.equal(pages.join('').split(s.questions[0].reponse.slice(0, 12).replace(/'/g, '&#39;')).length, 2);
     }

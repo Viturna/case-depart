@@ -28,12 +28,12 @@ const RACINE = path.join(__dirname, '..', '..');
 const products = require('../../data/products.json');
 
 const RAVITOS = {
-  coloriage: 'un dessin à colorier.',
+  bingo: 'seize scènes à cocher dans la vraie vie.',
   tirage: 'un tirage à débloquer avec la case étoilée.',
   quiz: 'six affirmations, un score, un verdict.',
-  mots: 'douze mots cachés, un treizième en bonus.',
+  familles: 'seize mots à réunir par quatre, sans tomber dans les pièges.',
   dessin: 'des cases à noircir, une image à révéler.',
-  labyrinthe: 'un seul chemin, trois étoiles à ramasser.'
+  enquete: 'quatre suspects, des indices, un coupable.'
 };
 
 /** Page de chaque aperçu et parcours du carnet, d'après son vrai contenu. */
@@ -73,7 +73,7 @@ function decrit(carnet) {
     pages: {
       couv: 1,
       grille: pages.findIndex((p) => p.includes(`GRILLE ${numero}<`)) + 1,
-      ravito: trouve('page-mots') || trouve('page-dessin'),
+      ravito: trouve('page-enquete') || trouve('page-dessin'),
       corrections: trouve('page-corrections')
     },
     parcours

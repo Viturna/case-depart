@@ -64,7 +64,7 @@ const etapes = [
   { titre: 'Choisis ton thème', texte: 'Halloween, Noël, Pâques… ou tous à la fois, on ne te demandera pas de choisir ton préféré.' },
   { titre: 'Reçois ton PDF', texte: 'Il arrive par e-mail juste après le paiement. Pas de facteur, pas d’attente.' },
   { titre: 'Imprime', texte: 'En A4 à plat ou en A5 livret. Le noir et blanc suffit, ton encre te dit merci.' },
-  { titre: 'Remplis, souffle, recommence', texte: 'Entre les niveaux, des ravitaillements : mots mêlés, labyrinthe, dessin caché, info ou mytho.' },
+  { titre: 'Remplis, souffle, recommence', texte: 'Entre les niveaux, des ravitaillements : une enquête à résoudre, un bingo de la vraie vie, info ou mytho.' },
 ];
 
 const gamme: { label: string; slugs: string[]; note: string }[] = [

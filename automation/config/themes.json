@@ -16,11 +16,7 @@
     },
     "phraseCouverture": "Trente grilles avant le réveillon. Le sapin attendra.",
     "intro": "31 grilles pour survivre aux fêtes. Ça commence tranquille, ça finit par une grille qui ne t'offrira rien.",
-    "mentionRavitaillements": "Deux ravitaillements : info ou mytho, mots mêlés et coloriage après l'Échauffement, tirage, dessin caché et labyrinthe après le Sprint.",
-    "coloriage": {
-      "titre": "Habille le sapin",
-      "consigne": "Il sort de la douche, il n'a rien à se mettre. Quatre couleurs, zéro pression, le bon goût est facultatif."
-    },
+    "mentionRavitaillements": "Deux ravitaillements : info ou mytho, quatre familles et bingo après l'Échauffement, tirage, enquête et dessin caché après le Sprint.",
     "tirage": {
       "titre": "Ton année à venir",
       "textes": [
@@ -103,20 +99,6 @@
           "source": "https://www.smithsonianmag.com/blogs/air-space-museum/2020/12/21/why-norad-tracks-santa-claus/"
         }
       ],
-      "mots": [
-        "Guirlande",
-        "Traîneau",
-        "Renne",
-        "Lutin",
-        "Sapin",
-        "Bûche",
-        "Cadeau",
-        "Cheminée",
-        "Flocon",
-        "Bonnet",
-        "Marron",
-        "Réveillon"
-      ],
       "dessin": {
         "indice": "Il adore l'hiver. Le printemps, beaucoup moins.",
         "nom": "un bonhomme de neige",
@@ -138,14 +120,149 @@
           "...#########..."
         ]
       },
-      "labyrinthe": {
-        "consigne": "L'étoile est tombée du sapin. Personne n'a rien vu, évidemment. Ramène-la sans traverser les murs.",
-        "depart": "etoile",
-        "arrivee": "sapin"
+      "familles": [
+        {
+          "nom": "Desserts",
+          "mots": [
+            "Bûche",
+            "Opéra",
+            "Religieuse",
+            "Éclair"
+          ],
+          "aussi": []
+        },
+        {
+          "nom": "Rennes du Père Noël",
+          "mots": [
+            "Comète",
+            "Furie",
+            "Cupidon",
+            "Danseur"
+          ],
+          "aussi": [
+            "Éclair"
+          ]
+        },
+        {
+          "nom": "Sur le sapin",
+          "mots": [
+            "Étoile",
+            "Guirlande",
+            "Ange",
+            "Pomme de pin"
+          ],
+          "aussi": [
+            "Boule",
+            "Flocon"
+          ]
+        },
+        {
+          "nom": "____ de neige",
+          "mots": [
+            "Boule",
+            "Flocon",
+            "Bonhomme",
+            "Canon"
+          ],
+          "aussi": []
+        }
+      ],
+      "bingo": {
+        "titre": "Bingo du repas de famille",
+        "cases": [
+          "« Et les amours ? »",
+          "Débat politique avant l'entrée",
+          "Quelqu'un a déjà trop mangé à l'apéro",
+          "Un enfant pleure sous la table",
+          "Cadeau clairement recyclé",
+          "« De mon temps… »",
+          "La photo où personne n'est prêt",
+          "Pull moche porté sans ironie",
+          "Sieste sur le canapé avant 16 h",
+          "« Il ne fallait pas ! »",
+          "Le chien a volé quelque chose",
+          "Piles non fournies",
+          "Une anecdote déjà racontée l'an dernier",
+          "« T'as pas un peu grandi ? »",
+          "Quelqu'un brûle un plat",
+          "Tupperware de force au départ"
+        ]
       },
-      "motBonus": {
-        "mot": "Igloo",
-        "indice": "Une maison qui déteste le printemps."
+      "enquete": {
+        "titre": "Qui a mangé la bûche ?",
+        "pitch": "Minuit. La bûche a disparu. Il reste des miettes et quatre personnes qui regardent le plafond.",
+        "suspects": [
+          "Josiane",
+          "Hervé",
+          "Léa",
+          "Marcel"
+        ],
+        "objets": [
+          "cartes",
+          "enceinte",
+          "plaid",
+          "fourchette"
+        ],
+        "lieux": [
+          "balcon",
+          "cuisine",
+          "salle de bain",
+          "canapé"
+        ],
+        "indices": [
+          {
+            "texte": "Josiane n'a pas lâché ses cartes de la soirée.",
+            "regle": [
+              "=",
+              "Josiane",
+              "cartes"
+            ]
+          },
+          {
+            "texte": "L'enceinte hurlait dans la cuisine.",
+            "regle": [
+              "=",
+              "enceinte",
+              "cuisine"
+            ]
+          },
+          {
+            "texte": "Marcel ronflait sur le canapé.",
+            "regle": [
+              "=",
+              "Marcel",
+              "canapé"
+            ]
+          },
+          {
+            "texte": "Léa n'a pas touché à l'enceinte : la playlist la désespère.",
+            "regle": [
+              "!=",
+              "Léa",
+              "enceinte"
+            ]
+          },
+          {
+            "texte": "Le plaid n'était pas sur le canapé. Marcel s'en est plaint.",
+            "regle": [
+              "!=",
+              "plaid",
+              "canapé"
+            ]
+          },
+          {
+            "texte": "Trop froid : personne n'a sorti le plaid sur le balcon.",
+            "regle": [
+              "!=",
+              "plaid",
+              "balcon"
+            ]
+          }
+        ],
+        "preuve": [
+          "Il y a du chocolat sur le plaid.",
+          "plaid"
+        ]
       }
     },
     "defis": [
@@ -184,11 +301,7 @@
     },
     "phraseCouverture": "La nuit tombe. Les cases aussi.",
     "intro": "31 grilles pour les soirs où il fait nuit à 17 h. Ça commence gentil, ça finit dans la cave.",
-    "mentionRavitaillements": "Deux ravitaillements : info ou mytho, mots mêlés et coloriage après l'Échauffement, tirage, dessin caché et labyrinthe après le Sprint.",
-    "coloriage": {
-      "titre": "Maquille la citrouille",
-      "consigne": "Elle sort ce soir et elle compte sur toi. Quatre couleurs, et on ne rate pas les yeux."
-    },
+    "mentionRavitaillements": "Deux ravitaillements : info ou mytho, quatre familles et bingo après l'Échauffement, tirage, enquête et dessin caché après le Sprint.",
     "tirage": {
       "titre": "Ton destin de la nuit",
       "textes": [
@@ -271,20 +384,6 @@
           "source": "https://ptes.org/bats-gnats-and-stats/"
         }
       ],
-      "mots": [
-        "Citrouille",
-        "Fantôme",
-        "Sorcière",
-        "Squelette",
-        "Vampire",
-        "Araignée",
-        "Chaudron",
-        "Balai",
-        "Momie",
-        "Hibou",
-        "Bonbon",
-        "Minuit"
-      ],
       "dessin": {
         "indice": "Il traverse les murs, mais jamais sans faire « bouh ».",
         "nom": "un fantôme",
@@ -306,14 +405,152 @@
           ".#...#...#...#."
         ]
       },
-      "labyrinthe": {
-        "consigne": "La bougie est partie sans sa citrouille. Ramène la lumière à la maison.",
-        "depart": "etoile",
-        "arrivee": "citrouille"
+      "familles": [
+        {
+          "nom": "Monstres",
+          "mots": [
+            "Vampire",
+            "Momie",
+            "Zombie",
+            "Loup-garou"
+          ],
+          "aussi": []
+        },
+        {
+          "nom": "Ont une toile",
+          "mots": [
+            "Araignée",
+            "Peintre",
+            "Cinéma",
+            "Tente"
+          ],
+          "aussi": []
+        },
+        {
+          "nom": "Sorciers et sorcières",
+          "mots": [
+            "Merlin",
+            "Karaba",
+            "Sabrina",
+            "Hermione"
+          ],
+          "aussi": []
+        },
+        {
+          "nom": "Films d'horreur",
+          "mots": [
+            "Scream",
+            "Shining",
+            "Psychose",
+            "Ça"
+          ],
+          "aussi": []
+        }
+      ],
+      "bingo": {
+        "titre": "Bingo de la soirée",
+        "cases": [
+          "Costume fait avec un drap",
+          "Quelqu'un explique son déguisement",
+          "Trois fois le même vampire",
+          "Maquillage qui coule avant 22 h",
+          "Thriller, évidemment",
+          "« T'es déguisé en quoi ? »",
+          "Faux sang sur un vrai canapé",
+          "Quelqu'un vient sans costume",
+          "Une perruque abandonnée",
+          "Bonbons « pour les enfants » déjà finis",
+          "Un cri, puis un fou rire",
+          "Film d'horreur regardé entre les doigts",
+          "Citrouille ratée mais assumée",
+          "Quelqu'un reste dans son personnage",
+          "Toile d'araignée dans les cheveux",
+          "Accessoire perdu en dix minutes"
+        ]
       },
-      "motBonus": {
-        "mot": "Zombie",
-        "indice": "Il a faim, et il en a après ton cerveau."
+      "enquete": {
+        "titre": "Qui a vidé les bonbons ?",
+        "pitch": "22 h 13, la lumière saute. Quand elle revient, le saladier est vide et tout le monde mâche.",
+        "suspects": [
+          "Sami",
+          "Inès",
+          "Tom",
+          "Jade"
+        ],
+        "objets": [
+          "balai",
+          "lampe torche",
+          "papier toilette",
+          "sac à dos"
+        ],
+        "lieux": [
+          "cave",
+          "jardin",
+          "grenier",
+          "entrée"
+        ],
+        "indices": [
+          {
+            "texte": "Quelqu'un éclairait le jardin avec la lampe torche.",
+            "regle": [
+              "=",
+              "lampe torche",
+              "jardin"
+            ]
+          },
+          {
+            "texte": "On a retrouvé le balai dans la cave.",
+            "regle": [
+              "=",
+              "balai",
+              "cave"
+            ]
+          },
+          {
+            "texte": "Tom, en momie, faisait des bruits au grenier.",
+            "regle": [
+              "=",
+              "Tom",
+              "grenier"
+            ]
+          },
+          {
+            "texte": "Le sac à dos n'est jamais monté au grenier.",
+            "regle": [
+              "!=",
+              "sac à dos",
+              "grenier"
+            ]
+          },
+          {
+            "texte": "Jade est déguisée en sorcière, mais elle avait oublié son balai.",
+            "regle": [
+              "!=",
+              "Jade",
+              "balai"
+            ]
+          },
+          {
+            "texte": "Jade avait trop froid pour sortir au jardin.",
+            "regle": [
+              "!=",
+              "Jade",
+              "jardin"
+            ]
+          },
+          {
+            "texte": "Inès refuse d'aller à la cave. À cause des araignées.",
+            "regle": [
+              "!=",
+              "Inès",
+              "cave"
+            ]
+          }
+        ],
+        "preuve": [
+          "Le sac à dos est plein d'emballages vides.",
+          "sac à dos"
+        ]
       }
     },
     "defis": [
@@ -352,11 +589,7 @@
     },
     "phraseCouverture": "Deux crayons, une grille, aucun compromis.",
     "intro": "31 grilles à faire à deux, en solo, ou en attendant une réponse à ton message. Ici, au moins, tout finit par s'emboîter.",
-    "mentionRavitaillements": "Deux ravitaillements : info ou mytho, mots mêlés et coloriage après l'Échauffement, tirage, dessin caché et labyrinthe après le Sprint.",
-    "coloriage": {
-      "titre": "Répare ce cœur",
-      "consigne": "Il est en morceaux, mais bien rangés. Quatre couleurs. À deux, chacun en choisit deux et assume."
-    },
+    "mentionRavitaillements": "Deux ravitaillements : info ou mytho, quatre familles et bingo après l'Échauffement, tirage, enquête et dessin caché après le Sprint.",
     "tirage": {
       "titre": "Compatibilité",
       "textes": [
@@ -444,20 +677,6 @@
           "source": "https://www.nippon.com/en/features/jg00025/"
         }
       ],
-      "mots": [
-        "Amoureux",
-        "Bouquet",
-        "Chocolat",
-        "Tendresse",
-        "Baiser",
-        "Poème",
-        "Rose",
-        "Cupidon",
-        "Lettre",
-        "Secret",
-        "Flèche",
-        "Rendez-vous"
-      ],
       "dessin": {
         "indice": "Sur les ponts, on le ferme à deux, puis on perd la clé.",
         "nom": "un cadenas",
@@ -479,14 +698,152 @@
           ".#############."
         ]
       },
-      "labyrinthe": {
-        "consigne": "Une fleur, un cœur, et quelques détours entre les deux. Trouve le chemin.",
-        "depart": "fleur",
-        "arrivee": "coeur"
+      "familles": [
+        {
+          "nom": "____ de cœur",
+          "mots": [
+            "Coup",
+            "Peine",
+            "As",
+            "Valet"
+          ],
+          "aussi": []
+        },
+        {
+          "nom": "Ça se brise",
+          "mots": [
+            "Glace",
+            "Silence",
+            "Vague",
+            "Vase"
+          ],
+          "aussi": []
+        },
+        {
+          "nom": "Fleurs",
+          "mots": [
+            "Rose",
+            "Marguerite",
+            "Violette",
+            "Iris"
+          ],
+          "aussi": []
+        },
+        {
+          "nom": "Moitiés de couples célèbres",
+          "mots": [
+            "Roméo",
+            "Tristan",
+            "Bonnie",
+            "Cléopâtre"
+          ],
+          "aussi": []
+        }
+      ],
+      "bingo": {
+        "titre": "Bingo du date",
+        "cases": [
+          "Arriver en avance et faire le tour du pâté de maisons",
+          "« Tu fais quoi dans la vie ? »",
+          "Même série préférée",
+          "Un silence, puis deux qui parlent en même temps",
+          "Parler de son ex avant le dessert",
+          "Un truc coincé entre les dents",
+          "« On partage ? »",
+          "Regarder l'heure discrètement",
+          "Fou rire imprévu",
+          "Vérifier son téléphone aux toilettes",
+          "Un des deux connaît le serveur",
+          "Goûter dans l'assiette de l'autre",
+          "Découvrir un ami en commun",
+          "« Je te ramène ? »",
+          "Message envoyé avant minuit",
+          "Débrief vocal de six minutes à un pote"
+        ]
       },
-      "motBonus": {
-        "mot": "Câlin",
-        "indice": "Ça se donne avec les deux bras."
+      "enquete": {
+        "titre": "Qui a écrit la lettre ?",
+        "pitch": "Une lettre d'amour, aucune signature, quatre fautes. Tout le lycée en parle encore dix ans après.",
+        "suspects": [
+          "Noé",
+          "Lina",
+          "Malik",
+          "Chloé"
+        ],
+        "objets": [
+          "timbres",
+          "parfum",
+          "stylo rose",
+          "carnet"
+        ],
+        "lieux": [
+          "parc",
+          "tram",
+          "café",
+          "bibliothèque"
+        ],
+        "indices": [
+          {
+            "texte": "Lina vide un flacon de parfum par semaine.",
+            "regle": [
+              "=",
+              "Lina",
+              "parfum"
+            ]
+          },
+          {
+            "texte": "Ça sentait très fort dans le tram ce jour-là.",
+            "regle": [
+              "=",
+              "parfum",
+              "tram"
+            ]
+          },
+          {
+            "texte": "Le carnet a été oublié à la bibliothèque.",
+            "regle": [
+              "=",
+              "carnet",
+              "bibliothèque"
+            ]
+          },
+          {
+            "texte": "Pas un seul timbre au café.",
+            "regle": [
+              "!=",
+              "timbres",
+              "café"
+            ]
+          },
+          {
+            "texte": "Noé ne va jamais au café. Trop cher.",
+            "regle": [
+              "!=",
+              "Noé",
+              "café"
+            ]
+          },
+          {
+            "texte": "Chloé non plus : elle s'y est fait larguer.",
+            "regle": [
+              "!=",
+              "Chloé",
+              "café"
+            ]
+          },
+          {
+            "texte": "Noé est interdit de bibliothèque. Longue histoire.",
+            "regle": [
+              "!=",
+              "Noé",
+              "bibliothèque"
+            ]
+          }
+        ],
+        "preuve": [
+          "La lettre est écrite au stylo rose.",
+          "stylo rose"
+        ]
       }
     },
     "defis": [
@@ -525,11 +882,7 @@
     },
     "phraseCouverture": "Cherche les œufs. Trouve les chiffres.",
     "intro": "31 grilles pour un long week-end, du chocolat et zéro culpabilité. Les œufs sont cachés, les chiffres aussi.",
-    "mentionRavitaillements": "Deux ravitaillements : info ou mytho, mots mêlés et coloriage après l'Échauffement, tirage, dessin caché et labyrinthe après le Sprint.",
-    "coloriage": {
-      "titre": "Customise ton œuf",
-      "consigne": "Édition limitée, une seule pièce au monde : la tienne. Quatre couleurs, et personne ne le mangera."
-    },
+    "mentionRavitaillements": "Deux ravitaillements : info ou mytho, quatre familles et bingo après l'Échauffement, tirage, enquête et dessin caché après le Sprint.",
     "tirage": {
       "titre": "Chasse au destin",
       "textes": [
@@ -617,20 +970,6 @@
           "source": "https://www.imcce.fr/newsletter/docs/lesdatesdepaques.pdf"
         }
       ],
-      "mots": [
-        "Lapin",
-        "Poussin",
-        "Cloche",
-        "Chocolat",
-        "Jardin",
-        "Panier",
-        "Agneau",
-        "Printemps",
-        "Omelette",
-        "Jonquille",
-        "Coquille",
-        "Cachette"
-      ],
       "dessin": {
         "indice": "Grandes oreilles, gros planning au printemps.",
         "nom": "un lapin",
@@ -652,14 +991,152 @@
           "....#######...."
         ]
       },
-      "labyrinthe": {
-        "consigne": "L'œuf a roulé au fond du jardin. Guide-le jusqu'à la fleur sans le casser.",
-        "depart": "oeuf",
-        "arrivee": "fleur"
+      "familles": [
+        {
+          "nom": "Ont une coquille",
+          "mots": [
+            "Œuf",
+            "Noix",
+            "Huître",
+            "Escargot"
+          ],
+          "aussi": []
+        },
+        {
+          "nom": "Chocolat ____",
+          "mots": [
+            "noir",
+            "blanc",
+            "praliné",
+            "au lait"
+          ],
+          "aussi": []
+        },
+        {
+          "nom": "Ça se pose",
+          "mots": [
+            "Lapin",
+            "Question",
+            "Congé",
+            "Carrelage"
+          ],
+          "aussi": []
+        },
+        {
+          "nom": "Ça sonne",
+          "mots": [
+            "Cloche",
+            "Réveil",
+            "Téléphone",
+            "Alarme"
+          ],
+          "aussi": []
+        }
+      ],
+      "bingo": {
+        "titre": "Bingo du long week-end",
+        "cases": [
+          "« On fait le pont ? »",
+          "Bouchon dès le vendredi",
+          "Chocolat au petit déjeuner",
+          "Un œuf caché que personne ne retrouvera",
+          "Il pleut, évidemment",
+          "Barbecue tenté quand même",
+          "Quelqu'un mange les oreilles en premier",
+          "Mal au ventre assumé",
+          "« L'an prochain, on part »",
+          "Les adultes trichent à la chasse",
+          "Réveil laissé allumé un lundi férié",
+          "Magasin fermé, bien sûr",
+          "Premier coup de soleil",
+          "Débat : agneau ou pas agneau ?",
+          "Sieste qui dure trois heures",
+          "Dimanche soir qui n'en est pas un"
+        ]
       },
-      "motBonus": {
-        "mot": "Poule",
-        "indice": "C'est elle qui a fait tout le travail."
+      "enquete": {
+        "titre": "Qui a volé l'œuf géant ?",
+        "pitch": "Deux kilos de chocolat, posés tout en haut de l'armoire du garage. Ce matin : plus rien.",
+        "suspects": [
+          "Gérard",
+          "Zoé",
+          "Sylvie",
+          "Karim"
+        ],
+        "objets": [
+          "arrosoir",
+          "échelle",
+          "panier",
+          "bottes"
+        ],
+        "lieux": [
+          "potager",
+          "garage",
+          "terrasse",
+          "cabane"
+        ],
+        "indices": [
+          {
+            "texte": "L'arrosoir n'a pas quitté le potager.",
+            "regle": [
+              "=",
+              "arrosoir",
+              "potager"
+            ]
+          },
+          {
+            "texte": "Karim a dormi dans la cabane. Par choix.",
+            "regle": [
+              "=",
+              "Karim",
+              "cabane"
+            ]
+          },
+          {
+            "texte": "Le panier était sur la terrasse, vide.",
+            "regle": [
+              "=",
+              "panier",
+              "terrasse"
+            ]
+          },
+          {
+            "texte": "L'échelle ne rentre pas dans la cabane.",
+            "regle": [
+              "!=",
+              "échelle",
+              "cabane"
+            ]
+          },
+          {
+            "texte": "Zoé évite le potager depuis l'histoire de la limace.",
+            "regle": [
+              "!=",
+              "Zoé",
+              "potager"
+            ]
+          },
+          {
+            "texte": "Zoé n'a pas mis un pied sur la terrasse.",
+            "regle": [
+              "!=",
+              "Zoé",
+              "terrasse"
+            ]
+          },
+          {
+            "texte": "Gérard non plus : il boude la terrasse.",
+            "regle": [
+              "!=",
+              "Gérard",
+              "terrasse"
+            ]
+          }
+        ],
+        "preuve": [
+          "Sans échelle, impossible d'attraper l'œuf.",
+          "échelle"
+        ]
       }
     },
     "defis": [
@@ -698,11 +1175,7 @@
     },
     "phraseCouverture": "Le sol est gratuit. Le solo aussi.",
     "intro": "31 grilles entre l'échauffement et le rappel. Lance une playlist, prends un crayon, c'est toi la tête d'affiche.",
-    "mentionRavitaillements": "Deux ravitaillements : info ou mytho, mots mêlés et coloriage après l'Échauffement, tirage, dessin caché et labyrinthe après le Sprint.",
-    "coloriage": {
-      "titre": "Mets la couleur à fond",
-      "consigne": "Quatre couleurs, comme quatre potes dans un garage. Ça déborde un peu, et c'est ça qui est beau."
-    },
+    "mentionRavitaillements": "Deux ravitaillements : info ou mytho, quatre familles et bingo après l'Échauffement, tirage, enquête et dessin caché après le Sprint.",
     "tirage": {
       "titre": "Quel instrument es-tu ?",
       "textes": [
@@ -790,20 +1263,6 @@
           "source": "https://www.culture.gouv.fr/evenements-nationaux/Fete-de-la-musique"
         }
       ],
-      "mots": [
-        "Guitare",
-        "Batterie",
-        "Trompette",
-        "Violon",
-        "Refrain",
-        "Concert",
-        "Micro",
-        "Piano",
-        "Chorale",
-        "Rythme",
-        "Accordéon",
-        "Partition"
-      ],
       "dessin": {
         "indice": "Il te met la musique dans la tête et laisse les voisins tranquilles.",
         "nom": "un casque audio",
@@ -825,14 +1284,144 @@
           ".##.........##."
         ]
       },
-      "labyrinthe": {
-        "consigne": "La note cherche son disque. Aide-la à arriver avant le refrain.",
-        "depart": "note",
-        "arrivee": "disque"
+      "familles": [
+        {
+          "nom": "Notes",
+          "mots": [
+            "Do",
+            "Mi",
+            "Sol",
+            "Si"
+          ],
+          "aussi": []
+        },
+        {
+          "nom": "Un seul nom suffit",
+          "mots": [
+            "Stromae",
+            "Angèle",
+            "Adele",
+            "Rihanna"
+          ],
+          "aussi": []
+        },
+        {
+          "nom": "Morceaux d'une chanson",
+          "mots": [
+            "Couplet",
+            "Refrain",
+            "Pont",
+            "Intro"
+          ],
+          "aussi": []
+        },
+        {
+          "nom": "Ont des cordes",
+          "mots": [
+            "Guitare",
+            "Harpe",
+            "Raquette",
+            "Ring"
+          ],
+          "aussi": []
+        }
+      ],
+      "bingo": {
+        "titre": "Bingo du concert",
+        "cases": [
+          "Quelqu'un filme tout le concert",
+          "« Vous êtes chauds ? »",
+          "Une reprise de Wonderwall",
+          "Perdre ses potes au premier morceau",
+          "Boisson renversée sur tes chaussures",
+          "Quelqu'un de très grand juste devant",
+          "Chanter faux, mais fort",
+          "Un inconnu devient ton meilleur ami",
+          "Queue interminable aux toilettes",
+          "« Une dernière ! » (il y en a eu quatre)",
+          "Le batteur lance sa baguette",
+          "Slam raté",
+          "Voisin à la fenêtre, pas content",
+          "Plus de réseau pour se retrouver",
+          "Voix cassée le lendemain",
+          "Dernier métro raté"
+        ]
       },
-      "motBonus": {
-        "mot": "Rappel",
-        "indice": "Le public le réclame, l'artiste fait semblant d'hésiter."
+      "enquete": {
+        "titre": "Qui a coupé le son ?",
+        "pitch": "En plein refrain, plus rien. Quelqu'un a débranché la sono. La foule réclame un nom.",
+        "suspects": [
+          "Momo",
+          "Nour",
+          "Enzo",
+          "Colette"
+        ],
+        "objets": [
+          "casque",
+          "tisane",
+          "clés",
+          "baguettes"
+        ],
+        "lieux": [
+          "bar",
+          "régie",
+          "scène",
+          "trottoir"
+        ],
+        "indices": [
+          {
+            "texte": "Colette, la voisine, avait confisqué les baguettes.",
+            "regle": [
+              "=",
+              "Colette",
+              "baguettes"
+            ]
+          },
+          {
+            "texte": "Le casque traînait au bar.",
+            "regle": [
+              "=",
+              "casque",
+              "bar"
+            ]
+          },
+          {
+            "texte": "Enzo n'a pas quitté la scène une seconde.",
+            "regle": [
+              "=",
+              "Enzo",
+              "scène"
+            ]
+          },
+          {
+            "texte": "Les baguettes ne sont jamais entrées en régie.",
+            "regle": [
+              "!=",
+              "baguettes",
+              "régie"
+            ]
+          },
+          {
+            "texte": "Aucune boisson sur scène, donc pas de tisane.",
+            "regle": [
+              "!=",
+              "tisane",
+              "scène"
+            ]
+          },
+          {
+            "texte": "Momo, le DJ, ne boit que du café. La tisane, jamais.",
+            "regle": [
+              "!=",
+              "Momo",
+              "tisane"
+            ]
+          }
+        ],
+        "preuve": [
+          "Il y a une flaque de tisane autour de la prise.",
+          "tisane"
+        ]
       }
     },
     "defis": [
@@ -872,10 +1461,6 @@
     "phraseCouverture": "Cinq thèmes, une année, aucune ligne droite.",
     "intro": "Cinq fêtes, 30 grilles, zéro valise. Six grilles par escale, une pause à chaque arrêt, et l'année y passe.",
     "mentionRavitaillements": "Un ravitaillement par thème, avec un jeu à chaque fois. Et un info ou mytho spécial sudoku pour finir.",
-    "coloriage": {
-      "titre": "Neuf petits tableaux",
-      "consigne": "Colorie-les comme tu veux. Ils n'ont rien en commun, comme un bon groupe de potes."
-    },
     "tirage": {
       "titre": "Le tirage du voyage",
       "textes": [

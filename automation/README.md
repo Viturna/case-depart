@@ -222,7 +222,7 @@ npm run publie -- 1.1.0           # montre ce qui changerait dans Supabase
 npm run publie -- 1.1.0 --oui     # met les PDF en ligne
 ```
 
-Les jeux des Ravitaillements se règlent dans `config/themes.json`, champ `jeux` de chaque thème : vrai ou faux, anecdotes, mots, dessin caché, labyrinthe. Chaque fait garde sa `source`. Après une modification, relance `npm run build:workflows`.
+Les jeux des Ravitaillements se règlent dans `config/themes.json`, champ `jeux` de chaque thème : info ou mytho, anecdotes, quatre familles (`aussi` liste les pièges), bingo, enquête, dessin caché. Chaque fait garde sa `source`. La fabrication s'arrête si un jeu a plusieurs solutions. Après une modification, relance `npm run build:workflows`.
 
 ### 7a. Prévisualisation locale (optionnel)
 

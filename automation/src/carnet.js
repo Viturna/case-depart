@@ -53,7 +53,7 @@
   if (!Prng || typeof Prng.createRng !== 'function') {
     throw new Error('CaseDepartCarnet : le module prng.js est introuvable.');
   }
-  if (!Jeux || typeof Jeux.motsMeles !== 'function') {
+  if (!Jeux || typeof Jeux.dessinCache !== 'function') {
     throw new Error('CaseDepartCarnet : le module jeux.js est introuvable.');
   }
 
@@ -241,15 +241,8 @@
     };
   }
 
-  function sectionColoriage(theme, number) {
-    return {
-      kind: 'coloriage',
-      number: number,
-      theme: theme,
-      title: theme.coloriage.titre,
-      consigne: theme.coloriage.consigne,
-      illustration: theme.illustrations.coloriage
-    };
+  function sectionBingo(theme) {
+    return { kind: 'bingo', theme: theme, title: theme.jeux.bingo.titre, cases: theme.jeux.bingo.cases };
   }
 
   function sectionTirage(theme, number, starred) {
@@ -268,14 +261,13 @@
     return { kind: 'quiz', theme: theme, title: 'Info ou mytho ?', questions: theme.jeux.quiz };
   }
 
-  /** Un mini-jeu tiré de la graine du carnet, avec une anecdote du thème en bas de page. */
+  /** Un mini-jeu à solution, avec une anecdote du thème en bas de page. */
   function sectionJeu(kind, theme, graine) {
     var jeux = theme.jeux;
-    if (kind === 'mots') {
+    if (kind === 'familles') {
       return {
-        kind: kind, theme: theme, title: 'Mots mêlés', anecdote: jeux.anecdotes[0].texte,
-        // Le mot bonus est rangé en dernier : la page ne donne que son indice.
-        bonus: jeux.motBonus, jeu: Jeux.motsMeles(jeux.mots.concat(jeux.motBonus.mot), graine)
+        kind: kind, theme: theme, title: 'Quatre familles', anecdote: jeux.anecdotes[0].texte,
+        familles: jeux.familles, jeu: Jeux.quatreFamilles(jeux.familles, graine)
       };
     }
     if (kind === 'dessin') {
@@ -285,9 +277,8 @@
       };
     }
     return {
-      kind: 'labyrinthe', theme: theme, title: 'Le labyrinthe', anecdote: jeux.anecdotes[2].texte,
-      consigne: jeux.labyrinthe.consigne, depart: jeux.labyrinthe.depart, arrivee: jeux.labyrinthe.arrivee,
-      jeu: Jeux.labyrinthe(graine)
+      kind: 'enquete', theme: theme, title: jeux.enquete.titre, anecdote: jeux.anecdotes[2].texte,
+      enquete: jeux.enquete, jeu: Jeux.resoutEnquete(jeux.enquete)
     };
   }
 
@@ -303,7 +294,7 @@
    *   version?: string,
    *   gift?: {recipientName: string, message?: string},
    *   buyerEmail?: string,
-   *   ravitaillement?: 'coloriage'|'tirage'
+   *   ravitaillement?: 'bingo'|'tirage'
    * }} options
    * @returns {object}
    */
@@ -353,14 +344,14 @@
       });
 
       sections.push(sectionGrids('echauffement', echauffement));
-      sections.push(sectionQuiz(theme), sectionJeu('mots', theme, slug), sectionColoriage(theme, 1));
+      sections.push(sectionQuiz(theme), sectionJeu('familles', theme, slug), sectionBingo(theme));
       sections.push(sectionGrids('sprint', sprint));
 
       if (sprint.length > 0) {
         starred = attachStar(sprint[sprint.length - 1], slug + '-tirage', sprint[sprint.length - 1].label);
       }
       // Le tirage suit toujours la grille étoilée, qui annonce « la page suivante ».
-      sections.push(sectionTirage(theme, 2, starred), sectionJeu('dessin', theme, slug), sectionJeu('labyrinthe', theme, slug));
+      sections.push(sectionTirage(theme, 2, starred), sectionJeu('enquete', theme, slug), sectionJeu('dessin', theme, slug));
       sections.push(sectionGrids('marathon', marathon));
     } else if (type === 'starter') {
       var starter = generateThemeGrids(
@@ -388,14 +379,14 @@
       grids = decorateGrids(etapeGrids, theme);
       sections.push(sectionGrids(level, grids));
 
-      var ravitaillement = options.ravitaillement || 'coloriage';
+      var ravitaillement = options.ravitaillement || 'bingo';
       if (ravitaillement === 'tirage') {
         starred = attachStar(grids[grids.length - 1], slug + '-tirage', grids[grids.length - 1].label);
         sections.push(sectionTirage(theme, 1, starred));
       } else {
-        sections.push(sectionColoriage(theme, 1));
+        sections.push(sectionBingo(theme));
       }
-      sections.push(sectionJeu('mots', theme, slug), sectionJeu('labyrinthe', theme, slug));
+      sections.push(sectionJeu('familles', theme, slug), sectionJeu('enquete', theme, slug));
     } else if (type === 'tour-annee') {
       var catalog = options.catalog;
       assert(catalog && typeof catalog === 'object', 'Le catalogue de thèmes est requis pour un Tour de l\'année.');
@@ -426,7 +417,7 @@
           grids: decoratedThemeGrids
         });
 
-        var tourRavito = index % 2 === 0 ? 'coloriage' : 'tirage';
+        var tourRavito = index % 2 === 0 ? 'bingo' : 'tirage';
         if (tourRavito === 'tirage') {
           var lastGrid = decoratedThemeGrids[decoratedThemeGrids.length - 1];
           var tourStarred = attachStar(lastGrid, slug + '-tirage-t' + (index + 1), lastGrid.label);
@@ -437,11 +428,11 @@
             starred = tourStarred;
           }
         } else {
-          sections.push(sectionColoriage(currentTheme, index + 1));
+          sections.push(sectionBingo(currentTheme));
         }
         sections.push(index === 0
           ? sectionQuiz(currentTheme)
-          : sectionJeu(['dessin', 'mots', 'labyrinthe'][(index - 1) % 3], currentTheme, slug + '-t' + (index + 1)));
+          : sectionJeu(['enquete', 'familles', 'dessin'][(index - 1) % 3], currentTheme, slug + '-t' + (index + 1)));
       });
       // Pour finir : le vrai ou faux du catalogue, consacré au sudoku lui-même.
       sections.push(sectionQuiz(theme));

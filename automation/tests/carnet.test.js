@@ -45,7 +45,7 @@ test('carnet thématique — structure, niveaux et grille finale', () => {
   assert.equal(carnet.sections.length, 9);
   assert.deepEqual(
     carnet.sections.map((section) => section.kind),
-    ['grids', 'quiz', 'mots', 'coloriage', 'grids', 'tirage', 'dessin', 'labyrinthe', 'grids']
+    ['grids', 'quiz', 'familles', 'bingo', 'grids', 'tirage', 'enquete', 'dessin', 'grids']
   );
   assert.equal(carnet.corrections.length, 7);
 
@@ -125,7 +125,7 @@ test('carnet L\'Étape — 10 grilles d\'un seul niveau + 1 Ravitaillement', () 
   assert.ok(carnet.grids.every((grid) => grid.level === 'sprint'));
   assert.deepEqual(
     carnet.sections.map((section) => section.kind),
-    ['grids', 'coloriage', 'mots', 'labyrinthe']
+    ['grids', 'bingo', 'familles', 'enquete']
   );
   assert.deepEqual(
     carnet.grids.map((grid) => grid.label),
@@ -144,7 +144,7 @@ test('carnet L\'Étape — Ravitaillement tirage et case étoilée', () => {
 
   assert.deepEqual(
     carnet.sections.map((section) => section.kind),
-    ['grids', 'tirage', 'mots', 'labyrinthe']
+    ['grids', 'tirage', 'familles', 'enquete']
   );
   const lastGrid = carnet.grids[carnet.grids.length - 1];
   assert.equal(carnet.starred.gridLabel, lastGrid.label);
@@ -169,12 +169,12 @@ test('carnet Tour de l\'année — 6 grilles × 5 thèmes + un Ravitaillement et
   });
 
   const ravitoSections = carnet.sections.filter(
-    (section) => section.kind === 'coloriage' || section.kind === 'tirage'
+    (section) => section.kind === 'bingo' || section.kind === 'tirage'
   );
   assert.equal(ravitoSections.length, 5);
   assert.deepEqual(
     carnet.sections.filter((section) => section.jeu || section.kind === 'quiz').map((section) => section.kind),
-    ['quiz', 'dessin', 'mots', 'labyrinthe', 'dessin', 'quiz']
+    ['quiz', 'enquete', 'familles', 'dessin', 'enquete', 'quiz']
   );
 
   const labels = new Set(carnet.grids.map((grid) => grid.label));

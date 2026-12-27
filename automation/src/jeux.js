@@ -1,8 +1,8 @@
 /**
  * Mini-jeux des Ravitaillements — Case Départ
  *
- * Mots mêlés, dessin caché (logigraphe) et labyrinthe, tirés d'une graine :
- * même graine, même jeu. Aucune dépendance npm, utilisable dans un nœud Code n8n.
+ * Quatre familles, enquête et dessin caché (logigraphe). Chaque jeu est résolu ici :
+ * un jeu à plusieurs solutions arrête la fabrication. Aucune dépendance npm, utilisable dans un nœud Code n8n.
  */
 
 (function (factory) {
@@ -20,73 +20,66 @@
 })(function (Prng) {
   'use strict';
 
-  // Droite, bas et les deux diagonales, puis les mêmes à l'envers.
-  var DIRECTIONS = [[0, 1], [1, 0], [1, 1], [-1, 1], [0, -1], [-1, 0], [-1, -1], [1, -1]];
-
-  /** Lettres d'un mot telles qu'elles sont écrites dans la grille. */
-  function lettres(mot) {
-    return mot.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/œ/gi, 'OE').toUpperCase().replace(/[^A-Z]/g, '');
+  function permutations(liste) {
+    if (liste.length < 2) return [liste];
+    return liste.reduce(function (toutes, x, i) {
+      return toutes.concat(permutations(liste.slice(0, i).concat(liste.slice(i + 1))).map(function (p) { return [x].concat(p); }));
+    }, []);
   }
 
-  function cases(depart, direction, longueur) {
-    return Array.from({ length: longueur }, function (_, i) {
-      return [depart[0] + direction[0] * i, depart[1] + direction[1] * i];
-    });
+  /**
+   * Quatre familles de quatre mots, mélangés selon la graine.
+   * `aussi` liste les pièges : des mots d'une autre famille qui iraient aussi dans celle-ci.
+   *
+   * @param {{nom:string, mots:string[], aussi:string[]}[]} familles
+   */
+  function quatreFamilles(familles, graine) {
+    var mots = familles.reduce(function (tous, f) { return tous.concat(f.mots); }, []);
+    var restes = familles.map(function () { return 4; });
+    // Compte les façons de ranger les seize mots : il n'en faut qu'une.
+    var facons = (function range(n) {
+      if (n === mots.length) return 1;
+      return familles.reduce(function (total, f, k) {
+        if (!restes[k] || f.mots.concat(f.aussi).indexOf(mots[n]) === -1) return total;
+        restes[k]--;
+        total += range(n + 1);
+        restes[k]++;
+        return total;
+      }, 0);
+    })(0);
+    if (mots.length !== 16 || facons !== 1) throw new Error('Quatre familles : ' + facons + ' solutions pour « ' + graine + ' ».');
+    return { mots: Prng.createRng(graine + '-familles').shuffle(mots) };
   }
 
-  /** Toutes les places où un mot se lit dans la grille. */
-  function occurrences(grille, mot) {
+  /**
+   * Toutes les solutions d'une enquête : chaque suspect a un objet et un lieu, tous différents.
+   * Une règle [signe, a, b] dit si a et b vont ensemble (« = ») ou non (« != »).
+   */
+  function solutionsEnquete(enquete, indices) {
     var trouvees = [];
-    grille.forEach(function (ligne, l) {
-      ligne.forEach(function (_, c) {
-        DIRECTIONS.forEach(function (d) {
-          var lu = cases([l, c], d, mot.length).map(function (p) { return (grille[p[0]] || [])[p[1]]; });
-          if (lu.join('') === mot) trouvees.push(cases([l, c], d, mot.length));
+    permutations(enquete.objets).forEach(function (objets) {
+      permutations(enquete.lieux).forEach(function (lieux) {
+        function rang(nom) {
+          return Math.max(enquete.suspects.indexOf(nom), objets.indexOf(nom), lieux.indexOf(nom));
+        }
+        var tient = indices.every(function (indice) {
+          var r = indice.regle;
+          return (rang(r[1]) === rang(r[2])) === (r[0] === '=');
         });
+        if (tient) trouvees.push(enquete.suspects.map(function (nom, i) { return { suspect: nom, objet: objets[i], lieu: lieux[i] }; }));
       });
     });
     return trouvees;
   }
 
-  /** @returns {{taille:number, grille:string[][], mots:{mot:string, cases:number[][]}[]}} */
-  function motsMeles(mots, graine, taille) {
-    taille = taille || 14;
-    for (var essai = 0; essai < 200; essai++) {
-      var rng = Prng.createRng(graine + '-mots-' + essai);
-      var grille = Array.from({ length: taille }, function () { return new Array(taille).fill(''); });
-      var ranges = mots.slice().sort(function (a, b) { return lettres(b).length - lettres(a).length; });
-      var places = ranges.every(function (mot) {
-        var texte = lettres(mot);
-        for (var t = 0; t < 300; t++) {
-          var ici = cases([rng.int(0, taille - 1), rng.int(0, taille - 1)], rng.pick(DIRECTIONS), texte.length);
-          var libre = ici.every(function (p, i) {
-            var deja = (grille[p[0]] || [])[p[1]];
-            return deja === '' || deja === texte.charAt(i);
-          });
-          if (libre) {
-            ici.forEach(function (p, i) { grille[p[0]][p[1]] = texte.charAt(i); });
-            return true;
-          }
-        }
-        return false;
-      });
-      if (!places) continue;
-
-      // Le remplissage reprend les lettres des mots : la grille ne se trahit pas par ses W et ses K.
-      var reserve = lettres(mots.join('')).split('');
-      grille = grille.map(function (ligne) {
-        return ligne.map(function (lettre) { return lettre || rng.pick(reserve); });
-      });
-      var solutions = mots.map(function (mot) { return { mot: mot, cases: occurrences(grille, lettres(mot)) }; });
-      if (solutions.every(function (s) { return s.cases.length === 1; })) {
-        return {
-          taille: taille,
-          grille: grille,
-          mots: solutions.map(function (s) { return { mot: s.mot, cases: s.cases[0] }; })
-        };
-      }
-    }
-    throw new Error('Mots mêlés impossibles pour « ' + graine + ' ».');
+  /** @returns {{solution: {suspect:string, objet:string, lieu:string}[], coupable: object}} */
+  function resoutEnquete(enquete) {
+    var solutions = solutionsEnquete(enquete, enquete.indices);
+    if (solutions.length !== 1) throw new Error('« ' + enquete.titre + ' » : ' + solutions.length + ' solutions.');
+    return {
+      solution: solutions[0],
+      coupable: solutions[0].filter(function (s) { return s.objet === enquete.preuve[1]; })[0]
+    };
   }
 
   /** Suites de cases noires d'une ligne : [1,1,0,1] donne [2,1]. */
@@ -148,60 +141,5 @@
     return { grille: grille, lignes: lignes, colonnes: cols };
   }
 
-  /** Trois culs-de-sac hors du chemin, les plus éloignés possible les uns des autres. */
-  function etoiles(droite, bas, chemin) {
-    var taille = droite.length;
-    var fin = taille - 1;
-    var pris = [[0, 0], [fin, fin]];
-    var impasses = [];
-    for (var l = 0; l < taille; l++) {
-      for (var c = 0; c < taille; c++) {
-        var murs = [droite[l][c], c === 0 || droite[l][c - 1], bas[l][c], l === 0 || bas[l - 1][c]].filter(Boolean).length;
-        var surChemin = chemin.some(function (p) { return p[0] === l && p[1] === c; });
-        if (murs === 3 && !surChemin) impasses.push([l, c]);
-      }
-    }
-    function ecart(p) {
-      return Math.min.apply(null, pris.map(function (q) { return Math.abs(p[0] - q[0]) + Math.abs(p[1] - q[1]); }));
-    }
-    for (var n = 0; n < 3; n++) {
-      pris.push(impasses.reduce(function (a, b) { return ecart(b) > ecart(a) ? b : a; }));
-    }
-    return pris.slice(2);
-  }
-
-  /**
-   * Labyrinthe parfait : un seul chemin de l'entrée (en haut à gauche) à la sortie (en bas à droite).
-   * `droite[l][c]` et `bas[l][c]` disent s'il reste un mur de ce côté de la case.
-   */
-  function labyrinthe(graine, taille) {
-    taille = taille || 20;
-    var rng = Prng.createRng(graine + '-labyrinthe');
-    function plein() { return Array.from({ length: taille }, function () { return new Array(taille).fill(true); }); }
-    var droite = plein();
-    var bas = plein();
-    var vue = plein();
-    var pile = [[0, 0]];
-    var chemin = null;
-    vue[0][0] = false;
-    while (pile.length) {
-      var ici = pile[pile.length - 1];
-      if (!chemin && ici[0] === taille - 1 && ici[1] === taille - 1) chemin = pile.slice();
-      var voisines = DIRECTIONS.filter(function (d) { return d[0] === 0 || d[1] === 0; })
-        .map(function (d) { return [ici[0] + d[0], ici[1] + d[1]]; })
-        .filter(function (p) { return vue[p[0]] && vue[p[0]][p[1]]; });
-      if (!voisines.length) {
-        pile.pop();
-        continue;
-      }
-      var la = rng.pick(voisines);
-      if (la[0] === ici[0]) droite[ici[0]][Math.min(ici[1], la[1])] = false;
-      else bas[Math.min(ici[0], la[0])][ici[1]] = false;
-      vue[la[0]][la[1]] = false;
-      pile.push(la);
-    }
-    return { taille: taille, droite: droite, bas: bas, chemin: chemin, etoiles: etoiles(droite, bas, chemin) };
-  }
-
-  return { lettres: lettres, occurrences: occurrences, motsMeles: motsMeles, dessinCache: dessinCache, labyrinthe: labyrinthe };
+  return { quatreFamilles: quatreFamilles, solutionsEnquete: solutionsEnquete, resoutEnquete: resoutEnquete, dessinCache: dessinCache };
 });

@@ -36,7 +36,7 @@
     "grilles": "10 grilles",
     "pages": "19 pages",
     "fenetre": "mi-novembre → 24 décembre",
-    "details": "Un seul niveau, le plus doux : 38 à 45 chiffres sont déjà posés dans chaque grille. Tu avances sans bloquer, tu notes ton temps, tu souffles avec un sapin à colorier, des mots mêlés et un labyrinthe. Un bon premier carnet pour qui découvre le sudoku, ou pour occuper la table entre deux plats.",
+    "details": "Un seul niveau, le plus doux : 38 à 45 chiffres sont déjà posés dans chaque grille. Tu avances sans bloquer, tu notes ton temps, tu souffles avec un bingo du repas de famille, seize mots à réunir par quatre et une enquête : qui a mangé la bûche ? Un bon premier carnet pour qui découvre le sudoku, ou pour occuper la table entre deux plats.",
     "carnets": [
       "noel-etape-echauffement-edition-2026"
     ]
@@ -51,7 +51,7 @@
     "format": "A4 et A5 livret",
     "prix": 7.9,
     "prixAffiche": "7,90 €",
-    "description": "31 grilles de sudoku à imprimer et deux ravitaillements pleins de jeux : vrai ou faux, mots mêlés, dessin caché, labyrinthe et tirage.",
+    "description": "31 grilles de sudoku à imprimer et deux ravitaillements pleins de jeux : une enquête, un bingo du repas de famille, info ou mytho, dessin caché et tirage.",
     "disponibilite": "dispo",
     "badge": "PRODUIT PHARE",
     "isFeatured": true,
@@ -73,13 +73,13 @@
     "format": "A4 et A5 livret",
     "prix": 7.9,
     "prixAffiche": "7,90 €",
-    "description": "31 grilles de sudoku à imprimer pour frissonner jusqu’au Marathon. Entre deux niveaux : vrai ou faux, mots mêlés, dessin caché et labyrinthe.",
+    "description": "31 grilles de sudoku à imprimer pour frissonner jusqu’au Marathon. Entre deux niveaux : une enquête, un bingo de la soirée, info ou mytho et dessin caché.",
     "disponibilite": "dispo",
     "badge": "ARCHIVE ACTIVE",
     "grilles": "30 + 1 grilles",
     "pages": "45 pages",
     "fenetre": "fin septembre → 31 octobre",
-    "details": "Citrouille à colorier, fantômes dans les marges et niveaux qui se corsent à mesure que la nuit avance. La case étoilée de la grille 20 révèle ton destin entre minuit et l’aube. À imprimer pour une soirée d’Halloween sans écran, une fois les bonbons comptés.",
+    "details": "Un voleur de bonbons à démasquer, des fantômes dans les marges et niveaux qui se corsent à mesure que la nuit avance. La case étoilée de la grille 20 révèle ton destin entre minuit et l’aube. À imprimer pour une soirée d’Halloween sans écran, une fois les bonbons comptés.",
     "carnets": [
       "halloween-edition-2026"
     ]
@@ -94,14 +94,14 @@
     "format": "A4 et A5 livret",
     "prix": 7.9,
     "prixAffiche": "7,90 €",
-    "description": "30 grilles de sudoku à imprimer, à faire en solo ou à deux. Mots mêlés, labyrinthe et vrai ou faux pour souffler. Pas de dispute sur les chiffres.",
+    "description": "30 grilles de sudoku à imprimer, à faire en solo ou à deux. Une enquête, un bingo du date et info ou mytho pour souffler. Pas de dispute sur les chiffres.",
     "disponibilite": "bientot",
     "dateDispo": "Janvier 2027",
     "badge": "BIENTÔT",
     "grilles": "30 + 1 grilles",
     "pages": "45 pages",
     "fenetre": "mi-janvier → 14 février",
-    "details": "Un cœur en cases à colorier à quatre mains, trois niveaux pour se départager et une case étoilée qui annonce votre compatibilité. Le carnet se joue à deux crayons ou tout seul : les grilles ne jugent pas.",
+    "details": "Une lettre d’amour anonyme à élucider, trois niveaux pour se départager et une case étoilée qui annonce votre compatibilité. Le carnet se joue à deux crayons ou tout seul : les grilles ne jugent pas.",
     "carnets": [
       "saint-valentin-edition-2026"
     ]
@@ -116,14 +116,14 @@
     "format": "A4 et A5 livret",
     "prix": 7.9,
     "prixAffiche": "7,90 €",
-    "description": "30 grilles de sudoku à imprimer pour le long week-end, avec mots mêlés, labyrinthe et vrai ou faux. Cloches, œufs et neurones en surchauffe.",
+    "description": "30 grilles de sudoku à imprimer pour le long week-end, avec une enquête, un bingo et info ou mytho. Cloches, œufs et neurones en surchauffe.",
     "disponibilite": "bientot",
     "dateDispo": "Mars 2027",
     "badge": "BIENTÔT",
     "grilles": "30 + 1 grilles",
     "pages": "45 pages",
     "fenetre": "mars → avril",
-    "details": "Un œuf mosaïque à colorier, une chasse au chiffre caché dans la grille 20 et trois niveaux pour tenir jusqu’au lundi. De quoi occuper la table pendant que les autres cherchent les chocolats.",
+    "details": "Un œuf géant volé, une chasse au chiffre caché dans la grille 20 et trois niveaux pour tenir jusqu’au lundi. De quoi occuper la table pendant que les autres cherchent les chocolats.",
     "carnets": [
       "paques-edition-2026"
     ]
@@ -145,7 +145,7 @@
     "grilles": "30 + 1 grilles",
     "pages": "45 pages",
     "fenetre": "fin mai → 21 juin",
-    "details": "Trois niveaux comme trois tempos, une portée à colorier et une case étoilée qui te dit quel instrument tu es. Pour les soirées qui commencent tôt et finissent sur une grille.",
+    "details": "Trois niveaux comme trois tempos, une sono débranchée par on ne sait qui et une case étoilée qui te dit quel instrument tu es. Pour les soirées qui commencent tôt et finissent sur une grille.",
     "carnets": [
       "fete-musique-edition-2026"
     ]
@@ -166,7 +166,7 @@
     "grilles": "30 grilles",
     "pages": "50 pages",
     "fenetre": "Toute l'année",
-    "details": "Cinq escales : Noël, Halloween, Saint-Valentin, Pâques et Fête de la musique. À chaque étape, 6 grilles qui montent en difficulté, puis une pause : un coloriage ou un tirage, et un jeu à chaque fois. Un vrai ou faux spécial sudoku ferme la marche. Le bon choix si tu ne veux pas attendre la prochaine fête.",
+    "details": "Cinq escales : Noël, Halloween, Saint-Valentin, Pâques et Fête de la musique. À chaque étape, 6 grilles qui montent en difficulté, puis une pause : un bingo ou un tirage, et un jeu à chaque fois. Un info ou mytho spécial sudoku ferme la marche. Le bon choix si tu ne veux pas attendre la prochaine fête.",
     "carnets": [
       "multi-theme-tour-annee-edition-2026"
     ]

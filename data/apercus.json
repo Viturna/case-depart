@@ -43,7 +43,7 @@
     "pages": {
       "couv": 1,
       "grille": 3,
-      "ravito": 14,
+      "ravito": 15,
       "corrections": 17
     },
     "parcours": [
@@ -60,22 +60,22 @@
         "texte": "10 grilles, 38 à 45 chiffres donnés."
       },
       {
-        "titre": "Habille le sapin",
+        "titre": "Bingo du repas de famille",
         "de": 13,
         "a": 13,
-        "texte": "Ravitaillement : un dessin à colorier."
+        "texte": "Ravitaillement : seize scènes à cocher dans la vraie vie."
       },
       {
-        "titre": "Mots mêlés",
+        "titre": "Quatre familles",
         "de": 14,
         "a": 14,
-        "texte": "Ravitaillement : douze mots cachés, un treizième en bonus."
+        "texte": "Ravitaillement : seize mots à réunir par quatre, sans tomber dans les pièges."
       },
       {
-        "titre": "Le labyrinthe",
+        "titre": "Qui a mangé la bûche ?",
         "de": 15,
         "a": 15,
-        "texte": "Ravitaillement : un seul chemin, trois étoiles à ramasser."
+        "texte": "Ravitaillement : quatre suspects, des indices, un coupable."
       },
       {
         "titre": "Ligne d’arrivée",
@@ -104,7 +104,7 @@
     "pages": {
       "couv": 1,
       "grille": 16,
-      "ravito": 14,
+      "ravito": 27,
       "corrections": 41
     },
     "parcours": [
@@ -127,16 +127,16 @@
         "texte": "Ravitaillement : six affirmations, un score, un verdict."
       },
       {
-        "titre": "Mots mêlés",
+        "titre": "Quatre familles",
         "de": 14,
         "a": 14,
-        "texte": "Ravitaillement : douze mots cachés, un treizième en bonus."
+        "texte": "Ravitaillement : seize mots à réunir par quatre, sans tomber dans les pièges."
       },
       {
-        "titre": "Habille le sapin",
+        "titre": "Bingo du repas de famille",
         "de": 15,
         "a": 15,
-        "texte": "Ravitaillement : un dessin à colorier."
+        "texte": "Ravitaillement : seize scènes à cocher dans la vraie vie."
       },
       {
         "titre": "Sprint ››",
@@ -151,16 +151,16 @@
         "texte": "Ravitaillement : un tirage à débloquer avec la case étoilée."
       },
       {
-        "titre": "Le dessin caché",
+        "titre": "Qui a mangé la bûche ?",
         "de": 27,
         "a": 27,
-        "texte": "Ravitaillement : des cases à noircir, une image à révéler."
+        "texte": "Ravitaillement : quatre suspects, des indices, un coupable."
       },
       {
-        "titre": "Le labyrinthe",
+        "titre": "Le dessin caché",
         "de": 28,
         "a": 28,
-        "texte": "Ravitaillement : un seul chemin, trois étoiles à ramasser."
+        "texte": "Ravitaillement : des cases à noircir, une image à révéler."
       },
       {
         "titre": "Marathon ›››",
@@ -201,7 +201,7 @@
     "pages": {
       "couv": 1,
       "grille": 16,
-      "ravito": 14,
+      "ravito": 27,
       "corrections": 41
     },
     "parcours": [
@@ -224,16 +224,16 @@
         "texte": "Ravitaillement : six affirmations, un score, un verdict."
       },
       {
-        "titre": "Mots mêlés",
+        "titre": "Quatre familles",
         "de": 14,
         "a": 14,
-        "texte": "Ravitaillement : douze mots cachés, un treizième en bonus."
+        "texte": "Ravitaillement : seize mots à réunir par quatre, sans tomber dans les pièges."
       },
       {
-        "titre": "Maquille la citrouille",
+        "titre": "Bingo de la soirée",
         "de": 15,
         "a": 15,
-        "texte": "Ravitaillement : un dessin à colorier."
+        "texte": "Ravitaillement : seize scènes à cocher dans la vraie vie."
       },
       {
         "titre": "Sprint ››",
@@ -248,16 +248,16 @@
         "texte": "Ravitaillement : un tirage à débloquer avec la case étoilée."
       },
       {
-        "titre": "Le dessin caché",
+        "titre": "Qui a vidé les bonbons ?",
         "de": 27,
         "a": 27,
-        "texte": "Ravitaillement : des cases à noircir, une image à révéler."
+        "texte": "Ravitaillement : quatre suspects, des indices, un coupable."
       },
       {
-        "titre": "Le labyrinthe",
+        "titre": "Le dessin caché",
         "de": 28,
         "a": 28,
-        "texte": "Ravitaillement : un seul chemin, trois étoiles à ramasser."
+        "texte": "Ravitaillement : des cases à noircir, une image à révéler."
       },
       {
         "titre": "Marathon ›››",
@@ -298,7 +298,7 @@
     "pages": {
       "couv": 1,
       "grille": 16,
-      "ravito": 14,
+      "ravito": 27,
       "corrections": 41
     },
     "parcours": [
@@ -321,16 +321,16 @@
         "texte": "Ravitaillement : six affirmations, un score, un verdict."
       },
       {
-        "titre": "Mots mêlés",
+        "titre": "Quatre familles",
         "de": 14,
         "a": 14,
-        "texte": "Ravitaillement : douze mots cachés, un treizième en bonus."
+        "texte": "Ravitaillement : seize mots à réunir par quatre, sans tomber dans les pièges."
       },
       {
-        "titre": "Répare ce cœur",
+        "titre": "Bingo du date",
         "de": 15,
         "a": 15,
-        "texte": "Ravitaillement : un dessin à colorier."
+        "texte": "Ravitaillement : seize scènes à cocher dans la vraie vie."
       },
       {
         "titre": "Sprint ››",
@@ -345,16 +345,16 @@
         "texte": "Ravitaillement : un tirage à débloquer avec la case étoilée."
       },
       {
-        "titre": "Le dessin caché",
+        "titre": "Qui a écrit la lettre ?",
         "de": 27,
         "a": 27,
-        "texte": "Ravitaillement : des cases à noircir, une image à révéler."
+        "texte": "Ravitaillement : quatre suspects, des indices, un coupable."
       },
       {
-        "titre": "Le labyrinthe",
+        "titre": "Le dessin caché",
         "de": 28,
         "a": 28,
-        "texte": "Ravitaillement : un seul chemin, trois étoiles à ramasser."
+        "texte": "Ravitaillement : des cases à noircir, une image à révéler."
       },
       {
         "titre": "Marathon ›››",
@@ -395,7 +395,7 @@
     "pages": {
       "couv": 1,
       "grille": 16,
-      "ravito": 14,
+      "ravito": 27,
       "corrections": 41
     },
     "parcours": [
@@ -418,16 +418,16 @@
         "texte": "Ravitaillement : six affirmations, un score, un verdict."
       },
       {
-        "titre": "Mots mêlés",
+        "titre": "Quatre familles",
         "de": 14,
         "a": 14,
-        "texte": "Ravitaillement : douze mots cachés, un treizième en bonus."
+        "texte": "Ravitaillement : seize mots à réunir par quatre, sans tomber dans les pièges."
       },
       {
-        "titre": "Customise ton œuf",
+        "titre": "Bingo du long week-end",
         "de": 15,
         "a": 15,
-        "texte": "Ravitaillement : un dessin à colorier."
+        "texte": "Ravitaillement : seize scènes à cocher dans la vraie vie."
       },
       {
         "titre": "Sprint ››",
@@ -442,16 +442,16 @@
         "texte": "Ravitaillement : un tirage à débloquer avec la case étoilée."
       },
       {
-        "titre": "Le dessin caché",
+        "titre": "Qui a volé l'œuf géant ?",
         "de": 27,
         "a": 27,
-        "texte": "Ravitaillement : des cases à noircir, une image à révéler."
+        "texte": "Ravitaillement : quatre suspects, des indices, un coupable."
       },
       {
-        "titre": "Le labyrinthe",
+        "titre": "Le dessin caché",
         "de": 28,
         "a": 28,
-        "texte": "Ravitaillement : un seul chemin, trois étoiles à ramasser."
+        "texte": "Ravitaillement : des cases à noircir, une image à révéler."
       },
       {
         "titre": "Marathon ›››",
@@ -492,7 +492,7 @@
     "pages": {
       "couv": 1,
       "grille": 16,
-      "ravito": 14,
+      "ravito": 27,
       "corrections": 41
     },
     "parcours": [
@@ -515,16 +515,16 @@
         "texte": "Ravitaillement : six affirmations, un score, un verdict."
       },
       {
-        "titre": "Mots mêlés",
+        "titre": "Quatre familles",
         "de": 14,
         "a": 14,
-        "texte": "Ravitaillement : douze mots cachés, un treizième en bonus."
+        "texte": "Ravitaillement : seize mots à réunir par quatre, sans tomber dans les pièges."
       },
       {
-        "titre": "Mets la couleur à fond",
+        "titre": "Bingo du concert",
         "de": 15,
         "a": 15,
-        "texte": "Ravitaillement : un dessin à colorier."
+        "texte": "Ravitaillement : seize scènes à cocher dans la vraie vie."
       },
       {
         "titre": "Sprint ››",
@@ -539,16 +539,16 @@
         "texte": "Ravitaillement : un tirage à débloquer avec la case étoilée."
       },
       {
-        "titre": "Le dessin caché",
+        "titre": "Qui a coupé le son ?",
         "de": 27,
         "a": 27,
-        "texte": "Ravitaillement : des cases à noircir, une image à révéler."
+        "texte": "Ravitaillement : quatre suspects, des indices, un coupable."
       },
       {
-        "titre": "Le labyrinthe",
+        "titre": "Le dessin caché",
         "de": 28,
         "a": 28,
-        "texte": "Ravitaillement : un seul chemin, trois étoiles à ramasser."
+        "texte": "Ravitaillement : des cases à noircir, une image à révéler."
       },
       {
         "titre": "Marathon ›››",
@@ -589,7 +589,7 @@
     "pages": {
       "couv": 1,
       "grille": 5,
-      "ravito": 26,
+      "ravito": 18,
       "corrections": 45
     },
     "parcours": [
@@ -606,10 +606,10 @@
         "texte": "6 grilles, de l’Échauffement au Marathon."
       },
       {
-        "titre": "Habille le sapin",
+        "titre": "Bingo du repas de famille",
         "de": 9,
         "a": 9,
-        "texte": "Ravitaillement : un dessin à colorier."
+        "texte": "Ravitaillement : seize scènes à cocher dans la vraie vie."
       },
       {
         "titre": "Info ou mytho ?",
@@ -630,10 +630,10 @@
         "texte": "Ravitaillement : un tirage à débloquer avec la case étoilée."
       },
       {
-        "titre": "Le dessin caché",
+        "titre": "Qui a vidé les bonbons ?",
         "de": 18,
         "a": 18,
-        "texte": "Ravitaillement : des cases à noircir, une image à révéler."
+        "texte": "Ravitaillement : quatre suspects, des indices, un coupable."
       },
       {
         "titre": "Saint-Valentin",
@@ -642,16 +642,16 @@
         "texte": "6 grilles, de l’Échauffement au Marathon."
       },
       {
-        "titre": "Répare ce cœur",
+        "titre": "Bingo du date",
         "de": 25,
         "a": 25,
-        "texte": "Ravitaillement : un dessin à colorier."
+        "texte": "Ravitaillement : seize scènes à cocher dans la vraie vie."
       },
       {
-        "titre": "Mots mêlés",
+        "titre": "Quatre familles",
         "de": 26,
         "a": 26,
-        "texte": "Ravitaillement : douze mots cachés, un treizième en bonus."
+        "texte": "Ravitaillement : seize mots à réunir par quatre, sans tomber dans les pièges."
       },
       {
         "titre": "Pâques",
@@ -666,10 +666,10 @@
         "texte": "Ravitaillement : un tirage à débloquer avec la case étoilée."
       },
       {
-        "titre": "Le labyrinthe",
+        "titre": "Le dessin caché",
         "de": 34,
         "a": 34,
-        "texte": "Ravitaillement : un seul chemin, trois étoiles à ramasser."
+        "texte": "Ravitaillement : des cases à noircir, une image à révéler."
       },
       {
         "titre": "Fête de la musique",
@@ -678,16 +678,16 @@
         "texte": "6 grilles, de l’Échauffement au Marathon."
       },
       {
-        "titre": "Mets la couleur à fond",
+        "titre": "Bingo du concert",
         "de": 41,
         "a": 41,
-        "texte": "Ravitaillement : un dessin à colorier."
+        "texte": "Ravitaillement : seize scènes à cocher dans la vraie vie."
       },
       {
-        "titre": "Le dessin caché",
+        "titre": "Qui a coupé le son ?",
         "de": 42,
         "a": 42,
-        "texte": "Ravitaillement : des cases à noircir, une image à révéler."
+        "texte": "Ravitaillement : quatre suspects, des indices, un coupable."
       },
       {
         "titre": "Info ou mytho ?",
