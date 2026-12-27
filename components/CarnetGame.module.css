@@ -1,4 +1,4 @@
-.carnet { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+.carnet { scroll-margin-top: calc(var(--header-h) + var(--space-4)); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
 .liste { display: grid; gap: var(--space-3); align-content: start; }
 /* Téléphone : une seule ligne qui défile, pour garder la grille à l'écran. */
 .numeros { display: grid; grid-auto-flow: column; grid-auto-columns: 44px; gap: var(--space-2); overflow-x: auto; list-style: none; padding: 0; }
@@ -12,8 +12,11 @@
   font-variant-numeric: tabular-nums;
 }
 .numero:hover, .finie { background: var(--rose); }
+.pause { display: grid; place-items: center; background: var(--vif); color: var(--sur-vif); }
 .numero:focus-visible { outline-offset: -5px; }
 .numero[aria-current='true'] { background: var(--rouge); color: var(--blanc); }
+.defi { padding: var(--space-3) var(--space-4); border-radius: var(--radius-m); background: var(--voile); }
+.defi strong { margin-right: 0.3em; color: var(--rouge); }
 .titre { font-size: var(--fs-lead); font-weight: var(--weight-medium); color: var(--rouge); }
 
 @media (min-width: 900px) {

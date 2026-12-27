@@ -23,7 +23,7 @@ export default async function CarnetEnLignePage({ params }: { params: Promise<{ 
       <main>
         <section className="container" style={{ paddingBlock: 'var(--space-6) var(--space-8)' }}>
           <h1 className="title" style={{ marginBottom: 'var(--space-5)', fontSize: 'var(--fs-h2)', color: 'var(--rouge)' }}>{carnet.nom}</h1>
-          <CarnetGame slug={slug} grilles={carnet.grilles} />
+          <CarnetGame slug={slug} etapes={carnet.etapes} />
         </section>
       </main>
       <Footer />

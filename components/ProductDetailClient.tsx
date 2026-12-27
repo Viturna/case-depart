@@ -69,7 +69,7 @@ const avantages = [
   { titre: 'Imprime chez toi', texte: 'PDF reçus tout de suite, en A4 et en A5 livret.', icon: 'crayon' },
   { titre: 'Noir et blanc OK', texte: 'Grilles pensées pour ménager ton encre.', icon: 'gomme' },
   { titre: 'Des pauses dedans', texte: 'Des mini-jeux et des histoires vraies entre deux grilles.', icon: 'tasse' },
-  { titre: 'En ligne aussi', texte: 'Les grilles d’un carnet acheté se jouent aussi sur le site, au chrono.', icon: 'chrono' },
+  { titre: 'En ligne aussi', texte: 'Les grilles au chrono et les ravitaillements se jouent aussi sur le site.', icon: 'chrono' },
 ] as const;
 
 const faq = [

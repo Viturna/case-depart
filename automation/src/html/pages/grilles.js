@@ -91,5 +91,5 @@
     );
   }
 
-  return { page: page, correctionBlock: correctionBlock };
+  return { defi: defi, page: page, correctionBlock: correctionBlock };
 });

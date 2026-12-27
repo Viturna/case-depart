@@ -4,9 +4,9 @@ import React, { useRef, useState } from 'react';
 import styles from './SudokuGame.module.css';
 
 /** Grille, clavier et pavé de chiffres. L'appelant garde les valeurs ; `children` se pose par-dessus la grille. */
-export default function SudokuBoard({ puzzle, solution, values, paused, done, onPlay, children }: {
+export default function SudokuBoard({ puzzle, solution, values, paused, done, onPlay, etoile, children }: {
   puzzle: number[]; solution: number[]; values: number[]; paused: boolean; done: boolean;
-  onPlay: (index: number, chiffre: number) => void; children?: React.ReactNode;
+  onPlay: (index: number, chiffre: number) => void; /** Case étoilée du tirage. */ etoile?: number; children?: React.ReactNode;
 }) {
   const [sel, setSel] = useState<number | null>(null);
   const cellRefs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -61,11 +61,12 @@ export default function SudokuBoard({ puzzle, solution, values, paused, done, on
                 type="button"
                 className={cls}
                 tabIndex={i === (sel ?? 0) ? 0 : -1}
-                aria-label={`Ligne ${Math.floor(i / 9) + 1}, colonne ${(i % 9) + 1}, ${v || 'vide'}${given ? ', donnée' : ''}${wrong ? ', erreur' : ''}`}
+                aria-label={`Ligne ${Math.floor(i / 9) + 1}, colonne ${(i % 9) + 1}, ${v || 'vide'}${given ? ', donnée' : ''}${i === etoile ? ', case étoilée' : ''}${wrong ? ', erreur' : ''}`}
                 onClick={() => setSel(i)}
                 onKeyDown={(e) => onKey(e, i)}
               >
                 {v || ''}
+                {i === etoile && <span className={styles.etoile} aria-hidden="true">★</span>}
               </button>
             );
           })}

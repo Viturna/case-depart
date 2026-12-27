@@ -74,7 +74,7 @@ export default function JouerPage() {
             <div className={styles.podiumIntro}>
               <Split as="h2" id="podium-titre" className={`title ${styles.h2}`} lines={['Encore plus', 'de course']} />
               <p>
-                Le classement quotidien est gratuit. Le Pass Podium débloque les parties illimitées dès maintenant, à vie, pour 4,99 €. Les grilles d’un carnet acheté se jouent en ligne sans Pass, depuis ton compte.
+                Le classement quotidien est gratuit. Le Pass Podium débloque les parties illimitées dès maintenant, à vie, pour 4,99 €. Un carnet acheté se joue en ligne sans Pass, ravitaillements compris, depuis ton compte.
               </p>
               <PodiumBuyButton />
             </div>

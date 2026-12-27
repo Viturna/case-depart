@@ -19,8 +19,12 @@
   }
 
   /** Texte français : espaces insécables devant la ponctuation double et dans les guillemets. */
+  function insecables(valeur) {
+    return String(valeur).replace(/ ([?!:;»])/g, '\u00a0$1').replace(/« /g, '«\u00a0').replace(/(\d) (?=\d)/g, '$1\u00a0');
+  }
+
   function texte(valeur) {
-    return escapeHtml(valeur).replace(/ ([?!:;»])/g, '\u00a0$1').replace(/« /g, '«\u00a0').replace(/(\d) (?=\d)/g, '$1\u00a0');
+    return insecables(escapeHtml(valeur));
   }
 
   /** Couleurs du thème, posées en variables CSS sur la page. */
@@ -96,7 +100,7 @@
 
   return {
     escapeHtml: escapeHtml,
-    texte: texte,
+    insecables: insecables, texte: texte,
     themeStyle: themeStyle,
     ajuste: ajuste,
     entete: entete,

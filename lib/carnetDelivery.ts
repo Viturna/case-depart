@@ -1,4 +1,5 @@
 import productsData from '@/data/products.json';
+import parcoursData from '@/data/carnets-en-ligne.json';
 
 // Relie un produit du site (champ `carnets` de data/products.json) aux carnets
 // publiés dans Supabase (table `carnets`, bucket privé `pdfs`). La Collection en
@@ -131,13 +132,42 @@ export interface GrilleCarnet {
   solution: string;
 }
 
+interface PauseCommune { id: string; titre: string; couleurs: Record<string, string>; kaz: string; anecdote?: string }
+/** Un ravitaillement du carnet, tel que l'écrit automation/scripts/build-enligne.js. */
+export type Pause = PauseCommune & (
+  | { type: 'quiz'; questions: { affirmation: string; vrai: boolean; reponse: string }[] }
+  | { type: 'familles'; mots: string[]; familles: { nom: string; mots: string[] }[] }
+  | { type: 'bingo'; cases: string[]; consigne?: string }
+  | { type: 'tirage'; textes: string[]; grille: string; etoile: number }
+  | { type: 'dessin'; indice: string; nom: string; dessin: string[]; lignes: number[][]; colonnes: number[][] }
+  | {
+    type: 'enquete'; pitch: string; suspects: string[]; objets: string[]; lieux: string[]; indices: string[];
+    preuve: string; coupable: string; solution: { suspect: string; objet: string; lieu: string }[];
+  }
+);
+export type EtapeGrille = GrilleCarnet & { type: 'grille'; defi?: string; etoile?: number };
+export type Etape = EtapeGrille | Pause;
+
+const PARCOURS = parcoursData as unknown as Record<string, (Pause | { type: 'grille'; label: string; defi: string; etoile?: number })[]>;
+
+/** Grilles de la base et ravitaillements du fichier, dans l'ordre du PDF. Carnet absent du fichier : ses grilles seules. */
+function etapesDe(slug: string, grilles: GrilleCarnet[]): Etape[] {
+  const parcours = Object.hasOwn(PARCOURS, slug) ? PARCOURS[slug] : null;
+  if (!parcours) return grilles.map((g) => ({ ...g, type: 'grille' as const }));
+  return parcours.flatMap((e): Etape[] => {
+    if (e.type !== 'grille') return [e];
+    const g = grilles.find((x) => x.label === e.label);
+    return g ? [{ ...g, ...e }] : [];
+  });
+}
+
 // Ordre du PDF : par thème (T1-, T2-… du Tour de l'année), puis par niveau, puis par position.
 const NIVEAUX = ['echauffement', 'sprint', 'marathon', 'finale'];
 const rang = (g: GrilleCarnet & { position: number }) =>
   Number(/^T(\d+)-/.exec(g.label)?.[1] ?? 0) * 10000 + NIVEAUX.indexOf(g.niveau) * 1000 + g.position;
 
-/** Grilles d'un carnet, seulement si une commande de cet e-mail le contient. L'e-mail doit venir de la session. */
-export async function carnetAchete(email: string, slug: string): Promise<{ nom: string; grilles: GrilleCarnet[] } | null> {
+/** Grilles et ravitaillements d'un carnet, seulement si une commande de cet e-mail le contient. L'e-mail doit venir de la session. */
+export async function carnetAchete(email: string, slug: string): Promise<{ nom: string; etapes: Etape[] } | null> {
   const commandes = await supabaseRest(`/rest/v1/commandes?email=eq.${encodeURIComponent(email)}&select=carnet_slug,metadata`);
   if (!commandes?.ok) return null;
   if (!((await commandes.json()) as LigneCommande[]).some((c) => carnetsDeCommande(c).includes(slug))) return null;
@@ -150,7 +180,7 @@ export async function carnetAchete(email: string, slug: string): Promise<{ nom: 
   if (!carnet?.grilles.length) return null;
   return {
     nom: nomDe(slug) ?? carnet.titre,
-    grilles: carnet.grilles.sort((a, b) => rang(a) - rang(b)).map(({ label, niveau, puzzle, solution }) => ({ label, niveau, puzzle, solution })),
+    etapes: etapesDe(slug, carnet.grilles.sort((a, b) => rang(a) - rang(b)).map(({ label, niveau, puzzle, solution }) => ({ label, niveau, puzzle, solution }))),
   };
 }
 

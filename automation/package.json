@@ -9,6 +9,7 @@
     "build:fonts": "node scripts/build-fonts.js",
     "build:workflows": "node scripts/build-workflows.js",
     "build:pdf": "node scripts/build-pdf.js",
+    "build:enligne": "node scripts/build-enligne.js",
     "build:images": "node scripts/build-images.js",
     "n8n": "docker compose --env-file ../.env.local --env-file .env up -d --wait",
     "n8n:import": "npm run build:workflows && docker compose --env-file ../.env.local --env-file .env exec n8n n8n import:workflow --separate --input=/workflows",

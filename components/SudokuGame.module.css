@@ -74,6 +74,7 @@
 .hidden { filter: blur(10px); pointer-events: none; }
 
 .cell {
+  position: relative;
   display: grid;
   place-items: center;
   min-width: 0;
@@ -87,6 +88,7 @@
   background: var(--blanc);
   transition: background-color var(--dur-fast) var(--ease);
 }
+.etoile { position: absolute; top: 2px; right: 3px; font-size: 0.45em; }
 .cell:nth-child(9n) { border-right: 0; }
 .cell:nth-child(9n + 3), .cell:nth-child(9n + 6) { border-right: 2.5px solid var(--rouge); }
 .cell:nth-child(n + 19):nth-child(-n + 27),

@@ -1,0 +1,3745 @@
+{
+ "noel-edition-2026": [
+  {
+   "type": "grille",
+   "label": "E01",
+   "defi": "Finis-la avant que quelqu'un crie « à table ! »."
+  },
+  {
+   "type": "grille",
+   "label": "E02",
+   "defi": "Sans jamais toucher au bouton Effacer."
+  },
+  {
+   "type": "grille",
+   "label": "E03",
+   "defi": "Un truc de Noël sur la tête jusqu'au bout. Une guirlande, ça marche."
+  },
+  {
+   "type": "grille",
+   "label": "E04",
+   "defi": "Une erreur, un squat. Ou une minute de honte, au choix."
+  },
+  {
+   "type": "grille",
+   "label": "E05",
+   "defi": "Une papillote en jeu : moins de 10 minutes, elle est à toi."
+  },
+  {
+   "type": "grille",
+   "label": "E06",
+   "defi": "Finis avec moins de deux erreurs. Trois, et tu dois un café."
+  },
+  {
+   "type": "grille",
+   "label": "E07",
+   "defi": "Place tous les 5 que tu peux avant la fin d'une chanson de Noël."
+  },
+  {
+   "type": "grille",
+   "label": "E08",
+   "defi": "Place tous les 5 avant le reste."
+  },
+  {
+   "type": "grille",
+   "label": "E09",
+   "defi": "Échange un chiffre contre un secret de famille."
+  },
+  {
+   "type": "grille",
+   "label": "E10",
+   "defi": "Mode avion jusqu'au dernier chiffre."
+  },
+  {
+   "type": "quiz",
+   "id": "quiz-1",
+   "titre": "Info ou mytho ?",
+   "couleurs": {
+    "--papier": "#F9EEF6",
+    "--encre": "#A01211",
+    "--vif": "#FFBBEF",
+    "--sur-vif": "#9B1417",
+    "--pop": "#D9F24B",
+    "--kaz": "#5FD07F"
+   },
+   "kaz": "<svg class=\"kaz \" viewBox=\"0 0 120 142\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><g stroke=\"var(--sur-vif)\"><path d=\"M24 84Q8 82 10 66M96 84Q112 82 110 66\"/><path d=\"M46 116v18h-9M74 116v18h9\"/></g><rect x=\"24\" y=\"44\" width=\"72\" height=\"72\" rx=\"17\" fill=\"var(--kaz)\"/><circle cx=\"47\" cy=\"76\" r=\"8\"/><circle cx=\"73\" cy=\"76\" r=\"8\"/><circle cx=\"47\" cy=\"76\" r=\"3\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"73\" cy=\"76\" r=\"3\" fill=\"currentColor\" stroke=\"none\"/><ellipse cx=\"60\" cy=\"98\" rx=\"6\" ry=\"8\" fill=\"currentColor\"/><g stroke=\"var(--sur-vif)\" fill=\"var(--papier)\"><path d=\"M32 40Q40 8 74 12 94 16 98 36L88 30Q88 36 88 40Z\"/><rect x=\"27\" y=\"36\" width=\"66\" height=\"13\" rx=\"6.5\" fill=\"var(--papier)\"/><circle cx=\"99\" cy=\"38\" r=\"7\" fill=\"var(--papier)\"/></g></svg>",
+   "questions": [
+    {
+     "affirmation": "« Jingle Bells » est la première chanson jouée dans l'espace.",
+     "vrai": true,
+     "reponse": "En décembre 1965, l'équipage de Gemini 6 signale un ovni, puis sort un harmonica et des grelots cachés à bord."
+    },
+    {
+     "affirmation": "C'est Coca-Cola qui a habillé le Père Noël en rouge.",
+     "vrai": false,
+     "reponse": "Il portait déjà du rouge. Les publicités lancées en 1931 ont surtout rendu cette tenue célèbre partout."
+    },
+    {
+     "affirmation": "Fêter Noël a déjà été puni d'une amende.",
+     "vrai": true,
+     "reponse": "Dans la colonie du Massachusetts, de 1659 à 1681, il en coûtait cinq shillings."
+    },
+    {
+     "affirmation": "Au Japon, le poulet frit est un classique du repas de Noël.",
+     "vrai": true,
+     "reponse": "Tout part d'une campagne de KFC, en 1974 : « Kentucky for Christmas ». L'habitude est restée."
+    },
+    {
+     "affirmation": "En France, la première réponse du Père Noël par courrier a été écrite par un ministre.",
+     "vrai": false,
+     "reponse": "Par sa sœur ! En 1962, le ministre des Postes Jacques Marette confie la lettre à la psychanalyste Françoise Dolto."
+    },
+    {
+     "affirmation": "La chèvre de paille géante de Gävle, en Suède, passe presque toujours les fêtes sans une égratignure.",
+     "vrai": false,
+     "reponse": "Depuis 1966, elle a été abîmée ou détruite une quarantaine de fois, le plus souvent par le feu."
+    }
+   ]
+  },
+  {
+   "type": "familles",
+   "id": "familles-2",
+   "titre": "Quatre familles",
+   "couleurs": {
+    "--papier": "#F9EEF6",
+    "--encre": "#A01211",
+    "--vif": "#FFBBEF",
+    "--sur-vif": "#9B1417",
+    "--pop": "#D9F24B",
+    "--kaz": "#5FD07F"
+   },
+   "kaz": "<svg class=\"kaz \" viewBox=\"0 0 120 142\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><g stroke=\"var(--sur-vif)\"><path d=\"M24 88Q10 92 8 104M96 82Q110 74 112 58\"/><path d=\"M46 116v18h-9M74 116v18h9\"/></g><rect x=\"24\" y=\"44\" width=\"72\" height=\"72\" rx=\"17\" fill=\"var(--kaz)\"/><circle cx=\"47\" cy=\"76\" r=\"4\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"73\" cy=\"76\" r=\"4\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M48 90q12 12 24 0\"/><g stroke=\"var(--sur-vif)\" fill=\"var(--papier)\"><path d=\"M32 40Q40 8 74 12 94 16 98 36L88 30Q88 36 88 40Z\"/><rect x=\"27\" y=\"36\" width=\"66\" height=\"13\" rx=\"6.5\" fill=\"var(--papier)\"/><circle cx=\"99\" cy=\"38\" r=\"7\" fill=\"var(--papier)\"/></g></svg>",
+   "mots": [
+    "Bonhomme",
+    "Flocon",
+    "Guirlande",
+    "Éclair",
+    "Furie",
+    "Étoile",
+    "Ange",
+    "Pomme de pin",
+    "Boule",
+    "Bûche",
+    "Opéra",
+    "Religieuse",
+    "Cupidon",
+    "Danseur",
+    "Comète",
+    "Canon"
+   ],
+   "familles": [
+    {
+     "nom": "Desserts",
+     "mots": [
+      "Bûche",
+      "Opéra",
+      "Religieuse",
+      "Éclair"
+     ]
+    },
+    {
+     "nom": "Rennes du Père Noël",
+     "mots": [
+      "Comète",
+      "Furie",
+      "Cupidon",
+      "Danseur"
+     ]
+    },
+    {
+     "nom": "Sur le sapin",
+     "mots": [
+      "Étoile",
+      "Guirlande",
+      "Ange",
+      "Pomme de pin"
+     ]
+    },
+    {
+     "nom": "____ de neige",
+     "mots": [
+      "Boule",
+      "Flocon",
+      "Bonhomme",
+      "Canon"
+     ]
+    }
+   ],
+   "anecdote": "On raconte qu'en 1858, une sécheresse priva les Vosges du Nord des pommes qui décoraient les sapins. Un verrier de Goetzenbruck souffla alors des boules en verre pour les remplacer."
+  },
+  {
+   "type": "bingo",
+   "id": "bingo-3",
+   "titre": "Bingo du repas de famille",
+   "couleurs": {
+    "--papier": "#F9EEF6",
+    "--encre": "#A01211",
+    "--vif": "#FFBBEF",
+    "--sur-vif": "#9B1417",
+    "--pop": "#D9F24B",
+    "--kaz": "#5FD07F"
+   },
+   "kaz": "<svg class=\"kaz \" viewBox=\"0 0 120 142\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><g stroke=\"var(--sur-vif)\"><path d=\"M24 82Q10 72 8 56M96 82Q110 72 112 56\"/><path d=\"M46 116v18h-9M74 116v18h9\"/></g><rect x=\"24\" y=\"44\" width=\"72\" height=\"72\" rx=\"17\" fill=\"var(--kaz)\"/><path d=\"M41 78q6-9 12 0M67 78q6-9 12 0\"/><path d=\"M47 88h26q-2 15-13 15T47 88Z\" fill=\"currentColor\"/><g stroke=\"var(--sur-vif)\" fill=\"var(--papier)\"><path d=\"M32 40Q40 8 74 12 94 16 98 36L88 30Q88 36 88 40Z\"/><rect x=\"27\" y=\"36\" width=\"66\" height=\"13\" rx=\"6.5\" fill=\"var(--papier)\"/><circle cx=\"99\" cy=\"38\" r=\"7\" fill=\"var(--papier)\"/></g></svg>",
+   "cases": [
+    "« Et les amours ? »",
+    "Débat politique avant l'entrée",
+    "Quelqu'un a déjà trop mangé à l'apéro",
+    "Un enfant pleure sous la table",
+    "Cadeau clairement recyclé",
+    "« De mon temps… »",
+    "La photo où personne n'est prêt",
+    "Pull moche porté sans ironie",
+    "Sieste sur le canapé avant 16 h",
+    "« Il ne fallait pas ! »",
+    "Le chien a volé quelque chose",
+    "Piles non fournies",
+    "Une anecdote déjà racontée l'an dernier",
+    "« T'as pas un peu grandi ? »",
+    "Quelqu'un brûle un plat",
+    "Tupperware de force au départ"
+   ]
+  },
+  {
+   "type": "grille",
+   "label": "S01",
+   "defi": "Téléfilm de Noël en fond. Devine sa fin avant de finir ta grille."
+  },
+  {
+   "type": "grille",
+   "label": "S02",
+   "defi": "Une chanson, un bloc. Elle se termine ? Tu changes de bloc."
+  },
+  {
+   "type": "grille",
+   "label": "S03",
+   "defi": "Un bloc fini, un compliment à la personne la plus proche. Le chat compte."
+  },
+  {
+   "type": "grille",
+   "label": "S04",
+   "defi": "Duel : quelqu'un ouvre la même grille à côté de toi. Top."
+  },
+  {
+   "type": "grille",
+   "label": "S05",
+   "defi": "Esquive la vaisselle grâce à cette grille. Tiens au moins 10 minutes."
+  },
+  {
+   "type": "grille",
+   "label": "S06",
+   "defi": "Commente ta grille en direct, comme une finale de Coupe du monde."
+  },
+  {
+   "type": "grille",
+   "label": "S07",
+   "defi": "Chuchote jusqu'à la fin, comme si le Père Noël dormait à côté."
+  },
+  {
+   "type": "grille",
+   "label": "S08",
+   "defi": "Les dix dernières cases en moins d'une minute. Top."
+  },
+  {
+   "type": "grille",
+   "label": "S09",
+   "defi": "Boisson chaude obligatoire. Finis avant qu'elle refroidisse."
+  },
+  {
+   "type": "grille",
+   "label": "S10",
+   "defi": "Annonce chaque chiffre à voix haute, comme au loto.",
+   "etoile": 9
+  },
+  {
+   "type": "tirage",
+   "id": "tirage-5",
+   "titre": "Ton année à venir",
+   "couleurs": {
+    "--papier": "#F9EEF6",
+    "--encre": "#A01211",
+    "--vif": "#FFBBEF",
+    "--sur-vif": "#9B1417",
+    "--pop": "#D9F24B",
+    "--kaz": "#5FD07F"
+   },
+   "kaz": "<svg class=\"kaz \" viewBox=\"0 0 120 142\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><g stroke=\"var(--sur-vif)\"><path d=\"M24 86Q6 90 14 102L25 98M96 86Q114 90 106 102L95 98\"/><path d=\"M46 116v18h-9M74 116v18h9\"/></g><rect x=\"24\" y=\"44\" width=\"72\" height=\"72\" rx=\"17\" fill=\"var(--kaz)\"/><circle cx=\"47\" cy=\"78\" r=\"4\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"73\" cy=\"78\" r=\"4\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M40 68l13 4M80 66l-13 3M50 94q12 5 22-6\"/><g stroke=\"var(--sur-vif)\" fill=\"var(--papier)\"><path d=\"M32 40Q40 8 74 12 94 16 98 36L88 30Q88 36 88 40Z\"/><rect x=\"27\" y=\"36\" width=\"66\" height=\"13\" rx=\"6.5\" fill=\"var(--papier)\"/><circle cx=\"99\" cy=\"38\" r=\"7\" fill=\"var(--papier)\"/></g></svg>",
+   "textes": [
+    "Le grand tri : tu vas ranger ton téléphone. 4 000 captures d'écran, un seul survivant.",
+    "La révélation : un légume que tu détestais va devenir ta personnalité.",
+    "Le glow up : il arrive en mars. Il vient en bus, sois patient.",
+    "Le message : tu vas enfin répondre à ce message. Il date d'octobre.",
+    "La chance : tu trouveras une place assise. Tous les jours. Pendant une semaine.",
+    "Le talent : tu vas découvrir un don. Il ne rapporte rien, mais quel don.",
+    "Le plan annulé : le meilleur de l'année. Tu seras déjà en pyjama.",
+    "La plante : elle va survivre. Tout le monde sera surpris, surtout elle.",
+    "Le grand jour : tu finiras un truc commencé il y a longtemps. Ce carnet, par exemple."
+   ],
+   "grille": "S10",
+   "etoile": 9
+  },
+  {
+   "type": "enquete",
+   "id": "enquete-6",
+   "titre": "Qui a mangé la bûche ?",
+   "couleurs": {
+    "--papier": "#F9EEF6",
+    "--encre": "#A01211",
+    "--vif": "#FFBBEF",
+    "--sur-vif": "#9B1417",
+    "--pop": "#D9F24B",
+    "--kaz": "#5FD07F"
+   },
+   "kaz": "<svg class=\"kaz \" viewBox=\"0 0 120 142\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><g stroke=\"var(--sur-vif)\"><path d=\"M24 86Q6 90 14 102L25 98M96 86Q114 90 106 102L95 98\"/><path d=\"M46 116v18h-9M74 116v18h9\"/></g><rect x=\"24\" y=\"44\" width=\"72\" height=\"72\" rx=\"17\" fill=\"var(--kaz)\"/><circle cx=\"47\" cy=\"78\" r=\"4\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"73\" cy=\"78\" r=\"4\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M40 68l13 4M80 66l-13 3M50 94q12 5 22-6\"/><g stroke=\"var(--sur-vif)\" fill=\"var(--papier)\"><path d=\"M32 40Q40 8 74 12 94 16 98 36L88 30Q88 36 88 40Z\"/><rect x=\"27\" y=\"36\" width=\"66\" height=\"13\" rx=\"6.5\" fill=\"var(--papier)\"/><circle cx=\"99\" cy=\"38\" r=\"7\" fill=\"var(--papier)\"/></g></svg>",
+   "pitch": "Minuit. La bûche a disparu. Il reste des miettes et quatre personnes qui regardent le plafond.",
+   "suspects": [
+    "Josiane",
+    "Hervé",
+    "Léa",
+    "Marcel"
+   ],
+   "objets": [
+    "cartes",
+    "enceinte",
+    "fourchette",
+    "plaid"
+   ],
+   "lieux": [
+    "balcon",
+    "canapé",
+    "cuisine",
+    "salle de bain"
+   ],
+   "indices": [
+    "Josiane n'a pas lâché ses cartes de la soirée.",
+    "L'enceinte hurlait dans la cuisine.",
+    "Marcel ronflait sur le canapé.",
+    "Léa n'a pas touché à l'enceinte : la playlist la désespère.",
+    "Le plaid n'était pas sur le canapé. Marcel s'en est plaint.",
+    "Trop froid : personne n'a sorti le plaid sur le balcon."
+   ],
+   "preuve": "Il y a du chocolat sur le plaid.",
+   "coupable": "Léa",
+   "solution": [
+    {
+     "suspect": "Josiane",
+     "objet": "cartes",
+     "lieu": "balcon"
+    },
+    {
+     "suspect": "Hervé",
+     "objet": "enceinte",
+     "lieu": "cuisine"
+    },
+    {
+     "suspect": "Léa",
+     "objet": "plaid",
+     "lieu": "salle de bain"
+    },
+    {
+     "suspect": "Marcel",
+     "objet": "fourchette",
+     "lieu": "canapé"
+    }
+   ],
+   "anecdote": "En 1955, des enfants américains appellent le Père Noël et tombent sur la défense aérienne : mauvais numéro. Le colonel joue le jeu. Depuis, l'armée suit le traîneau chaque année."
+  },
+  {
+   "type": "dessin",
+   "id": "dessin-7",
+   "titre": "Le dessin caché",
+   "couleurs": {
+    "--papier": "#F9EEF6",
+    "--encre": "#A01211",
+    "--vif": "#FFBBEF",
+    "--sur-vif": "#9B1417",
+    "--pop": "#D9F24B",
+    "--kaz": "#5FD07F"
+   },
+   "kaz": "<svg class=\"kaz \" viewBox=\"0 0 120 142\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><g stroke=\"var(--sur-vif)\"><path d=\"M24 88Q10 92 8 104M96 82Q110 74 112 58\"/><path d=\"M46 116v18h-9M74 116v18h9\"/></g><rect x=\"24\" y=\"44\" width=\"72\" height=\"72\" rx=\"17\" fill=\"var(--kaz)\"/><circle cx=\"47\" cy=\"76\" r=\"4\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"73\" cy=\"76\" r=\"4\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M48 90q12 12 24 0\"/><g stroke=\"var(--sur-vif)\" fill=\"var(--papier)\"><path d=\"M32 40Q40 8 74 12 94 16 98 36L88 30Q88 36 88 40Z\"/><rect x=\"27\" y=\"36\" width=\"66\" height=\"13\" rx=\"6.5\" fill=\"var(--papier)\"/><circle cx=\"99\" cy=\"38\" r=\"7\" fill=\"var(--papier)\"/></g></svg>",
+   "indice": "Il adore l'hiver. Le printemps, beaucoup moins.",
+   "nom": "un bonhomme de neige",
+   "dessin": [
+    "000001111100000",
+    "000001111100000",
+    "000001111100000",
+    "000111111111000",
+    "000001111100000",
+    "000011010110000",
+    "000011111110000",
+    "000011101110000",
+    "000001111100000",
+    "000111111111000",
+    "001111101111100",
+    "001111111111100",
+    "001111101111100",
+    "001111111111100",
+    "000111111111000"
+   ],
+   "lignes": [
+    [
+     5
+    ],
+    [
+     5
+    ],
+    [
+     5
+    ],
+    [
+     9
+    ],
+    [
+     5
+    ],
+    [
+     2,
+     1,
+     2
+    ],
+    [
+     7
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     5
+    ],
+    [
+     9
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     11
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     11
+    ],
+    [
+     9
+    ]
+   ],
+   "colonnes": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     4
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     1,
+     3,
+     6
+    ],
+    [
+     15
+    ],
+    [
+     5,
+     9
+    ],
+    [
+     7,
+     2,
+     1,
+     2
+    ],
+    [
+     5,
+     9
+    ],
+    [
+     15
+    ],
+    [
+     1,
+     3,
+     6
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     4
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   "anecdote": "Rudolph, le renne au nez rouge, est né en 1939 dans un livret offert aux enfants par une chaîne de grands magasins de Chicago."
+  },
+  {
+   "type": "grille",
+   "label": "M01",
+   "defi": "Trouve quelqu'un qui a deux fois ton âge. Un bloc chacun."
+  },
+  {
+   "type": "grille",
+   "label": "M02",
+   "defi": "Un seul bloc à la fois, dans l'ordre. Tricher, c'est sauter un bloc."
+  },
+  {
+   "type": "grille",
+   "label": "M03",
+   "defi": "Au pouce, téléphone dans une main, boisson dans l'autre."
+  },
+  {
+   "type": "grille",
+   "label": "M04",
+   "defi": "Ça coince depuis 3 minutes ? Change de pièce, puis reprends."
+  },
+  {
+   "type": "grille",
+   "label": "M05",
+   "defi": "Place un chiffre à chaque « de mon temps » entendu à table."
+  },
+  {
+   "type": "grille",
+   "label": "M06",
+   "defi": "Cache le chrono avec ton doigt. Devine ton temps à la fin."
+  },
+  {
+   "type": "grille",
+   "label": "M07",
+   "defi": "Lumière éteinte, guirlande allumée. Bon courage pour les 3 et les 8."
+  },
+  {
+   "type": "grille",
+   "label": "M08",
+   "defi": "Compte tes « ah mais oui ! ». Record à battre : cinq."
+  },
+  {
+   "type": "grille",
+   "label": "M09",
+   "defi": "Offre ta dernière case à quelqu'un. Emballage facultatif."
+  },
+  {
+   "type": "grille",
+   "label": "M10",
+   "defi": "Bats ton temps de la grille 22. Elle s'en souvient."
+  },
+  {
+   "type": "grille",
+   "label": "FIN",
+   "defi": "Boss final. Finie sans aide ? Tu choisis le prochain film."
+  }
+ ],
+ "halloween-edition-2026": [
+  {
+   "type": "grille",
+   "label": "E01",
+   "defi": "Éclaire-toi seulement avec ton téléphone. Ambiance crypte."
+  },
+  {
+   "type": "grille",
+   "label": "E02",
+   "defi": "Sans jamais toucher au bouton Effacer."
+  },
+  {
+   "type": "grille",
+   "label": "E03",
+   "defi": "Rire diabolique à chaque bloc terminé. Plus fort. Encore."
+  },
+  {
+   "type": "grille",
+   "label": "E04",
+   "defi": "Une erreur, un squat. Ou une minute de honte, au choix."
+  },
+  {
+   "type": "grille",
+   "label": "E05",
+   "defi": "Un bonbon par ligne finie. Zéro bonbon d'avance."
+  },
+  {
+   "type": "grille",
+   "label": "E06",
+   "defi": "Finis avec moins de deux erreurs. Trois, et tu dois un café."
+  },
+  {
+   "type": "grille",
+   "label": "E07",
+   "defi": "Compte les 0 de la grille. Il n'y en a pas ? Alors qui a écrit ça ?"
+  },
+  {
+   "type": "grille",
+   "label": "E08",
+   "defi": "Place tous les 5 avant le reste."
+  },
+  {
+   "type": "grille",
+   "label": "E09",
+   "defi": "Un bruit bizarre ? Finis ta ligne avant d'aller voir."
+  },
+  {
+   "type": "grille",
+   "label": "E10",
+   "defi": "Mode avion jusqu'au dernier chiffre."
+  },
+  {
+   "type": "quiz",
+   "id": "quiz-1",
+   "titre": "Info ou mytho ?",
+   "couleurs": {
+    "--papier": "#FFF4EA",
+    "--encre": "#9A3304",
+    "--vif": "#FEC48C",
+    "--sur-vif": "#8A2C02",
+    "--pop": "#E0CCFF",
+    "--kaz": "#B58CFF"
+   },
+   "kaz": "<svg class=\"kaz \" viewBox=\"0 0 120 142\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><g stroke=\"var(--sur-vif)\"><path d=\"M24 84Q8 82 10 66M96 84Q112 82 110 66\"/><path d=\"M46 116v18h-9M74 116v18h9\"/></g><rect x=\"24\" y=\"44\" width=\"72\" height=\"72\" rx=\"17\" fill=\"var(--kaz)\"/><circle cx=\"47\" cy=\"76\" r=\"8\"/><circle cx=\"73\" cy=\"76\" r=\"8\"/><circle cx=\"47\" cy=\"76\" r=\"3\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"73\" cy=\"76\" r=\"3\" fill=\"currentColor\" stroke=\"none\"/><ellipse cx=\"60\" cy=\"98\" rx=\"6\" ry=\"8\" fill=\"currentColor\"/><g stroke=\"var(--sur-vif)\" fill=\"var(--papier)\"><path d=\"M36 42Q50 26 56 4 62 14 74 14L68 20Q74 34 84 42Z\"/><ellipse cx=\"60\" cy=\"43\" rx=\"46\" ry=\"6.5\"/></g></svg>",
+   "questions": [
+    {
+     "affirmation": "Les premières lanternes d'Halloween étaient des navets.",
+     "vrai": true,
+     "reponse": "En Irlande et en Écosse, on creusait des navets. La citrouille a pris le relais en Amérique, chez les émigrants."
+    },
+    {
+     "affirmation": "Pour un botaniste, la citrouille est un légume.",
+     "vrai": false,
+     "reponse": "C'est un fruit, et même une baie. Le mot « légume » appartient à la cuisine."
+    },
+    {
+     "affirmation": "Les chauves-souris sont aveugles.",
+     "vrai": false,
+     "reponse": "Leurs petits yeux sont très sensibles. L'écholocation s'ajoute à la vue, elle ne la remplace pas."
+    },
+    {
+     "affirmation": "Le magicien Houdini est mort un 31 octobre.",
+     "vrai": true,
+     "reponse": "C'était en 1926, le jour d'Halloween."
+    },
+    {
+     "affirmation": "En 1938, « La Guerre des mondes » à la radio a jeté toute l'Amérique dans la rue.",
+     "vrai": false,
+     "reponse": "Quelques auditeurs ont eu peur, pas tout le pays. Les journaux, rivaux de la radio, ont beaucoup exagéré."
+    },
+    {
+     "affirmation": "Une citrouille a déjà dépassé 1 400 kilos.",
+     "vrai": true,
+     "reponse": "1 431,5 kilos, en octobre 2026, dans le Rhode Island. Le record précédent avait tenu une semaine."
+    }
+   ]
+  },
+  {
+   "type": "familles",
+   "id": "familles-2",
+   "titre": "Quatre familles",
+   "couleurs": {
+    "--papier": "#FFF4EA",
+    "--encre": "#9A3304",
+    "--vif": "#FEC48C",
+    "--sur-vif": "#8A2C02",
+    "--pop": "#E0CCFF",
+    "--kaz": "#B58CFF"
+   },
+   "kaz": "<svg class=\"kaz \" viewBox=\"0 0 120 142\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><g stroke=\"var(--sur-vif)\"><path d=\"M24 88Q10 92 8 104M96 82Q110 74 112 58\"/><path d=\"M46 116v18h-9M74 116v18h9\"/></g><rect x=\"24\" y=\"44\" width=\"72\" height=\"72\" rx=\"17\" fill=\"var(--kaz)\"/><circle cx=\"47\" cy=\"76\" r=\"4\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"73\" cy=\"76\" r=\"4\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M48 90q12 12 24 0\"/><g stroke=\"var(--sur-vif)\" fill=\"var(--papier)\"><path d=\"M36 42Q50 26 56 4 62 14 74 14L68 20Q74 34 84 42Z\"/><ellipse cx=\"60\" cy=\"43\" rx=\"46\" ry=\"6.5\"/></g></svg>",
+   "mots": [
+    "Momie",
+    "Zombie",
+    "Tente",
+    "Sabrina",
+    "Loup-garou",
+    "Shining",
+    "Hermione",
+    "Araignée",
+    "Psychose",
+    "Scream",
+    "Karaba",
+    "Cinéma",
+    "Vampire",
+    "Merlin",
+    "Ça",
+    "Peintre"
+   ],
+   "familles": [
+    {
+     "nom": "Monstres",
+     "mots": [
+      "Vampire",
+      "Momie",
+      "Zombie",
+      "Loup-garou"
+     ]
+    },
+    {
+     "nom": "Ont une toile",
+     "mots": [
+      "Araignée",
+      "Peintre",
+      "Cinéma",
+      "Tente"
+     ]
+    },
+    {
+     "nom": "Sorciers et sorcières",
+     "mots": [
+      "Merlin",
+      "Karaba",
+      "Sabrina",
+      "Hermione"
+     ]
+    },
+    {
+     "nom": "Films d'horreur",
+     "mots": [
+      "Scream",
+      "Shining",
+      "Psychose",
+      "Ça"
+     ]
+    }
+   ],
+   "anecdote": "Houdini avait promis à sa femme Bess de lui faire signe depuis l'au-delà. Elle a tenu une séance chaque Halloween pendant dix ans. Il n'est jamais venu."
+  },
+  {
+   "type": "bingo",
+   "id": "bingo-3",
+   "titre": "Bingo de la soirée",
+   "couleurs": {
+    "--papier": "#FFF4EA",
+    "--encre": "#9A3304",
+    "--vif": "#FEC48C",
+    "--sur-vif": "#8A2C02",
+    "--pop": "#E0CCFF",
+    "--kaz": "#B58CFF"
+   },
+   "kaz": "<svg class=\"kaz \" viewBox=\"0 0 120 142\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><g stroke=\"var(--sur-vif)\"><path d=\"M24 82Q10 72 8 56M96 82Q110 72 112 56\"/><path d=\"M46 116v18h-9M74 116v18h9\"/></g><rect x=\"24\" y=\"44\" width=\"72\" height=\"72\" rx=\"17\" fill=\"var(--kaz)\"/><path d=\"M41 78q6-9 12 0M67 78q6-9 12 0\"/><path d=\"M47 88h26q-2 15-13 15T47 88Z\" fill=\"currentColor\"/><g stroke=\"var(--sur-vif)\" fill=\"var(--papier)\"><path d=\"M36 42Q50 26 56 4 62 14 74 14L68 20Q74 34 84 42Z\"/><ellipse cx=\"60\" cy=\"43\" rx=\"46\" ry=\"6.5\"/></g></svg>",
+   "cases": [
+    "Costume fait avec un drap",
+    "Quelqu'un explique son déguisement",
+    "Trois fois le même vampire",
+    "Maquillage qui coule avant 22 h",
+    "Thriller, évidemment",
+    "« T'es déguisé en quoi ? »",
+    "Faux sang sur un vrai canapé",
+    "Quelqu'un vient sans costume",
+    "Une perruque abandonnée",
+    "Bonbons « pour les enfants » déjà finis",
+    "Un cri, puis un fou rire",
+    "Film d'horreur regardé entre les doigts",
+    "Citrouille ratée mais assumée",
+    "Quelqu'un reste dans son personnage",
+    "Toile d'araignée dans les cheveux",
+    "Accessoire perdu en dix minutes"
+   ]
+  },
+  {
+   "type": "grille",
+   "label": "S01",
+   "defi": "Film d'horreur en fond. Tu lèves les yeux, tu perds."
+  },
+  {
+   "type": "grille",
+   "label": "S02",
+   "defi": "Une chanson, un bloc. Elle se termine ? Tu changes de bloc."
+  },
+  {
+   "type": "grille",
+   "label": "S03",
+   "defi": "Parle comme un vampire jusqu'à la dernière case."
+  },
+  {
+   "type": "grille",
+   "label": "S04",
+   "defi": "Duel : quelqu'un ouvre la même grille à côté de toi. Top."
+  },
+  {
+   "type": "grille",
+   "label": "S05",
+   "defi": "Annonce chaque chiffre à voix haute, comme au loto."
+  },
+  {
+   "type": "grille",
+   "label": "S06",
+   "defi": "Commente ta grille en direct, comme une finale de Coupe du monde."
+  },
+  {
+   "type": "grille",
+   "label": "S07",
+   "defi": "Place tous les 6 que tu peux en premier. Ils te suivent."
+  },
+  {
+   "type": "grille",
+   "label": "S08",
+   "defi": "Les dix dernières cases en moins d'une minute. Top."
+  },
+  {
+   "type": "grille",
+   "label": "S09",
+   "defi": "Raconte une histoire qui fait peur. Un chiffre placé, une phrase de plus."
+  },
+  {
+   "type": "grille",
+   "label": "S10",
+   "defi": "Un seul bloc à la fois, dans l'ordre. Tricher, c'est sauter un bloc.",
+   "etoile": 15
+  },
+  {
+   "type": "tirage",
+   "id": "tirage-5",
+   "titre": "Ton destin de la nuit",
+   "couleurs": {
+    "--papier": "#FFF4EA",
+    "--encre": "#9A3304",
+    "--vif": "#FEC48C",
+    "--sur-vif": "#8A2C02",
+    "--pop": "#E0CCFF",
+    "--kaz": "#B58CFF"
+   },
+   "kaz": "<svg class=\"kaz \" viewBox=\"0 0 120 142\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><g stroke=\"var(--sur-vif)\"><path d=\"M24 86Q6 90 14 102L25 98M96 86Q114 90 106 102L95 98\"/><path d=\"M46 116v18h-9M74 116v18h9\"/></g><rect x=\"24\" y=\"44\" width=\"72\" height=\"72\" rx=\"17\" fill=\"var(--kaz)\"/><circle cx=\"47\" cy=\"78\" r=\"4\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"73\" cy=\"78\" r=\"4\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M40 68l13 4M80 66l-13 3M50 94q12 5 22-6\"/><g stroke=\"var(--sur-vif)\" fill=\"var(--papier)\"><path d=\"M36 42Q50 26 56 4 62 14 74 14L68 20Q74 34 84 42Z\"/><ellipse cx=\"60\" cy=\"43\" rx=\"46\" ry=\"6.5\"/></g></svg>",
+   "textes": [
+    "Le fantôme : tu lis les messages, tu ne réponds pas. Hanter, c'est un métier.",
+    "La citrouille : lumineux dehors, un peu creux après 22 h. On t'aime comme ça.",
+    "Le chat noir : tu ne portes pas malheur. Tu fais juste tomber les verres.",
+    "La chauve-souris : tu vis la nuit, tu dors n'importe comment, tu captes tout.",
+    "Le château : grand, froid, mal chauffé. Mais quelle ambiance.",
+    "La sorcière : tu as un remède pour tout. Personne ne demande ce qu'il y a dedans.",
+    "Le zombie : ça marche, ça parle, mais seulement après le deuxième réveil.",
+    "La momie : sous un plaid depuis septembre. Aucune intention d'en sortir.",
+    "La pleine lune : à ton contact, les gens deviennent bizarres. C'est un talent."
+   ],
+   "grille": "S10",
+   "etoile": 15
+  },
+  {
+   "type": "enquete",
+   "id": "enquete-6",
+   "titre": "Qui a vidé les bonbons ?",
+   "couleurs": {
+    "--papier": "#FFF4EA",
+    "--encre": "#9A3304",
+    "--vif": "#FEC48C",
+    "--sur-vif": "#8A2C02",
+    "--pop": "#E0CCFF",
+    "--kaz": "#B58CFF"
+   },
+   "kaz": "<svg class=\"kaz \" viewBox=\"0 0 120 142\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><g stroke=\"var(--sur-vif)\"><path d=\"M24 86Q6 90 14 102L25 98M96 86Q114 90 106 102L95 98\"/><path d=\"M46 116v18h-9M74 116v18h9\"/></g><rect x=\"24\" y=\"44\" width=\"72\" height=\"72\" rx=\"17\" fill=\"var(--kaz)\"/><circle cx=\"47\" cy=\"78\" r=\"4\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"73\" cy=\"78\" r=\"4\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M40 68l13 4M80 66l-13 3M50 94q12 5 22-6\"/><g stroke=\"var(--sur-vif)\" fill=\"var(--papier)\"><path d=\"M36 42Q50 26 56 4 62 14 74 14L68 20Q74 34 84 42Z\"/><ellipse cx=\"60\" cy=\"43\" rx=\"46\" ry=\"6.5\"/></g></svg>",
+   "pitch": "22 h 13, la lumière saute. Quand elle revient, le saladier est vide et tout le monde mâche.",
+   "suspects": [
+    "Sami",
+    "Inès",
+    "Tom",
+    "Jade"
+   ],
+   "objets": [
+    "balai",
+    "lampe torche",
+    "papier toilette",
+    "sac à dos"
+   ],
+   "lieux": [
+    "cave",
+    "entrée",
+    "grenier",
+    "jardin"
+   ],
+   "indices": [
+    "Quelqu'un éclairait le jardin avec la lampe torche.",
+    "On a retrouvé le balai dans la cave.",
+    "Tom, en momie, faisait des bruits au grenier.",
+    "Le sac à dos n'est jamais monté au grenier.",
+    "Jade est déguisée en sorcière, mais elle avait oublié son balai.",
+    "Jade avait trop froid pour sortir au jardin.",
+    "Inès refuse d'aller à la cave. À cause des araignées."
+   ],
+   "preuve": "Le sac à dos est plein d'emballages vides.",
+   "coupable": "Jade",
+   "solution": [
+    {
+     "suspect": "Sami",
+     "objet": "balai",
+     "lieu": "cave"
+    },
+    {
+     "suspect": "Inès",
+     "objet": "lampe torche",
+     "lieu": "jardin"
+    },
+    {
+     "suspect": "Tom",
+     "objet": "papier toilette",
+     "lieu": "grenier"
+    },
+    {
+     "suspect": "Jade",
+     "objet": "sac à dos",
+     "lieu": "entrée"
+    }
+   ],
+   "anecdote": "Une pipistrelle ne pèse que quelques grammes, mais elle peut avaler plusieurs centaines d'insectes en une nuit."
+  },
+  {
+   "type": "dessin",
+   "id": "dessin-7",
+   "titre": "Le dessin caché",
+   "couleurs": {
+    "--papier": "#FFF4EA",
+    "--encre": "#9A3304",
+    "--vif": "#FEC48C",
+    "--sur-vif": "#8A2C02",
+    "--pop": "#E0CCFF",
+    "--kaz": "#B58CFF"
+   },
+   "kaz": "<svg class=\"kaz \" viewBox=\"0 0 120 142\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><g stroke=\"var(--sur-vif)\"><path d=\"M24 88Q10 92 8 104M96 82Q110 74 112 58\"/><path d=\"M46 116v18h-9M74 116v18h9\"/></g><rect x=\"24\" y=\"44\" width=\"72\" height=\"72\" rx=\"17\" fill=\"var(--kaz)\"/><circle cx=\"47\" cy=\"76\" r=\"4\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"73\" cy=\"76\" r=\"4\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M48 90q12 12 24 0\"/><g stroke=\"var(--sur-vif)\" fill=\"var(--papier)\"><path d=\"M36 42Q50 26 56 4 62 14 74 14L68 20Q74 34 84 42Z\"/><ellipse cx=\"60\" cy=\"43\" rx=\"46\" ry=\"6.5\"/></g></svg>",
+   "indice": "Il traverse les murs, mais jamais sans faire « bouh ».",
+   "nom": "un fantôme",
+   "dessin": [
+    "000001111100000",
+    "000111111111000",
+    "001111111111100",
+    "001100111001100",
+    "011100111001110",
+    "011100111001110",
+    "011111111111110",
+    "011111000111110",
+    "011111000111110",
+    "011111111111110",
+    "011111111111110",
+    "011111111111110",
+    "011111111111110",
+    "011011101110110",
+    "010001000100010"
+   ],
+   "lignes": [
+    [
+     5
+    ],
+    [
+     9
+    ],
+    [
+     11
+    ],
+    [
+     2,
+     3,
+     2
+    ],
+    [
+     3,
+     3,
+     3
+    ],
+    [
+     3,
+     3,
+     3
+    ],
+    [
+     13
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     13
+    ],
+    [
+     13
+    ],
+    [
+     13
+    ],
+    [
+     13
+    ],
+    [
+     2,
+     3,
+     3,
+     2
+    ],
+    [
+     1,
+     1,
+     1,
+     1
+    ]
+   ],
+   "colonnes": [
+    [
+     0
+    ],
+    [
+     11
+    ],
+    [
+     12
+    ],
+    [
+     12
+    ],
+    [
+     2,
+     8
+    ],
+    [
+     3,
+     9
+    ],
+    [
+     7,
+     5
+    ],
+    [
+     7,
+     4
+    ],
+    [
+     7,
+     5
+    ],
+    [
+     3,
+     9
+    ],
+    [
+     2,
+     8
+    ],
+    [
+     12
+    ],
+    [
+     12
+    ],
+    [
+     11
+    ],
+    [
+     0
+    ]
+   ],
+   "anecdote": "Au Moyen Âge, en Angleterre, on frappait aux portes à la Toussaint pour échanger des prières contre un petit gâteau. Beaucoup y voient l'ancêtre de « un bonbon ou un sort »."
+  },
+  {
+   "type": "grille",
+   "label": "M01",
+   "defi": "Fais-la après 22 h. Avant, ça ne compte pas."
+  },
+  {
+   "type": "grille",
+   "label": "M02",
+   "defi": "Au pouce, téléphone dans une main, boisson dans l'autre."
+  },
+  {
+   "type": "grille",
+   "label": "M03",
+   "defi": "Fais sursauter quelqu'un avant la fin. Gentiment."
+  },
+  {
+   "type": "grille",
+   "label": "M04",
+   "defi": "Ça coince depuis 3 minutes ? Change de pièce, puis reprends."
+  },
+  {
+   "type": "grille",
+   "label": "M05",
+   "defi": "Immobile comme une statue. Seule ta main a le droit de bouger."
+  },
+  {
+   "type": "grille",
+   "label": "M06",
+   "defi": "Cache le chrono avec ton doigt. Devine ton temps à la fin."
+  },
+  {
+   "type": "grille",
+   "label": "M07",
+   "defi": "Maudis un chiffre au choix. Place-le toujours en dernier."
+  },
+  {
+   "type": "grille",
+   "label": "M08",
+   "defi": "Compte tes « ah mais oui ! ». Record à battre : cinq."
+  },
+  {
+   "type": "grille",
+   "label": "M09",
+   "defi": "Laisse une case vide toute la nuit. Vérifie demain qu'elle l'est encore."
+  },
+  {
+   "type": "grille",
+   "label": "M10",
+   "defi": "Bats ton temps de la grille 22. Elle s'en souvient."
+  },
+  {
+   "type": "grille",
+   "label": "FIN",
+   "defi": "Pose dix chiffres d'affilée sans une seule erreur."
+  }
+ ],
+ "saint-valentin-edition-2027": [
+  {
+   "type": "grille",
+   "label": "E01",
+   "defi": "À deux : une case chacun, sans se parler. Les regards sont permis."
+  },
+  {
+   "type": "grille",
+   "label": "E02",
+   "defi": "Sans jamais toucher au bouton Effacer."
+  },
+  {
+   "type": "grille",
+   "label": "E03",
+   "defi": "Dédie cette grille à ton crush. Ne lui dis surtout pas."
+  },
+  {
+   "type": "grille",
+   "label": "E04",
+   "defi": "Une erreur, un squat. Ou une minute de honte, au choix."
+  },
+  {
+   "type": "grille",
+   "label": "E05",
+   "defi": "Un compliment par bloc fini. À toi-même, c'est valable."
+  },
+  {
+   "type": "grille",
+   "label": "E06",
+   "defi": "Finis avec moins de deux erreurs. Trois, et tu dois un café."
+  },
+  {
+   "type": "grille",
+   "label": "E07",
+   "defi": "Lance la chanson d'amour la plus gênante que tu connaisses. Finis avant elle."
+  },
+  {
+   "type": "grille",
+   "label": "E08",
+   "defi": "Place tous les 5 avant le reste."
+  },
+  {
+   "type": "grille",
+   "label": "E09",
+   "defi": "Mode avion jusqu'au dernier chiffre."
+  },
+  {
+   "type": "grille",
+   "label": "E10",
+   "defi": "Duel : quelqu'un ouvre la même grille à côté de toi. Top."
+  },
+  {
+   "type": "quiz",
+   "id": "quiz-1",
+   "titre": "Info ou mytho ?",
+   "couleurs": {
+    "--papier": "#FFF1F6",
+    "--encre": "#B01035",
+    "--vif": "#C4123A",
+    "--sur-vif": "#FFDDF0",
+    "--pop": "#FFE27A",
+    "--kaz": "#FF9CCB"
+   },
+   "kaz": "<svg class=\"kaz \" viewBox=\"0 0 120 142\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><g stroke=\"var(--sur-vif)\"><path d=\"M24 84Q8 82 10 66M96 84Q112 82 110 66\"/><path d=\"M46 116v18h-9M74 116v18h9\"/></g><rect x=\"24\" y=\"44\" width=\"72\" height=\"72\" rx=\"17\" fill=\"var(--kaz)\"/><circle cx=\"47\" cy=\"76\" r=\"8\"/><circle cx=\"73\" cy=\"76\" r=\"8\"/><circle cx=\"47\" cy=\"76\" r=\"3\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"73\" cy=\"76\" r=\"3\" fill=\"currentColor\" stroke=\"none\"/><ellipse cx=\"60\" cy=\"98\" rx=\"6\" ry=\"8\" fill=\"currentColor\"/><g stroke=\"var(--sur-vif)\" fill=\"var(--papier)\"><path d=\"M44 42Q42 26 40 20M76 42Q78 26 80 20\"/><path d=\"M40 22C28 14 24 6 31 3 36 1 40 6 40 9 41 5 45 1 49 4 55 8 50 16 40 22Z\"/><path d=\"M80 22C68 14 64 6 71 3 76 1 80 6 80 9 81 5 85 1 89 4 95 8 90 16 80 22Z\"/></g></svg>",
+   "questions": [
+    {
+     "affirmation": "Quand une pieuvre nage, ses trois cœurs battent plus fort.",
+     "vrai": false,
+     "reponse": "Elle en a bien trois, mais celui qui alimente le corps s'arrête quand elle nage. Voilà pourquoi elle préfère marcher."
+    },
+    {
+     "affirmation": "Au Japon, la Saint-Valentin a droit à une réponse un mois plus tard.",
+     "vrai": true,
+     "reponse": "Le 14 mars, c'est le « White Day » : qui a reçu un cadeau en rend un."
+    },
+    {
+     "affirmation": "En Finlande, le 14 février est la fête des amis.",
+     "vrai": true,
+     "reponse": "« Ystävänpäivä » veut dire « jour de l'ami ». On envoie des cartes à ses copains."
+    },
+    {
+     "affirmation": "Le duc d'Orléans a envoyé la première carte de Saint-Valentin depuis sa prison.",
+     "vrai": false,
+     "reponse": "Prisonnier à Londres après Azincourt, il a écrit un poème, pas une carte. Et il s'y dit déjà fatigué de l'amour."
+    },
+    {
+     "affirmation": "Le cœur d'une baleine bleue peut ralentir jusqu'à deux battements par minute.",
+     "vrai": true,
+     "reponse": "Mesuré en 2019 pendant une plongée. En surface, il remonte à plus de 25."
+    },
+    {
+     "affirmation": "Le manchot Adélie fait sa demande avec un seul galet, le plus beau.",
+     "vrai": false,
+     "reponse": "Il en apporte des tas : le galet sert à bâtir le nid. La grande demande en pierre est surtout une jolie légende."
+    }
+   ]
+  },
+  {
+   "type": "familles",
+   "id": "familles-2",
+   "titre": "Quatre familles",
+   "couleurs": {
+    "--papier": "#FFF1F6",
+    "--encre": "#B01035",
+    "--vif": "#C4123A",
+    "--sur-vif": "#FFDDF0",
+    "--pop": "#FFE27A",
+    "--kaz": "#FF9CCB"
+   },
+   "kaz": "<svg class=\"kaz \" viewBox=\"0 0 120 142\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><g stroke=\"var(--sur-vif)\"><path d=\"M24 88Q10 92 8 104M96 82Q110 74 112 58\"/><path d=\"M46 116v18h-9M74 116v18h9\"/></g><rect x=\"24\" y=\"44\" width=\"72\" height=\"72\" rx=\"17\" fill=\"var(--kaz)\"/><circle cx=\"47\" cy=\"76\" r=\"4\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"73\" cy=\"76\" r=\"4\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M48 90q12 12 24 0\"/><g stroke=\"var(--sur-vif)\" fill=\"var(--papier)\"><path d=\"M44 42Q42 26 40 20M76 42Q78 26 80 20\"/><path d=\"M40 22C28 14 24 6 31 3 36 1 40 6 40 9 41 5 45 1 49 4 55 8 50 16 40 22Z\"/><path d=\"M80 22C68 14 64 6 71 3 76 1 80 6 80 9 81 5 85 1 89 4 95 8 90 16 80 22Z\"/></g></svg>",
+   "mots": [
+    "Cléopâtre",
+    "Vase",
+    "Bonnie",
+    "Violette",
+    "Tristan",
+    "Roméo",
+    "Coup",
+    "Marguerite",
+    "Peine",
+    "Iris",
+    "Rose",
+    "Valet",
+    "Vague",
+    "Silence",
+    "Glace",
+    "As"
+   ],
+   "familles": [
+    {
+     "nom": "____ de cœur",
+     "mots": [
+      "Coup",
+      "Peine",
+      "As",
+      "Valet"
+     ]
+    },
+    {
+     "nom": "Ça se brise",
+     "mots": [
+      "Glace",
+      "Silence",
+      "Vague",
+      "Vase"
+     ]
+    },
+    {
+     "nom": "Fleurs",
+     "mots": [
+      "Rose",
+      "Marguerite",
+      "Violette",
+      "Iris"
+     ]
+    },
+    {
+     "nom": "Moitiés de couples célèbres",
+     "mots": [
+      "Roméo",
+      "Tristan",
+      "Bonnie",
+      "Cléopâtre"
+     ]
+    }
+   ],
+   "anecdote": "En février 1477, Margery Brews écrit à John Paston et l'appelle son « Valentin ». C'est la plus vieille lettre de Saint-Valentin connue en anglais."
+  },
+  {
+   "type": "bingo",
+   "id": "bingo-3",
+   "titre": "Bingo du date",
+   "couleurs": {
+    "--papier": "#FFF1F6",
+    "--encre": "#B01035",
+    "--vif": "#C4123A",
+    "--sur-vif": "#FFDDF0",
+    "--pop": "#FFE27A",
+    "--kaz": "#FF9CCB"
+   },
+   "kaz": "<svg class=\"kaz \" viewBox=\"0 0 120 142\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><g stroke=\"var(--sur-vif)\"><path d=\"M24 82Q10 72 8 56M96 82Q110 72 112 56\"/><path d=\"M46 116v18h-9M74 116v18h9\"/></g><rect x=\"24\" y=\"44\" width=\"72\" height=\"72\" rx=\"17\" fill=\"var(--kaz)\"/><path d=\"M41 78q6-9 12 0M67 78q6-9 12 0\"/><path d=\"M47 88h26q-2 15-13 15T47 88Z\" fill=\"currentColor\"/><g stroke=\"var(--sur-vif)\" fill=\"var(--papier)\"><path d=\"M44 42Q42 26 40 20M76 42Q78 26 80 20\"/><path d=\"M40 22C28 14 24 6 31 3 36 1 40 6 40 9 41 5 45 1 49 4 55 8 50 16 40 22Z\"/><path d=\"M80 22C68 14 64 6 71 3 76 1 80 6 80 9 81 5 85 1 89 4 95 8 90 16 80 22Z\"/></g></svg>",
+   "cases": [
+    "Arriver en avance et faire le tour du pâté de maisons",
+    "« Tu fais quoi dans la vie ? »",
+    "Même série préférée",
+    "Un silence, puis deux qui parlent en même temps",
+    "Parler de son ex avant le dessert",
+    "Un truc coincé entre les dents",
+    "« On partage ? »",
+    "Regarder l'heure discrètement",
+    "Fou rire imprévu",
+    "Vérifier son téléphone aux toilettes",
+    "Un des deux connaît le serveur",
+    "Goûter dans l'assiette de l'autre",
+    "Découvrir un ami en commun",
+    "« Je te ramène ? »",
+    "Message envoyé avant minuit",
+    "Débrief vocal de six minutes à un pote"
+   ]
+  },
+  {
+   "type": "grille",
+   "label": "S01",
+   "defi": "Ne regarde pas ton téléphone. S'il t'aime, il attendra."
+  },
+  {
+   "type": "grille",
+   "label": "S02",
+   "defi": "Une chanson, un bloc. Elle se termine ? Tu changes de bloc."
+  },
+  {
+   "type": "grille",
+   "label": "S03",
+   "defi": "Fais deviner ton type en trois mots à chaque ligne finie."
+  },
+  {
+   "type": "grille",
+   "label": "S04",
+   "defi": "Annonce chaque chiffre à voix haute, comme au loto."
+  },
+  {
+   "type": "grille",
+   "label": "S05",
+   "defi": "Un seul bloc à la fois, dans l'ordre. Tricher, c'est sauter un bloc."
+  },
+  {
+   "type": "grille",
+   "label": "S06",
+   "defi": "Commente ta grille en direct, comme une finale de Coupe du monde."
+  },
+  {
+   "type": "grille",
+   "label": "S07",
+   "defi": "Au pouce, téléphone dans une main, boisson dans l'autre."
+  },
+  {
+   "type": "grille",
+   "label": "S08",
+   "defi": "Les dix dernières cases en moins d'une minute. Top."
+  },
+  {
+   "type": "grille",
+   "label": "S09",
+   "defi": "Jeu du « ni oui ni non » jusqu'à la dernière case."
+  },
+  {
+   "type": "grille",
+   "label": "S10",
+   "defi": "Cache le chrono avec ton doigt. Devine ton temps à la fin.",
+   "etoile": 21
+  },
+  {
+   "type": "tirage",
+   "id": "tirage-5",
+   "titre": "Compatibilité",
+   "couleurs": {
+    "--papier": "#FFF1F6",
+    "--encre": "#B01035",
+    "--vif": "#C4123A",
+    "--sur-vif": "#FFDDF0",
+    "--pop": "#FFE27A",
+    "--kaz": "#FF9CCB"
+   },
+   "kaz": "<svg class=\"kaz \" viewBox=\"0 0 120 142\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><g stroke=\"var(--sur-vif)\"><path d=\"M24 86Q6 90 14 102L25 98M96 86Q114 90 106 102L95 98\"/><path d=\"M46 116v18h-9M74 116v18h9\"/></g><rect x=\"24\" y=\"44\" width=\"72\" height=\"72\" rx=\"17\" fill=\"var(--kaz)\"/><circle cx=\"47\" cy=\"78\" r=\"4\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"73\" cy=\"78\" r=\"4\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M40 68l13 4M80 66l-13 3M50 94q12 5 22-6\"/><g stroke=\"var(--sur-vif)\" fill=\"var(--papier)\"><path d=\"M44 42Q42 26 40 20M76 42Q78 26 80 20\"/><path d=\"M40 22C28 14 24 6 31 3 36 1 40 6 40 9 41 5 45 1 49 4 55 8 50 16 40 22Z\"/><path d=\"M80 22C68 14 64 6 71 3 76 1 80 6 80 9 81 5 85 1 89 4 95 8 90 16 80 22Z\"/></g></svg>",
+   "textes": [
+    "Les deux 7 : pareils en tout. Impossible de tenir sur la même ligne.",
+    "Le 6 et le 9 : même forme, sens opposé. Étrangement, ça marche.",
+    "Le slow burn : trois mois à se dire « on se capte ». Et puis un jour, on se capte.",
+    "Le vieux couple : vous finissez les phrases de l'autre. Souvent mal.",
+    "Le chrono : ensemble, vous allez trop vite. Et c'est très bien.",
+    "Le crayon et la gomme : l'un fonce, l'autre répare. Équipe solide.",
+    "Le partage de frites : tout est à nous, sauf la dernière. Restez honnêtes.",
+    "La case vide : célibataire, disponible, et franchement en paix avec ça.",
+    "Le bloc 3 × 3 : trop proches, un peu à l'étroit, zéro envie de bouger."
+   ],
+   "grille": "S10",
+   "etoile": 21
+  },
+  {
+   "type": "enquete",
+   "id": "enquete-6",
+   "titre": "Qui a écrit la lettre ?",
+   "couleurs": {
+    "--papier": "#FFF1F6",
+    "--encre": "#B01035",
+    "--vif": "#C4123A",
+    "--sur-vif": "#FFDDF0",
+    "--pop": "#FFE27A",
+    "--kaz": "#FF9CCB"
+   },
+   "kaz": "<svg class=\"kaz \" viewBox=\"0 0 120 142\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><g stroke=\"var(--sur-vif)\"><path d=\"M24 86Q6 90 14 102L25 98M96 86Q114 90 106 102L95 98\"/><path d=\"M46 116v18h-9M74 116v18h9\"/></g><rect x=\"24\" y=\"44\" width=\"72\" height=\"72\" rx=\"17\" fill=\"var(--kaz)\"/><circle cx=\"47\" cy=\"78\" r=\"4\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"73\" cy=\"78\" r=\"4\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M40 68l13 4M80 66l-13 3M50 94q12 5 22-6\"/><g stroke=\"var(--sur-vif)\" fill=\"var(--papier)\"><path d=\"M44 42Q42 26 40 20M76 42Q78 26 80 20\"/><path d=\"M40 22C28 14 24 6 31 3 36 1 40 6 40 9 41 5 45 1 49 4 55 8 50 16 40 22Z\"/><path d=\"M80 22C68 14 64 6 71 3 76 1 80 6 80 9 81 5 85 1 89 4 95 8 90 16 80 22Z\"/></g></svg>",
+   "pitch": "Une lettre d'amour, aucune signature, quatre fautes. Tout le lycée en parle encore dix ans après.",
+   "suspects": [
+    "Noé",
+    "Lina",
+    "Malik",
+    "Chloé"
+   ],
+   "objets": [
+    "carnet",
+    "parfum",
+    "stylo rose",
+    "timbres"
+   ],
+   "lieux": [
+    "bibliothèque",
+    "café",
+    "parc",
+    "tram"
+   ],
+   "indices": [
+    "Lina vide un flacon de parfum par semaine.",
+    "Ça sentait très fort dans le tram ce jour-là.",
+    "Le carnet a été oublié à la bibliothèque.",
+    "Pas un seul timbre au café.",
+    "Noé ne va jamais au café. Trop cher.",
+    "Chloé non plus : elle s'y est fait larguer.",
+    "Noé est interdit de bibliothèque. Longue histoire."
+   ],
+   "preuve": "La lettre est écrite au stylo rose.",
+   "coupable": "Malik",
+   "solution": [
+    {
+     "suspect": "Noé",
+     "objet": "timbres",
+     "lieu": "parc"
+    },
+    {
+     "suspect": "Lina",
+     "objet": "parfum",
+     "lieu": "tram"
+    },
+    {
+     "suspect": "Malik",
+     "objet": "stylo rose",
+     "lieu": "café"
+    },
+    {
+     "suspect": "Chloé",
+     "objet": "carnet",
+     "lieu": "bibliothèque"
+    }
+   ],
+   "anecdote": "Au Japon, le chocolat de la Saint-Valentin remonterait à une publicité de 1936, signée par un confiseur nommé Morozoff."
+  },
+  {
+   "type": "dessin",
+   "id": "dessin-7",
+   "titre": "Le dessin caché",
+   "couleurs": {
+    "--papier": "#FFF1F6",
+    "--encre": "#B01035",
+    "--vif": "#C4123A",
+    "--sur-vif": "#FFDDF0",
+    "--pop": "#FFE27A",
+    "--kaz": "#FF9CCB"
+   },
+   "kaz": "<svg class=\"kaz \" viewBox=\"0 0 120 142\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><g stroke=\"var(--sur-vif)\"><path d=\"M24 88Q10 92 8 104M96 82Q110 74 112 58\"/><path d=\"M46 116v18h-9M74 116v18h9\"/></g><rect x=\"24\" y=\"44\" width=\"72\" height=\"72\" rx=\"17\" fill=\"var(--kaz)\"/><circle cx=\"47\" cy=\"76\" r=\"4\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"73\" cy=\"76\" r=\"4\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M48 90q12 12 24 0\"/><g stroke=\"var(--sur-vif)\" fill=\"var(--papier)\"><path d=\"M44 42Q42 26 40 20M76 42Q78 26 80 20\"/><path d=\"M40 22C28 14 24 6 31 3 36 1 40 6 40 9 41 5 45 1 49 4 55 8 50 16 40 22Z\"/><path d=\"M80 22C68 14 64 6 71 3 76 1 80 6 80 9 81 5 85 1 89 4 95 8 90 16 80 22Z\"/></g></svg>",
+   "indice": "Sur les ponts, on le ferme à deux, puis on perd la clé.",
+   "nom": "un cadenas",
+   "dessin": [
+    "000011111110000",
+    "000111111111000",
+    "000110000011000",
+    "000110000011000",
+    "000110000011000",
+    "000110000011000",
+    "011111111111110",
+    "011111111111110",
+    "011100111001110",
+    "011000000000110",
+    "011000000000110",
+    "011100000001110",
+    "011111000111110",
+    "011111101111110",
+    "011111111111110"
+   ],
+   "lignes": [
+    [
+     7
+    ],
+    [
+     9
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     13
+    ],
+    [
+     13
+    ],
+    [
+     3,
+     3,
+     3
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     6,
+     6
+    ],
+    [
+     13
+    ]
+   ],
+   "colonnes": [
+    [
+     0
+    ],
+    [
+     9
+    ],
+    [
+     9
+    ],
+    [
+     8,
+     4
+    ],
+    [
+     8,
+     3
+    ],
+    [
+     2,
+     2,
+     3
+    ],
+    [
+     2,
+     3,
+     2
+    ],
+    [
+     2,
+     3,
+     1
+    ],
+    [
+     2,
+     3,
+     2
+    ],
+    [
+     2,
+     2,
+     3
+    ],
+    [
+     8,
+     3
+    ],
+    [
+     8,
+     4
+    ],
+    [
+     9
+    ],
+    [
+     9
+    ],
+    [
+     0
+    ]
+   ],
+   "anecdote": "Les manchots Adélie se volent des cailloux entre voisins. Les nids au bord de la colonie sont les plus cambriolés."
+  },
+  {
+   "type": "grille",
+   "label": "M01",
+   "defi": "Pose dix chiffres d'affilée sans une seule erreur."
+  },
+  {
+   "type": "grille",
+   "label": "M02",
+   "defi": "Commence par le bloc du milieu et finis par les coins."
+  },
+  {
+   "type": "grille",
+   "label": "M03",
+   "defi": "À deux : l'un voit la grille, l'autre écrit les yeux fermés."
+  },
+  {
+   "type": "grille",
+   "label": "M04",
+   "defi": "Ça coince depuis 3 minutes ? Change de pièce, puis reprends."
+  },
+  {
+   "type": "grille",
+   "label": "M05",
+   "defi": "Debout jusqu'à la dernière case. Les murs sont autorisés."
+  },
+  {
+   "type": "grille",
+   "label": "M06",
+   "defi": "Passe le téléphone à ton voisin toutes les cinq cases."
+  },
+  {
+   "type": "grille",
+   "label": "M07",
+   "defi": "Un secret chacun à mi-parcours. En solo ? Dis-le à ta plante."
+  },
+  {
+   "type": "grille",
+   "label": "M08",
+   "defi": "Compte tes « ah mais oui ! ». Record à battre : cinq."
+  },
+  {
+   "type": "grille",
+   "label": "M09",
+   "defi": "Laisse ton chiffre préféré à quelqu'un que tu aimes bien."
+  },
+  {
+   "type": "grille",
+   "label": "M10",
+   "defi": "Bats ton temps de la grille 22. Elle s'en souvient."
+  },
+  {
+   "type": "grille",
+   "label": "FIN",
+   "defi": "Boss final. À deux et sans dispute : là, c'est du sérieux."
+  }
+ ],
+ "paques-edition-2026": [
+  {
+   "type": "grille",
+   "label": "E01",
+   "defi": "Un œuf en chocolat à la fin. Pas avant. PAS AVANT."
+  },
+  {
+   "type": "grille",
+   "label": "E02",
+   "defi": "Sans jamais toucher au bouton Effacer."
+  },
+  {
+   "type": "grille",
+   "label": "E03",
+   "defi": "Un petit saut à chaque bloc fini. Assis, ça compte aussi."
+  },
+  {
+   "type": "grille",
+   "label": "E04",
+   "defi": "Une erreur, un squat. Ou une minute de honte, au choix."
+  },
+  {
+   "type": "grille",
+   "label": "E05",
+   "defi": "Place tous les 8 que tu peux en premier : ce sont deux œufs empilés."
+  },
+  {
+   "type": "grille",
+   "label": "E06",
+   "defi": "Finis avec moins de deux erreurs. Trois, et tu dois un café."
+  },
+  {
+   "type": "grille",
+   "label": "E07",
+   "defi": "Place tous les 5 avant le reste."
+  },
+  {
+   "type": "grille",
+   "label": "E08",
+   "defi": "Mode avion jusqu'au dernier chiffre."
+  },
+  {
+   "type": "grille",
+   "label": "E09",
+   "defi": "Fais-la dehors. Un balcon ou une fenêtre ouverte, ça passe."
+  },
+  {
+   "type": "grille",
+   "label": "E10",
+   "defi": "Duel : quelqu'un ouvre la même grille à côté de toi. Top."
+  },
+  {
+   "type": "quiz",
+   "id": "quiz-1",
+   "titre": "Info ou mytho ?",
+   "couleurs": {
+    "--papier": "#FFFBE6",
+    "--encre": "#2C5A12",
+    "--vif": "#FFE45C",
+    "--sur-vif": "#2C5A12",
+    "--pop": "#FFB3D6",
+    "--kaz": "#8FD3FF"
+   },
+   "kaz": "<svg class=\"kaz \" viewBox=\"0 0 120 142\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><g stroke=\"var(--sur-vif)\"><path d=\"M24 84Q8 82 10 66M96 84Q112 82 110 66\"/><path d=\"M46 116v18h-9M74 116v18h9\"/></g><rect x=\"24\" y=\"44\" width=\"72\" height=\"72\" rx=\"17\" fill=\"var(--kaz)\"/><circle cx=\"47\" cy=\"76\" r=\"8\"/><circle cx=\"73\" cy=\"76\" r=\"8\"/><circle cx=\"47\" cy=\"76\" r=\"3\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"73\" cy=\"76\" r=\"3\" fill=\"currentColor\" stroke=\"none\"/><ellipse cx=\"60\" cy=\"98\" rx=\"6\" ry=\"8\" fill=\"currentColor\"/><g stroke=\"var(--sur-vif)\" fill=\"var(--papier)\"><path d=\"M40 46Q26 8 40 3 54 4 52 46ZM68 46Q66 4 80 3 94 8 80 46Z\"/><path d=\"M41 36Q36 18 41 12M79 36Q84 18 79 12\"/></g></svg>",
+   "questions": [
+    {
+     "affirmation": "Pâques tombe toujours en avril.",
+     "vrai": false,
+     "reponse": "C'est le dimanche qui suit la première pleine lune du printemps : entre le 22 mars et le 25 avril."
+    },
+    {
+     "affirmation": "L'île de Pâques porte le nom du jour où un Européen l'a vue.",
+     "vrai": true,
+     "reponse": "Le Néerlandais Jacob Roggeveen y arrive le dimanche de Pâques, le 5 avril 1722."
+    },
+    {
+     "affirmation": "En Suède, les enfants se déguisent en sorcières à Pâques.",
+     "vrai": true,
+     "reponse": "Ils frappent aux portes et échangent des cartes dessinées contre des bonbons."
+    },
+    {
+     "affirmation": "Un œuf brun est plus nourrissant qu'un œuf blanc.",
+     "vrai": false,
+     "reponse": "La couleur dépend de la race de la poule. Ce qui compte, c'est ce qu'elle mange."
+    },
+    {
+     "affirmation": "En Australie, le lapin de Pâques a un rival à longues oreilles.",
+     "vrai": true,
+     "reponse": "Le bilby, un petit marsupial menacé. On le vend en chocolat, et une part des ventes aide à le protéger."
+    },
+    {
+     "affirmation": "À Bessières, près de Toulouse, l'omelette géante de Pâques demande 1 500 œufs.",
+     "vrai": false,
+     "reponse": "Il en faut dix fois plus : 15 000, cassés chaque lundi de Pâques."
+    }
+   ]
+  },
+  {
+   "type": "familles",
+   "id": "familles-2",
+   "titre": "Quatre familles",
+   "couleurs": {
+    "--papier": "#FFFBE6",
+    "--encre": "#2C5A12",
+    "--vif": "#FFE45C",
+    "--sur-vif": "#2C5A12",
+    "--pop": "#FFB3D6",
+    "--kaz": "#8FD3FF"
+   },
+   "kaz": "<svg class=\"kaz \" viewBox=\"0 0 120 142\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><g stroke=\"var(--sur-vif)\"><path d=\"M24 88Q10 92 8 104M96 82Q110 74 112 58\"/><path d=\"M46 116v18h-9M74 116v18h9\"/></g><rect x=\"24\" y=\"44\" width=\"72\" height=\"72\" rx=\"17\" fill=\"var(--kaz)\"/><circle cx=\"47\" cy=\"76\" r=\"4\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"73\" cy=\"76\" r=\"4\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M48 90q12 12 24 0\"/><g stroke=\"var(--sur-vif)\" fill=\"var(--papier)\"><path d=\"M40 46Q26 8 40 3 54 4 52 46ZM68 46Q66 4 80 3 94 8 80 46Z\"/><path d=\"M41 36Q36 18 41 12M79 36Q84 18 79 12\"/></g></svg>",
+   "mots": [
+    "Huître",
+    "Réveil",
+    "Lapin",
+    "Congé",
+    "praliné",
+    "Noix",
+    "au lait",
+    "Question",
+    "noir",
+    "Œuf",
+    "Cloche",
+    "blanc",
+    "Téléphone",
+    "Escargot",
+    "Alarme",
+    "Carrelage"
+   ],
+   "familles": [
+    {
+     "nom": "Ont une coquille",
+     "mots": [
+      "Œuf",
+      "Noix",
+      "Huître",
+      "Escargot"
+     ]
+    },
+    {
+     "nom": "Chocolat ____",
+     "mots": [
+      "noir",
+      "blanc",
+      "praliné",
+      "au lait"
+     ]
+    },
+    {
+     "nom": "Ça se pose",
+     "mots": [
+      "Lapin",
+      "Question",
+      "Congé",
+      "Carrelage"
+     ]
+    },
+    {
+     "nom": "Ça sonne",
+     "mots": [
+      "Cloche",
+      "Réveil",
+      "Téléphone",
+      "Alarme"
+     ]
+    }
+   ],
+   "anecdote": "Un ferrailleur américain achète un œuf en or 14 000 dollars pour le fondre. C'était un œuf impérial de Fabergé, perdu depuis des décennies et estimé à plusieurs millions."
+  },
+  {
+   "type": "bingo",
+   "id": "bingo-3",
+   "titre": "Bingo du long week-end",
+   "couleurs": {
+    "--papier": "#FFFBE6",
+    "--encre": "#2C5A12",
+    "--vif": "#FFE45C",
+    "--sur-vif": "#2C5A12",
+    "--pop": "#FFB3D6",
+    "--kaz": "#8FD3FF"
+   },
+   "kaz": "<svg class=\"kaz \" viewBox=\"0 0 120 142\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><g stroke=\"var(--sur-vif)\"><path d=\"M24 82Q10 72 8 56M96 82Q110 72 112 56\"/><path d=\"M46 116v18h-9M74 116v18h9\"/></g><rect x=\"24\" y=\"44\" width=\"72\" height=\"72\" rx=\"17\" fill=\"var(--kaz)\"/><path d=\"M41 78q6-9 12 0M67 78q6-9 12 0\"/><path d=\"M47 88h26q-2 15-13 15T47 88Z\" fill=\"currentColor\"/><g stroke=\"var(--sur-vif)\" fill=\"var(--papier)\"><path d=\"M40 46Q26 8 40 3 54 4 52 46ZM68 46Q66 4 80 3 94 8 80 46Z\"/><path d=\"M41 36Q36 18 41 12M79 36Q84 18 79 12\"/></g></svg>",
+   "cases": [
+    "« On fait le pont ? »",
+    "Bouchon dès le vendredi",
+    "Chocolat au petit déjeuner",
+    "Un œuf caché que personne ne retrouvera",
+    "Il pleut, évidemment",
+    "Barbecue tenté quand même",
+    "Quelqu'un mange les oreilles en premier",
+    "Mal au ventre assumé",
+    "« L'an prochain, on part »",
+    "Les adultes trichent à la chasse",
+    "Réveil laissé allumé un lundi férié",
+    "Magasin fermé, bien sûr",
+    "Premier coup de soleil",
+    "Débat : agneau ou pas agneau ?",
+    "Sieste qui dure trois heures",
+    "Dimanche soir qui n'en est pas un"
+   ]
+  },
+  {
+   "type": "grille",
+   "label": "S01",
+   "defi": "Annonce chaque chiffre à voix haute, comme au loto."
+  },
+  {
+   "type": "grille",
+   "label": "S02",
+   "defi": "Une chanson, un bloc. Elle se termine ? Tu changes de bloc."
+  },
+  {
+   "type": "grille",
+   "label": "S03",
+   "defi": "Un chocolat à qui trouve ton prochain chiffre. Négocie la taille."
+  },
+  {
+   "type": "grille",
+   "label": "S04",
+   "defi": "Un seul bloc à la fois, dans l'ordre. Tricher, c'est sauter un bloc."
+  },
+  {
+   "type": "grille",
+   "label": "S05",
+   "defi": "Fais-la en croquant une carotte. Le lapin approuve."
+  },
+  {
+   "type": "grille",
+   "label": "S06",
+   "defi": "Commente ta grille en direct, comme une finale de Coupe du monde."
+  },
+  {
+   "type": "grille",
+   "label": "S07",
+   "defi": "Finis avant que ton chocolat fonde dans ta main."
+  },
+  {
+   "type": "grille",
+   "label": "S08",
+   "defi": "Les dix dernières cases en moins d'une minute. Top."
+  },
+  {
+   "type": "grille",
+   "label": "S09",
+   "defi": "Imite une poule à chaque erreur. Oui, même dans le train."
+  },
+  {
+   "type": "grille",
+   "label": "S10",
+   "defi": "Au pouce, téléphone dans une main, boisson dans l'autre.",
+   "etoile": 31
+  },
+  {
+   "type": "tirage",
+   "id": "tirage-5",
+   "titre": "Chasse au destin",
+   "couleurs": {
+    "--papier": "#FFFBE6",
+    "--encre": "#2C5A12",
+    "--vif": "#FFE45C",
+    "--sur-vif": "#2C5A12",
+    "--pop": "#FFB3D6",
+    "--kaz": "#8FD3FF"
+   },
+   "kaz": "<svg class=\"kaz \" viewBox=\"0 0 120 142\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><g stroke=\"var(--sur-vif)\"><path d=\"M24 86Q6 90 14 102L25 98M96 86Q114 90 106 102L95 98\"/><path d=\"M46 116v18h-9M74 116v18h9\"/></g><rect x=\"24\" y=\"44\" width=\"72\" height=\"72\" rx=\"17\" fill=\"var(--kaz)\"/><circle cx=\"47\" cy=\"78\" r=\"4\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"73\" cy=\"78\" r=\"4\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M40 68l13 4M80 66l-13 3M50 94q12 5 22-6\"/><g stroke=\"var(--sur-vif)\" fill=\"var(--papier)\"><path d=\"M40 46Q26 8 40 3 54 4 52 46ZM68 46Q66 4 80 3 94 8 80 46Z\"/><path d=\"M41 36Q36 18 41 12M79 36Q84 18 79 12\"/></g></svg>",
+   "textes": [
+    "L'œuf en chocolat : tu fonds vite. Surtout quand on te dit merci.",
+    "L'œuf dur : solide, pratique, un peu sec avant 10 h.",
+    "Le lapin : trois projets lancés, zéro terminé. Mais quelle énergie.",
+    "Le panier : tu portes toujours les affaires de tout le monde. Pose ça.",
+    "La cloche : on t'entend arriver avant de te voir. Ne change rien.",
+    "La poule : tu as fait un truc énorme aujourd'hui et personne ne l'a remarqué.",
+    "Le poussin : nouveau partout, mignon partout. Profites-en, ça dure peu.",
+    "L'œuf introuvable : tu es là, mais personne ne sait où. Le rêve.",
+    "Le dernier chocolat : tout le monde te veut. Reste digne."
+   ],
+   "grille": "S10",
+   "etoile": 31
+  },
+  {
+   "type": "enquete",
+   "id": "enquete-6",
+   "titre": "Qui a volé l'œuf géant ?",
+   "couleurs": {
+    "--papier": "#FFFBE6",
+    "--encre": "#2C5A12",
+    "--vif": "#FFE45C",
+    "--sur-vif": "#2C5A12",
+    "--pop": "#FFB3D6",
+    "--kaz": "#8FD3FF"
+   },
+   "kaz": "<svg class=\"kaz \" viewBox=\"0 0 120 142\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><g stroke=\"var(--sur-vif)\"><path d=\"M24 86Q6 90 14 102L25 98M96 86Q114 90 106 102L95 98\"/><path d=\"M46 116v18h-9M74 116v18h9\"/></g><rect x=\"24\" y=\"44\" width=\"72\" height=\"72\" rx=\"17\" fill=\"var(--kaz)\"/><circle cx=\"47\" cy=\"78\" r=\"4\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"73\" cy=\"78\" r=\"4\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M40 68l13 4M80 66l-13 3M50 94q12 5 22-6\"/><g stroke=\"var(--sur-vif)\" fill=\"var(--papier)\"><path d=\"M40 46Q26 8 40 3 54 4 52 46ZM68 46Q66 4 80 3 94 8 80 46Z\"/><path d=\"M41 36Q36 18 41 12M79 36Q84 18 79 12\"/></g></svg>",
+   "pitch": "Deux kilos de chocolat, posés tout en haut de l'armoire du garage. Ce matin : plus rien.",
+   "suspects": [
+    "Gérard",
+    "Zoé",
+    "Sylvie",
+    "Karim"
+   ],
+   "objets": [
+    "arrosoir",
+    "bottes",
+    "panier",
+    "échelle"
+   ],
+   "lieux": [
+    "cabane",
+    "garage",
+    "potager",
+    "terrasse"
+   ],
+   "indices": [
+    "L'arrosoir n'a pas quitté le potager.",
+    "Karim a dormi dans la cabane. Par choix.",
+    "Le panier était sur la terrasse, vide.",
+    "L'échelle ne rentre pas dans la cabane.",
+    "Zoé évite le potager depuis l'histoire de la limace.",
+    "Zoé n'a pas mis un pied sur la terrasse.",
+    "Gérard non plus : il boude la terrasse."
+   ],
+   "preuve": "Sans échelle, impossible d'attraper l'œuf.",
+   "coupable": "Zoé",
+   "solution": [
+    {
+     "suspect": "Gérard",
+     "objet": "arrosoir",
+     "lieu": "potager"
+    },
+    {
+     "suspect": "Zoé",
+     "objet": "échelle",
+     "lieu": "garage"
+    },
+    {
+     "suspect": "Sylvie",
+     "objet": "panier",
+     "lieu": "terrasse"
+    },
+    {
+     "suspect": "Karim",
+     "objet": "bottes",
+     "lieu": "cabane"
+    }
+   ],
+   "anecdote": "Le 25 avril est la date la plus tardive possible pour Pâques. C'est arrivé en 1943. Prochaine fois : 2038."
+  },
+  {
+   "type": "dessin",
+   "id": "dessin-7",
+   "titre": "Le dessin caché",
+   "couleurs": {
+    "--papier": "#FFFBE6",
+    "--encre": "#2C5A12",
+    "--vif": "#FFE45C",
+    "--sur-vif": "#2C5A12",
+    "--pop": "#FFB3D6",
+    "--kaz": "#8FD3FF"
+   },
+   "kaz": "<svg class=\"kaz \" viewBox=\"0 0 120 142\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><g stroke=\"var(--sur-vif)\"><path d=\"M24 88Q10 92 8 104M96 82Q110 74 112 58\"/><path d=\"M46 116v18h-9M74 116v18h9\"/></g><rect x=\"24\" y=\"44\" width=\"72\" height=\"72\" rx=\"17\" fill=\"var(--kaz)\"/><circle cx=\"47\" cy=\"76\" r=\"4\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"73\" cy=\"76\" r=\"4\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M48 90q12 12 24 0\"/><g stroke=\"var(--sur-vif)\" fill=\"var(--papier)\"><path d=\"M40 46Q26 8 40 3 54 4 52 46ZM68 46Q66 4 80 3 94 8 80 46Z\"/><path d=\"M41 36Q36 18 41 12M79 36Q84 18 79 12\"/></g></svg>",
+   "indice": "Grandes oreilles, gros planning au printemps.",
+   "nom": "un lapin",
+   "dessin": [
+    "000110000011000",
+    "001111000111100",
+    "001011000110100",
+    "001011000110100",
+    "001011000110100",
+    "001111000111100",
+    "000111000111000",
+    "000111111111000",
+    "001111111111100",
+    "011110111011110",
+    "011111111111110",
+    "011111101111110",
+    "011111000111110",
+    "001111111111100",
+    "000011111110000"
+   ],
+   "lignes": [
+    [
+     2,
+     2
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     1,
+     2,
+     2,
+     1
+    ],
+    [
+     1,
+     2,
+     2,
+     1
+    ],
+    [
+     1,
+     2,
+     2,
+     1
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     9
+    ],
+    [
+     11
+    ],
+    [
+     4,
+     3,
+     4
+    ],
+    [
+     13
+    ],
+    [
+     6,
+     6
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     11
+    ],
+    [
+     7
+    ]
+   ],
+   "colonnes": [
+    [
+     0
+    ],
+    [
+     4
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     2,
+     9
+    ],
+    [
+     15
+    ],
+    [
+     8,
+     5
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     8,
+     5
+    ],
+    [
+     15
+    ],
+    [
+     2,
+     9
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     4
+    ],
+    [
+     0
+    ]
+   ],
+   "anecdote": "Regarde les oreilles de la poule : lobes blancs, œufs souvent blancs ; lobes rouges, œufs souvent bruns."
+  },
+  {
+   "type": "grille",
+   "label": "M01",
+   "defi": "Cache le chrono avec ton doigt. Devine ton temps à la fin."
+  },
+  {
+   "type": "grille",
+   "label": "M02",
+   "defi": "Pose dix chiffres d'affilée sans une seule erreur."
+  },
+  {
+   "type": "grille",
+   "label": "M03",
+   "defi": "Trouve cinq chiffres sans faire un seul bruit. Le lapin est là."
+  },
+  {
+   "type": "grille",
+   "label": "M04",
+   "defi": "Ça coince depuis 3 minutes ? Change de pièce, puis reprends."
+  },
+  {
+   "type": "grille",
+   "label": "M05",
+   "defi": "Commence par le bloc du milieu et finis par les coins."
+  },
+  {
+   "type": "grille",
+   "label": "M06",
+   "defi": "Debout jusqu'à la dernière case. Les murs sont autorisés."
+  },
+  {
+   "type": "grille",
+   "label": "M07",
+   "defi": "Un œuf dur, une grille. Le premier fini attend l'autre."
+  },
+  {
+   "type": "grille",
+   "label": "M08",
+   "defi": "Compte tes « ah mais oui ! ». Record à battre : cinq."
+  },
+  {
+   "type": "grille",
+   "label": "M09",
+   "defi": "Prête la grille à un enfant pour une case. Assume le résultat."
+  },
+  {
+   "type": "grille",
+   "label": "M10",
+   "defi": "Bats ton temps de la grille 22. Elle s'en souvient."
+  },
+  {
+   "type": "grille",
+   "label": "FIN",
+   "defi": "Passe le téléphone à ton voisin toutes les cinq cases."
+  }
+ ],
+ "fete-musique-edition-2026": [
+  {
+   "type": "grille",
+   "label": "E01",
+   "defi": "Un seul morceau en boucle jusqu'à la fin. Choisis bien."
+  },
+  {
+   "type": "grille",
+   "label": "E02",
+   "defi": "Sans jamais toucher au bouton Effacer."
+  },
+  {
+   "type": "grille",
+   "label": "E03",
+   "defi": "Solo de guitare imaginaire à chaque bloc fini. Avec la grimace."
+  },
+  {
+   "type": "grille",
+   "label": "E04",
+   "defi": "Une erreur, un squat. Ou une minute de honte, au choix."
+  },
+  {
+   "type": "grille",
+   "label": "E05",
+   "defi": "Finis avec moins de deux erreurs. Trois, et tu dois un café."
+  },
+  {
+   "type": "grille",
+   "label": "E06",
+   "defi": "Place tous les 5 avant le reste."
+  },
+  {
+   "type": "grille",
+   "label": "E07",
+   "defi": "Chante chaque chiffre que tu places. L'air est libre."
+  },
+  {
+   "type": "grille",
+   "label": "E08",
+   "defi": "Mode avion jusqu'au dernier chiffre."
+  },
+  {
+   "type": "grille",
+   "label": "E09",
+   "defi": "Lance la chanson que tu caches à tout le monde. À fond."
+  },
+  {
+   "type": "grille",
+   "label": "E10",
+   "defi": "Duel : quelqu'un ouvre la même grille à côté de toi. Top."
+  },
+  {
+   "type": "quiz",
+   "id": "quiz-1",
+   "titre": "Info ou mytho ?",
+   "couleurs": {
+    "--papier": "#F0F7FF",
+    "--encre": "#143A94",
+    "--vif": "#B4DCFF",
+    "--sur-vif": "#143A94",
+    "--pop": "#FFB199",
+    "--kaz": "#FF9468"
+   },
+   "kaz": "<svg class=\"kaz \" viewBox=\"0 0 120 142\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><g stroke=\"var(--sur-vif)\"><path d=\"M24 84Q8 82 10 66M96 84Q112 82 110 66\"/><path d=\"M46 116v18h-9M74 116v18h9\"/></g><rect x=\"24\" y=\"44\" width=\"72\" height=\"72\" rx=\"17\" fill=\"var(--kaz)\"/><circle cx=\"47\" cy=\"76\" r=\"8\"/><circle cx=\"73\" cy=\"76\" r=\"8\"/><circle cx=\"47\" cy=\"76\" r=\"3\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"73\" cy=\"76\" r=\"3\" fill=\"currentColor\" stroke=\"none\"/><ellipse cx=\"60\" cy=\"98\" rx=\"6\" ry=\"8\" fill=\"currentColor\"/><g stroke=\"var(--sur-vif)\" fill=\"var(--papier)\"><path d=\"M22 72Q18 26 60 26T98 72\" fill=\"none\" stroke-width=\"7\"/><rect x=\"12\" y=\"62\" width=\"15\" height=\"28\" rx=\"7\"/><rect x=\"93\" y=\"62\" width=\"15\" height=\"28\" rx=\"7\"/></g></svg>",
+   "questions": [
+    {
+     "affirmation": "La Fête de la musique est née en France.",
+     "vrai": true,
+     "reponse": "Première édition le 21 juin 1982. Elle se joue aujourd'hui dans 120 pays."
+    },
+    {
+     "affirmation": "Écouter Mozart rend plus intelligent.",
+     "vrai": false,
+     "reponse": "L'étude de 1993 mesurait un petit coup de pouce de 10 à 15 minutes, sur un seul type d'exercice."
+    },
+    {
+     "affirmation": "Un concert commencé en Allemagne doit durer jusqu'en 2640.",
+     "vrai": true,
+     "reponse": "À Halberstadt, un orgue joue une pièce de John Cage pendant 639 ans. On vient de loin écouter un changement d'accord."
+    },
+    {
+     "affirmation": "La sonde Voyager emporte une chanson des Beatles.",
+     "vrai": false,
+     "reponse": "Le seul rock du disque envoyé vers les étoiles est « Johnny B. Goode », de Chuck Berry."
+    },
+    {
+     "affirmation": "Une étude a trouvé que des vaches donnaient plus de lait avec de la musique lente.",
+     "vrai": true,
+     "reponse": "Environ 3 % de plus, en Angleterre, en 2001. Personne n'a encore confirmé le résultat."
+    },
+    {
+     "affirmation": "La plus vieille flûte connue a environ 5 000 ans.",
+     "vrai": false,
+     "reponse": "Au moins 35 000 ans. Elle est taillée dans un os de vautour et vient d'une grotte allemande."
+    }
+   ]
+  },
+  {
+   "type": "familles",
+   "id": "familles-2",
+   "titre": "Quatre familles",
+   "couleurs": {
+    "--papier": "#F0F7FF",
+    "--encre": "#143A94",
+    "--vif": "#B4DCFF",
+    "--sur-vif": "#143A94",
+    "--pop": "#FFB199",
+    "--kaz": "#FF9468"
+   },
+   "kaz": "<svg class=\"kaz \" viewBox=\"0 0 120 142\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><g stroke=\"var(--sur-vif)\"><path d=\"M24 88Q10 92 8 104M96 82Q110 74 112 58\"/><path d=\"M46 116v18h-9M74 116v18h9\"/></g><rect x=\"24\" y=\"44\" width=\"72\" height=\"72\" rx=\"17\" fill=\"var(--kaz)\"/><circle cx=\"47\" cy=\"76\" r=\"4\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"73\" cy=\"76\" r=\"4\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M48 90q12 12 24 0\"/><g stroke=\"var(--sur-vif)\" fill=\"var(--papier)\"><path d=\"M22 72Q18 26 60 26T98 72\" fill=\"none\" stroke-width=\"7\"/><rect x=\"12\" y=\"62\" width=\"15\" height=\"28\" rx=\"7\"/><rect x=\"93\" y=\"62\" width=\"15\" height=\"28\" rx=\"7\"/></g></svg>",
+   "mots": [
+    "Harpe",
+    "Angèle",
+    "Raquette",
+    "Guitare",
+    "Mi",
+    "Rihanna",
+    "Do",
+    "Stromae",
+    "Si",
+    "Adele",
+    "Sol",
+    "Pont",
+    "Ring",
+    "Refrain",
+    "Intro",
+    "Couplet"
+   ],
+   "familles": [
+    {
+     "nom": "Notes",
+     "mots": [
+      "Do",
+      "Mi",
+      "Sol",
+      "Si"
+     ]
+    },
+    {
+     "nom": "Un seul nom suffit",
+     "mots": [
+      "Stromae",
+      "Angèle",
+      "Adele",
+      "Rihanna"
+     ]
+    },
+    {
+     "nom": "Morceaux d'une chanson",
+     "mots": [
+      "Couplet",
+      "Refrain",
+      "Pont",
+      "Intro"
+     ]
+    },
+    {
+     "nom": "Ont des cordes",
+     "mots": [
+      "Guitare",
+      "Harpe",
+      "Raquette",
+      "Ring"
+     ]
+    }
+   ],
+   "anecdote": "Jusqu'à un procès réglé en 2016, « Happy Birthday » rapportait jusqu'à deux millions de dollars de droits par an. La mélodie, elle, date de 1893."
+  },
+  {
+   "type": "bingo",
+   "id": "bingo-3",
+   "titre": "Bingo du concert",
+   "couleurs": {
+    "--papier": "#F0F7FF",
+    "--encre": "#143A94",
+    "--vif": "#B4DCFF",
+    "--sur-vif": "#143A94",
+    "--pop": "#FFB199",
+    "--kaz": "#FF9468"
+   },
+   "kaz": "<svg class=\"kaz \" viewBox=\"0 0 120 142\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><g stroke=\"var(--sur-vif)\"><path d=\"M24 82Q10 72 8 56M96 82Q110 72 112 56\"/><path d=\"M46 116v18h-9M74 116v18h9\"/></g><rect x=\"24\" y=\"44\" width=\"72\" height=\"72\" rx=\"17\" fill=\"var(--kaz)\"/><path d=\"M41 78q6-9 12 0M67 78q6-9 12 0\"/><path d=\"M47 88h26q-2 15-13 15T47 88Z\" fill=\"currentColor\"/><g stroke=\"var(--sur-vif)\" fill=\"var(--papier)\"><path d=\"M22 72Q18 26 60 26T98 72\" fill=\"none\" stroke-width=\"7\"/><rect x=\"12\" y=\"62\" width=\"15\" height=\"28\" rx=\"7\"/><rect x=\"93\" y=\"62\" width=\"15\" height=\"28\" rx=\"7\"/></g></svg>",
+   "cases": [
+    "Quelqu'un filme tout le concert",
+    "« Vous êtes chauds ? »",
+    "Une reprise de Wonderwall",
+    "Perdre ses potes au premier morceau",
+    "Boisson renversée sur tes chaussures",
+    "Quelqu'un de très grand juste devant",
+    "Chanter faux, mais fort",
+    "Un inconnu devient ton meilleur ami",
+    "Queue interminable aux toilettes",
+    "« Une dernière ! » (il y en a eu quatre)",
+    "Le batteur lance sa baguette",
+    "Slam raté",
+    "Voisin à la fenêtre, pas content",
+    "Plus de réseau pour se retrouver",
+    "Voix cassée le lendemain",
+    "Dernier métro raté"
+   ]
+  },
+  {
+   "type": "grille",
+   "label": "S01",
+   "defi": "Un album entier. Finis avant le dernier morceau."
+  },
+  {
+   "type": "grille",
+   "label": "S02",
+   "defi": "Une chanson, un bloc. Elle se termine ? Tu changes de bloc."
+  },
+  {
+   "type": "grille",
+   "label": "S03",
+   "defi": "Laisse quelqu'un choisir la musique. Interdit de soupirer."
+  },
+  {
+   "type": "grille",
+   "label": "S04",
+   "defi": "Annonce chaque chiffre à voix haute, comme au loto."
+  },
+  {
+   "type": "grille",
+   "label": "S05",
+   "defi": "Remplace un mot de refrain par « sudoku ». Garde-le en tête jusqu'à la fin."
+  },
+  {
+   "type": "grille",
+   "label": "S06",
+   "defi": "Commente ta grille en direct, comme une finale de Coupe du monde."
+  },
+  {
+   "type": "grille",
+   "label": "S07",
+   "defi": "Bouge la tête en rythme. Tu t'arrêtes, tu repasses au bloc d'avant."
+  },
+  {
+   "type": "grille",
+   "label": "S08",
+   "defi": "Les dix dernières cases en moins d'une minute. Top."
+  },
+  {
+   "type": "grille",
+   "label": "S09",
+   "defi": "Dans le silence complet. Le plus dur de tous."
+  },
+  {
+   "type": "grille",
+   "label": "S10",
+   "defi": "Un seul bloc à la fois, dans l'ordre. Tricher, c'est sauter un bloc.",
+   "etoile": 50
+  },
+  {
+   "type": "tirage",
+   "id": "tirage-5",
+   "titre": "Quel instrument es-tu ?",
+   "couleurs": {
+    "--papier": "#F0F7FF",
+    "--encre": "#143A94",
+    "--vif": "#B4DCFF",
+    "--sur-vif": "#143A94",
+    "--pop": "#FFB199",
+    "--kaz": "#FF9468"
+   },
+   "kaz": "<svg class=\"kaz \" viewBox=\"0 0 120 142\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><g stroke=\"var(--sur-vif)\"><path d=\"M24 86Q6 90 14 102L25 98M96 86Q114 90 106 102L95 98\"/><path d=\"M46 116v18h-9M74 116v18h9\"/></g><rect x=\"24\" y=\"44\" width=\"72\" height=\"72\" rx=\"17\" fill=\"var(--kaz)\"/><circle cx=\"47\" cy=\"78\" r=\"4\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"73\" cy=\"78\" r=\"4\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M40 68l13 4M80 66l-13 3M50 94q12 5 22-6\"/><g stroke=\"var(--sur-vif)\" fill=\"var(--papier)\"><path d=\"M22 72Q18 26 60 26T98 72\" fill=\"none\" stroke-width=\"7\"/><rect x=\"12\" y=\"62\" width=\"15\" height=\"28\" rx=\"7\"/><rect x=\"93\" y=\"62\" width=\"15\" height=\"28\" rx=\"7\"/></g></svg>",
+   "textes": [
+    "La batterie : tu tapes sur tout ce qui passe, tables comprises. Tes voisins te connaissent.",
+    "La guitare : trois accords et tu te sens invincible. Tu as raison.",
+    "Le piano : tu veux tout gérer des deux mains. Respire entre les morceaux.",
+    "La basse : personne ne te remarque. Sans toi, tout s'écroule.",
+    "La trompette : le volume est ta première langue. La nuance viendra.",
+    "Le violon : sensible, précis, un peu dramatique. Magnifique, donc.",
+    "La flûte : légère, aérienne, avec un vieux souvenir du collège.",
+    "Le saxo : tu arrives en retard et l'ambiance monte quand même.",
+    "Le triangle : une seule note en deux heures. La bonne. Légende."
+   ],
+   "grille": "S10",
+   "etoile": 50
+  },
+  {
+   "type": "enquete",
+   "id": "enquete-6",
+   "titre": "Qui a coupé le son ?",
+   "couleurs": {
+    "--papier": "#F0F7FF",
+    "--encre": "#143A94",
+    "--vif": "#B4DCFF",
+    "--sur-vif": "#143A94",
+    "--pop": "#FFB199",
+    "--kaz": "#FF9468"
+   },
+   "kaz": "<svg class=\"kaz \" viewBox=\"0 0 120 142\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><g stroke=\"var(--sur-vif)\"><path d=\"M24 86Q6 90 14 102L25 98M96 86Q114 90 106 102L95 98\"/><path d=\"M46 116v18h-9M74 116v18h9\"/></g><rect x=\"24\" y=\"44\" width=\"72\" height=\"72\" rx=\"17\" fill=\"var(--kaz)\"/><circle cx=\"47\" cy=\"78\" r=\"4\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"73\" cy=\"78\" r=\"4\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M40 68l13 4M80 66l-13 3M50 94q12 5 22-6\"/><g stroke=\"var(--sur-vif)\" fill=\"var(--papier)\"><path d=\"M22 72Q18 26 60 26T98 72\" fill=\"none\" stroke-width=\"7\"/><rect x=\"12\" y=\"62\" width=\"15\" height=\"28\" rx=\"7\"/><rect x=\"93\" y=\"62\" width=\"15\" height=\"28\" rx=\"7\"/></g></svg>",
+   "pitch": "En plein refrain, plus rien. Quelqu'un a débranché la sono. La foule réclame un nom.",
+   "suspects": [
+    "Momo",
+    "Nour",
+    "Enzo",
+    "Colette"
+   ],
+   "objets": [
+    "baguettes",
+    "casque",
+    "clés",
+    "tisane"
+   ],
+   "lieux": [
+    "bar",
+    "régie",
+    "scène",
+    "trottoir"
+   ],
+   "indices": [
+    "Colette, la voisine, avait confisqué les baguettes.",
+    "Le casque traînait au bar.",
+    "Enzo n'a pas quitté la scène une seconde.",
+    "Les baguettes ne sont jamais entrées en régie.",
+    "Aucune boisson sur scène, donc pas de tisane.",
+    "Momo, le DJ, ne boit que du café. La tisane, jamais."
+   ],
+   "preuve": "Il y a une flaque de tisane autour de la prise.",
+   "coupable": "Nour",
+   "solution": [
+    {
+     "suspect": "Momo",
+     "objet": "casque",
+     "lieu": "bar"
+    },
+    {
+     "suspect": "Nour",
+     "objet": "tisane",
+     "lieu": "régie"
+    },
+    {
+     "suspect": "Enzo",
+     "objet": "clés",
+     "lieu": "scène"
+    },
+    {
+     "suspect": "Colette",
+     "objet": "baguettes",
+     "lieu": "trottoir"
+    }
+   ],
+   "anecdote": "En 1982, une enquête compte cinq millions de Français qui jouent d'un instrument. Le ministère de la Culture leur propose de sortir dans la rue : la Fête de la musique est lancée."
+  },
+  {
+   "type": "dessin",
+   "id": "dessin-7",
+   "titre": "Le dessin caché",
+   "couleurs": {
+    "--papier": "#F0F7FF",
+    "--encre": "#143A94",
+    "--vif": "#B4DCFF",
+    "--sur-vif": "#143A94",
+    "--pop": "#FFB199",
+    "--kaz": "#FF9468"
+   },
+   "kaz": "<svg class=\"kaz \" viewBox=\"0 0 120 142\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><g stroke=\"var(--sur-vif)\"><path d=\"M24 88Q10 92 8 104M96 82Q110 74 112 58\"/><path d=\"M46 116v18h-9M74 116v18h9\"/></g><rect x=\"24\" y=\"44\" width=\"72\" height=\"72\" rx=\"17\" fill=\"var(--kaz)\"/><circle cx=\"47\" cy=\"76\" r=\"4\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"73\" cy=\"76\" r=\"4\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M48 90q12 12 24 0\"/><g stroke=\"var(--sur-vif)\" fill=\"var(--papier)\"><path d=\"M22 72Q18 26 60 26T98 72\" fill=\"none\" stroke-width=\"7\"/><rect x=\"12\" y=\"62\" width=\"15\" height=\"28\" rx=\"7\"/><rect x=\"93\" y=\"62\" width=\"15\" height=\"28\" rx=\"7\"/></g></svg>",
+   "indice": "Il te met la musique dans la tête et laisse les voisins tranquilles.",
+   "nom": "un casque audio",
+   "dessin": [
+    "000011111110000",
+    "001111111111100",
+    "011110000011110",
+    "011000000000110",
+    "111000000000111",
+    "110000000000011",
+    "110000000000011",
+    "111100000001111",
+    "111110000011111",
+    "111110000011111",
+    "111110000011111",
+    "111110000011111",
+    "111110000011111",
+    "111100000001111",
+    "011000000000110"
+   ],
+   "lignes": [
+    [
+     7
+    ],
+    [
+     11
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "colonnes": [
+    [
+     10
+    ],
+    [
+     13
+    ],
+    [
+     4,
+     8
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     2
+    ],
+    [
+     2
+    ],
+    [
+     2
+    ],
+    [
+     2
+    ],
+    [
+     2
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     4,
+     8
+    ],
+    [
+     13
+    ],
+    [
+     10
+    ]
+   ],
+   "anecdote": "Un air te trotte dans la tête ? Mâche un chewing-gum. Selon une étude de l'université de Reading, l'air revient moins souvent."
+  },
+  {
+   "type": "grille",
+   "label": "M01",
+   "defi": "Au pouce, téléphone dans une main, boisson dans l'autre."
+  },
+  {
+   "type": "grille",
+   "label": "M02",
+   "defi": "Cache le chrono avec ton doigt. Devine ton temps à la fin."
+  },
+  {
+   "type": "grille",
+   "label": "M03",
+   "defi": "Joue du piano sur la table à chaque ligne finie."
+  },
+  {
+   "type": "grille",
+   "label": "M04",
+   "defi": "Ça coince depuis 3 minutes ? Change de pièce, puis reprends."
+  },
+  {
+   "type": "grille",
+   "label": "M05",
+   "defi": "Pose dix chiffres d'affilée sans une seule erreur."
+  },
+  {
+   "type": "grille",
+   "label": "M06",
+   "defi": "Commence par le bloc du milieu et finis par les coins."
+  },
+  {
+   "type": "grille",
+   "label": "M07",
+   "defi": "Mets la chanson de tes 12 ans. Tu connais encore les paroles ?"
+  },
+  {
+   "type": "grille",
+   "label": "M08",
+   "defi": "Compte tes « ah mais oui ! ». Record à battre : cinq."
+  },
+  {
+   "type": "grille",
+   "label": "M09",
+   "defi": "Salue ton public à la fin. Même s'il n'y a que le frigo."
+  },
+  {
+   "type": "grille",
+   "label": "M10",
+   "defi": "Bats ton temps de la grille 22. Elle s'en souvient."
+  },
+  {
+   "type": "grille",
+   "label": "FIN",
+   "defi": "Boss final. Finie ? Joue ton morceau de victoire, fenêtre ouverte."
+  }
+ ],
+ "multi-theme-tour-annee-edition-2026": [
+  {
+   "type": "grille",
+   "label": "T1-E01",
+   "defi": "Sans jamais toucher au bouton Effacer."
+  },
+  {
+   "type": "grille",
+   "label": "T1-E02",
+   "defi": "Finis avec moins de deux erreurs. Trois, et tu dois un café."
+  },
+  {
+   "type": "grille",
+   "label": "T1-S01",
+   "defi": "Fais-la dans un transport. Un ascenseur, ça compte."
+  },
+  {
+   "type": "grille",
+   "label": "T1-S02",
+   "defi": "Une erreur, un squat. Ou une minute de honte, au choix."
+  },
+  {
+   "type": "grille",
+   "label": "T1-M01",
+   "defi": "Prends une bonne résolution. Tiens-la jusqu'à la fin de la grille."
+  },
+  {
+   "type": "grille",
+   "label": "T1-M02",
+   "defi": "Place tous les 5 avant le reste."
+  },
+  {
+   "type": "bingo",
+   "id": "bingo-1",
+   "titre": "Bingo du téléfilm",
+   "couleurs": {
+    "--papier": "#F9EEF6",
+    "--encre": "#A01211",
+    "--vif": "#FFBBEF",
+    "--sur-vif": "#9B1417",
+    "--pop": "#D9F24B",
+    "--kaz": "#5FD07F"
+   },
+   "kaz": "<svg class=\"kaz \" viewBox=\"0 0 120 142\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><g stroke=\"var(--sur-vif)\"><path d=\"M24 82Q10 72 8 56M96 82Q110 72 112 56\"/><path d=\"M46 116v18h-9M74 116v18h9\"/></g><rect x=\"24\" y=\"44\" width=\"72\" height=\"72\" rx=\"17\" fill=\"var(--kaz)\"/><path d=\"M41 78q6-9 12 0M67 78q6-9 12 0\"/><path d=\"M47 88h26q-2 15-13 15T47 88Z\" fill=\"currentColor\"/><g stroke=\"var(--sur-vif)\" fill=\"var(--papier)\"><path d=\"M32 40Q40 8 74 12 94 16 98 36L88 30Q88 36 88 40Z\"/><rect x=\"27\" y=\"36\" width=\"66\" height=\"13\" rx=\"6.5\" fill=\"var(--papier)\"/><circle cx=\"99\" cy=\"38\" r=\"7\" fill=\"var(--papier)\"/></g></svg>",
+   "cases": [
+    "Elle travaille trop, en ville",
+    "Il a une ferme et une chemise à carreaux",
+    "Une boulangerie à sauver avant le 24",
+    "Ils se rentrent dedans, café renversé",
+    "Un prince d'un pays inventé",
+    "La neige tombe pile au bon moment",
+    "Un enfant plus sage que les adultes",
+    "L'ex débarque sans prévenir",
+    "Bataille de boules de neige",
+    "Un vieux monsieur à barbe qui sait tout",
+    "Presque un bisou, interrompu",
+    "Concours de biscuits",
+    "Le sapin le plus grand du village",
+    "Un malentendu réglable en une phrase",
+    "Elle quitte son boulot par téléphone",
+    "Bisou final, fausse neige"
+   ],
+   "consigne": "Lance un téléfilm de Noël, n'importe lequel. Coche ce que tu vois. Quatre cases alignées : tu cries bingo."
+  },
+  {
+   "type": "familles",
+   "id": "familles-2",
+   "titre": "Quatre familles",
+   "couleurs": {
+    "--papier": "#F9EEF6",
+    "--encre": "#A01211",
+    "--vif": "#FFBBEF",
+    "--sur-vif": "#9B1417",
+    "--pop": "#D9F24B",
+    "--kaz": "#5FD07F"
+   },
+   "kaz": "<svg class=\"kaz \" viewBox=\"0 0 120 142\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><g stroke=\"var(--sur-vif)\"><path d=\"M24 88Q10 92 8 104M96 82Q110 74 112 58\"/><path d=\"M46 116v18h-9M74 116v18h9\"/></g><rect x=\"24\" y=\"44\" width=\"72\" height=\"72\" rx=\"17\" fill=\"var(--kaz)\"/><circle cx=\"47\" cy=\"76\" r=\"4\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"73\" cy=\"76\" r=\"4\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M48 90q12 12 24 0\"/><g stroke=\"var(--sur-vif)\" fill=\"var(--papier)\"><path d=\"M32 40Q40 8 74 12 94 16 98 36L88 30Q88 36 88 40Z\"/><rect x=\"27\" y=\"36\" width=\"66\" height=\"13\" rx=\"6.5\" fill=\"var(--papier)\"/><circle cx=\"99\" cy=\"38\" r=\"7\" fill=\"var(--papier)\"/></g></svg>",
+   "mots": [
+    "Peint",
+    "Muscade",
+    "Anis",
+    "Cannelle",
+    "Mâché",
+    "Fouettard",
+    "Luge",
+    "Ski",
+    "Noël",
+    "Cadeau",
+    "Castor",
+    "Curling",
+    "Patinage",
+    "Fouras",
+    "Gingembre",
+    "Bulle"
+   ],
+   "familles": [
+    {
+     "nom": "Sports d'hiver",
+     "mots": [
+      "Luge",
+      "Ski",
+      "Patinage",
+      "Curling"
+     ]
+    },
+    {
+     "nom": "Épices",
+     "mots": [
+      "Cannelle",
+      "Gingembre",
+      "Muscade",
+      "Anis"
+     ]
+    },
+    {
+     "nom": "Père ____",
+     "mots": [
+      "Noël",
+      "Castor",
+      "Fouras",
+      "Fouettard"
+     ]
+    },
+    {
+     "nom": "Papier ____",
+     "mots": [
+      "Cadeau",
+      "Peint",
+      "Mâché",
+      "Bulle"
+     ]
+    }
+   ],
+   "anecdote": "L'île Christmas, dans l'océan Indien, doit son nom au calendrier : le capitaine William Mynors passe devant le 25 décembre 1643. Il n'a même pas pu y débarquer."
+  },
+  {
+   "type": "grille",
+   "label": "T2-E01",
+   "defi": "Finie ? Envoie « bonne année » à quelqu'un. Peu importe la date."
+  },
+  {
+   "type": "grille",
+   "label": "T2-E02",
+   "defi": "Mode avion jusqu'au dernier chiffre."
+  },
+  {
+   "type": "grille",
+   "label": "T2-S01",
+   "defi": "Place le chiffre de ton mois de naissance avant tous les autres."
+  },
+  {
+   "type": "grille",
+   "label": "T2-S02",
+   "defi": "Duel : quelqu'un ouvre la même grille à côté de toi. Top."
+  },
+  {
+   "type": "grille",
+   "label": "T2-M01",
+   "defi": "Trouve un jour férié par bloc terminé. Pont accepté."
+  },
+  {
+   "type": "grille",
+   "label": "T2-M02",
+   "defi": "Une chanson, un bloc. Elle se termine ? Tu changes de bloc.",
+   "etoile": 0
+  },
+  {
+   "type": "tirage",
+   "id": "tirage-4",
+   "titre": "Ton rôle dans le film",
+   "couleurs": {
+    "--papier": "#FFF4EA",
+    "--encre": "#9A3304",
+    "--vif": "#FEC48C",
+    "--sur-vif": "#8A2C02",
+    "--pop": "#E0CCFF",
+    "--kaz": "#B58CFF"
+   },
+   "kaz": "<svg class=\"kaz \" viewBox=\"0 0 120 142\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><g stroke=\"var(--sur-vif)\"><path d=\"M24 86Q6 90 14 102L25 98M96 86Q114 90 106 102L95 98\"/><path d=\"M46 116v18h-9M74 116v18h9\"/></g><rect x=\"24\" y=\"44\" width=\"72\" height=\"72\" rx=\"17\" fill=\"var(--kaz)\"/><circle cx=\"47\" cy=\"78\" r=\"4\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"73\" cy=\"78\" r=\"4\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M40 68l13 4M80 66l-13 3M50 94q12 5 22-6\"/><g stroke=\"var(--sur-vif)\" fill=\"var(--papier)\"><path d=\"M36 42Q50 26 56 4 62 14 74 14L68 20Q74 34 84 42Z\"/><ellipse cx=\"60\" cy=\"43\" rx=\"46\" ry=\"6.5\"/></g></svg>",
+   "textes": [
+    "Le premier parti : « Je reviens tout de suite. » Non.",
+    "Le sceptique : c'est sûrement le vent. Le vent a un couteau.",
+    "La survivante : tu avais lu le scénario. Respect.",
+    "Le chien : tu avais tout compris dès la première minute. Personne n'écoute.",
+    "Le twist : c'était toi depuis le début. Quelle surprise, même pour toi.",
+    "Le voisin louche : innocent, mais arrête de sourire comme ça.",
+    "La voiture : tu démarres toujours. Sauf ce soir.",
+    "Le bruit à la cave : tu ne fais rien de mal. Tu existes fort.",
+    "Le générique : tu arrives quand tout est fini, sur une très bonne chanson."
+   ],
+   "grille": "T2-M02",
+   "etoile": 0
+  },
+  {
+   "type": "enquete",
+   "id": "enquete-5",
+   "titre": "Qui a hurlé à 3 h ?",
+   "couleurs": {
+    "--papier": "#FFF4EA",
+    "--encre": "#9A3304",
+    "--vif": "#FEC48C",
+    "--sur-vif": "#8A2C02",
+    "--pop": "#E0CCFF",
+    "--kaz": "#B58CFF"
+   },
+   "kaz": "<svg class=\"kaz \" viewBox=\"0 0 120 142\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><g stroke=\"var(--sur-vif)\"><path d=\"M24 86Q6 90 14 102L25 98M96 86Q114 90 106 102L95 98\"/><path d=\"M46 116v18h-9M74 116v18h9\"/></g><rect x=\"24\" y=\"44\" width=\"72\" height=\"72\" rx=\"17\" fill=\"var(--kaz)\"/><circle cx=\"47\" cy=\"78\" r=\"4\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"73\" cy=\"78\" r=\"4\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M40 68l13 4M80 66l-13 3M50 94q12 5 22-6\"/><g stroke=\"var(--sur-vif)\" fill=\"var(--papier)\"><path d=\"M36 42Q50 26 56 4 62 14 74 14L68 20Q74 34 84 42Z\"/><ellipse cx=\"60\" cy=\"43\" rx=\"46\" ry=\"6.5\"/></g></svg>",
+   "pitch": "Week-end entre potes, maison isolée. Un hurlement réveille tout le monde. Quatre personnes jurent qu'elles dormaient.",
+   "suspects": [
+    "Basile",
+    "Fanny",
+    "Idriss",
+    "Lou"
+   ],
+   "objets": [
+    "chips",
+    "couverture",
+    "guitare",
+    "masque"
+   ],
+   "lieux": [
+    "couloir",
+    "escalier",
+    "salon",
+    "terrasse"
+   ],
+   "indices": [
+    "Il y a des miettes de chips dans tout le salon.",
+    "Idriss ronflait sur la terrasse.",
+    "Quelqu'un jouait de la guitare dans le couloir.",
+    "Le masque n'est jamais sorti sur la terrasse.",
+    "Fanny ne sait pas tenir une guitare.",
+    "Fanny n'a pas mis un pied au salon.",
+    "Lou ne supporte pas le bruit des chips."
+   ],
+   "preuve": "Quelqu'un a croisé un miroir avec un masque sur le nez.",
+   "coupable": "Fanny",
+   "solution": [
+    {
+     "suspect": "Basile",
+     "objet": "chips",
+     "lieu": "salon"
+    },
+    {
+     "suspect": "Fanny",
+     "objet": "masque",
+     "lieu": "escalier"
+    },
+    {
+     "suspect": "Idriss",
+     "objet": "couverture",
+     "lieu": "terrasse"
+    },
+    {
+     "suspect": "Lou",
+     "objet": "guitare",
+     "lieu": "couloir"
+    }
+   ],
+   "anecdote": "Halloween 1919, à Anoka, dans le Minnesota : au matin, des vaches se promènent dans la rue principale. L'année suivante, la ville organise un défilé pour occuper les farceurs."
+  },
+  {
+   "type": "grille",
+   "label": "T3-E01",
+   "defi": "Fais-la avec un vêtement de la mauvaise saison."
+  },
+  {
+   "type": "grille",
+   "label": "T3-E02",
+   "defi": "Annonce chaque chiffre à voix haute, comme au loto."
+  },
+  {
+   "type": "grille",
+   "label": "T3-S01",
+   "defi": "Dis merci dans une nouvelle langue à chaque bloc fini."
+  },
+  {
+   "type": "grille",
+   "label": "T3-S02",
+   "defi": "Commente ta grille en direct, comme une finale de Coupe du monde."
+  },
+  {
+   "type": "grille",
+   "label": "T3-M01",
+   "defi": "Raconte ton meilleur souvenir de l'année en neuf mots."
+  },
+  {
+   "type": "grille",
+   "label": "T3-M02",
+   "defi": "Les dix dernières cases en moins d'une minute. Top."
+  },
+  {
+   "type": "bingo",
+   "id": "bingo-7",
+   "titre": "Bingo de la romcom",
+   "couleurs": {
+    "--papier": "#FFF1F6",
+    "--encre": "#B01035",
+    "--vif": "#C4123A",
+    "--sur-vif": "#FFDDF0",
+    "--pop": "#FFE27A",
+    "--kaz": "#FF9CCB"
+   },
+   "kaz": "<svg class=\"kaz \" viewBox=\"0 0 120 142\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><g stroke=\"var(--sur-vif)\"><path d=\"M24 82Q10 72 8 56M96 82Q110 72 112 56\"/><path d=\"M46 116v18h-9M74 116v18h9\"/></g><rect x=\"24\" y=\"44\" width=\"72\" height=\"72\" rx=\"17\" fill=\"var(--kaz)\"/><path d=\"M41 78q6-9 12 0M67 78q6-9 12 0\"/><path d=\"M47 88h26q-2 15-13 15T47 88Z\" fill=\"currentColor\"/><g stroke=\"var(--sur-vif)\" fill=\"var(--papier)\"><path d=\"M44 42Q42 26 40 20M76 42Q78 26 80 20\"/><path d=\"M40 22C28 14 24 6 31 3 36 1 40 6 40 9 41 5 45 1 49 4 55 8 50 16 40 22Z\"/><path d=\"M80 22C68 14 64 6 71 3 76 1 80 6 80 9 81 5 85 1 89 4 95 8 90 16 80 22Z\"/></g></svg>",
+   "cases": [
+    "Ils se détestent au début",
+    "La meilleure amie drôle et célibataire",
+    "Course à l'aéroport",
+    "Pluie, évidemment",
+    "Un appartement beaucoup trop grand",
+    "« Tu ne comprends pas ! »",
+    "Essayage de tenues en musique",
+    "Un pari stupide",
+    "Il court alors qu'il a un téléphone",
+    "Un mariage interrompu",
+    "Lunettes retirées, transformation totale",
+    "Discours devant des inconnus",
+    "Les inconnus applaudissent",
+    "Glace mangée au pot",
+    "Un mensonge qui dure une heure",
+    "« Six mois plus tard »"
+   ],
+   "consigne": "Lance une comédie romantique, seul ou à deux. Coche ce que tu vois. Quatre cases alignées : tu cries bingo."
+  },
+  {
+   "type": "familles",
+   "id": "familles-8",
+   "titre": "Quatre familles",
+   "couleurs": {
+    "--papier": "#FFF1F6",
+    "--encre": "#B01035",
+    "--vif": "#C4123A",
+    "--sur-vif": "#FFDDF0",
+    "--pop": "#FFE27A",
+    "--kaz": "#FF9CCB"
+   },
+   "kaz": "<svg class=\"kaz \" viewBox=\"0 0 120 142\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><g stroke=\"var(--sur-vif)\"><path d=\"M24 88Q10 92 8 104M96 82Q110 74 112 58\"/><path d=\"M46 116v18h-9M74 116v18h9\"/></g><rect x=\"24\" y=\"44\" width=\"72\" height=\"72\" rx=\"17\" fill=\"var(--kaz)\"/><circle cx=\"47\" cy=\"76\" r=\"4\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"73\" cy=\"76\" r=\"4\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M48 90q12 12 24 0\"/><g stroke=\"var(--sur-vif)\" fill=\"var(--papier)\"><path d=\"M44 42Q42 26 40 20M76 42Q78 26 80 20\"/><path d=\"M40 22C28 14 24 6 31 3 36 1 40 6 40 9 41 5 45 1 49 4 55 8 50 16 40 22Z\"/><path d=\"M80 22C68 14 64 6 71 3 76 1 80 6 80 9 81 5 85 1 89 4 95 8 90 16 80 22Z\"/></g></svg>",
+   "mots": [
+    "Puce",
+    "Grease",
+    "Vœux",
+    "Impôts",
+    "Alliances",
+    "Naissance",
+    "Flamme",
+    "Canard",
+    "Love Actually",
+    "Ghost",
+    "Titanic",
+    "Guerre",
+    "Regards",
+    "Numéros",
+    "Trésor",
+    "Chou"
+   ],
+   "familles": [
+    {
+     "nom": "Ça se déclare",
+     "mots": [
+      "Flamme",
+      "Impôts",
+      "Naissance",
+      "Guerre"
+     ]
+    },
+    {
+     "nom": "Ça s'échange",
+     "mots": [
+      "Numéros",
+      "Regards",
+      "Alliances",
+      "Vœux"
+     ]
+    },
+    {
+     "nom": "Films d'amour",
+     "mots": [
+      "Titanic",
+      "Ghost",
+      "Grease",
+      "Love Actually"
+     ]
+    },
+    {
+     "nom": "Petits noms doux",
+     "mots": [
+      "Chou",
+      "Puce",
+      "Trésor",
+      "Canard"
+     ]
+    }
+   ],
+   "anecdote": "À Vérone, on écrit encore à Juliette, celle de Roméo. Des milliers de lettres arrivent chaque année, et des bénévoles y répondent à la main."
+  },
+  {
+   "type": "grille",
+   "label": "T4-E01",
+   "defi": "Appelle quelqu'un que tu n'as pas vu depuis six mois. Haut-parleur, et tu joues."
+  },
+  {
+   "type": "grille",
+   "label": "T4-E02",
+   "defi": "Un seul bloc à la fois, dans l'ordre. Tricher, c'est sauter un bloc."
+  },
+  {
+   "type": "grille",
+   "label": "T4-S01",
+   "defi": "Choisis ta prochaine destination avant le dernier chiffre."
+  },
+  {
+   "type": "grille",
+   "label": "T4-S02",
+   "defi": "Au pouce, téléphone dans une main, boisson dans l'autre."
+  },
+  {
+   "type": "grille",
+   "label": "T4-M01",
+   "defi": "Souffle une bougie imaginaire à chaque ligne finie. Fais un vœu."
+  },
+  {
+   "type": "grille",
+   "label": "T4-M02",
+   "defi": "Ça coince depuis 3 minutes ? Change de pièce, puis reprends.",
+   "etoile": 66
+  },
+  {
+   "type": "tirage",
+   "id": "tirage-10",
+   "titre": "Le tirage du voyage",
+   "couleurs": {
+    "--papier": "#FFFBE6",
+    "--encre": "#2C5A12",
+    "--vif": "#FFE45C",
+    "--sur-vif": "#2C5A12",
+    "--pop": "#FFB3D6",
+    "--kaz": "#8FD3FF"
+   },
+   "kaz": "<svg class=\"kaz \" viewBox=\"0 0 120 142\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><g stroke=\"var(--sur-vif)\"><path d=\"M24 86Q6 90 14 102L25 98M96 86Q114 90 106 102L95 98\"/><path d=\"M46 116v18h-9M74 116v18h9\"/></g><rect x=\"24\" y=\"44\" width=\"72\" height=\"72\" rx=\"17\" fill=\"var(--kaz)\"/><circle cx=\"47\" cy=\"78\" r=\"4\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"73\" cy=\"78\" r=\"4\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M40 68l13 4M80 66l-13 3M50 94q12 5 22-6\"/><g stroke=\"var(--sur-vif)\" fill=\"var(--papier)\"><path d=\"M40 46Q26 8 40 3 54 4 52 46ZM68 46Q66 4 80 3 94 8 80 46Z\"/><path d=\"M41 36Q36 18 41 12M79 36Q84 18 79 12\"/></g></svg>",
+   "textes": [
+    "Le raccourci : il ne mène nulle part. La vue est incroyable.",
+    "Le retard : ton train aussi en a. Vous allez bien vous entendre.",
+    "La valise : trop pleine pour deux jours. Comme d'habitude.",
+    "Le détour : tu y trouveras la meilleure anecdote du voyage.",
+    "Le hublot : tu n'as pas réservé, tu l'auras quand même.",
+    "La carte postale : tu l'achètes, tu l'écris, elle dort dans ton sac pour toujours.",
+    "La rencontre : quelqu'un qui cherche aussi la sortie. Restez en contact.",
+    "La sieste : prévue vingt minutes. Bonne nuit.",
+    "Le retour : tu rentres avec du sable dans un livre et de très bonnes idées."
+   ],
+   "grille": "T4-M02",
+   "etoile": 66
+  },
+  {
+   "type": "dessin",
+   "id": "dessin-11",
+   "titre": "Le dessin caché",
+   "couleurs": {
+    "--papier": "#FFFBE6",
+    "--encre": "#2C5A12",
+    "--vif": "#FFE45C",
+    "--sur-vif": "#2C5A12",
+    "--pop": "#FFB3D6",
+    "--kaz": "#8FD3FF"
+   },
+   "kaz": "<svg class=\"kaz \" viewBox=\"0 0 120 142\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><g stroke=\"var(--sur-vif)\"><path d=\"M24 88Q10 92 8 104M96 82Q110 74 112 58\"/><path d=\"M46 116v18h-9M74 116v18h9\"/></g><rect x=\"24\" y=\"44\" width=\"72\" height=\"72\" rx=\"17\" fill=\"var(--kaz)\"/><circle cx=\"47\" cy=\"76\" r=\"4\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"73\" cy=\"76\" r=\"4\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M48 90q12 12 24 0\"/><g stroke=\"var(--sur-vif)\" fill=\"var(--papier)\"><path d=\"M40 46Q26 8 40 3 54 4 52 46ZM68 46Q66 4 80 3 94 8 80 46Z\"/><path d=\"M41 36Q36 18 41 12M79 36Q84 18 79 12\"/></g></svg>",
+   "indice": "Elle est sous terre, et le lapin a déjà son adresse.",
+   "nom": "une carotte",
+   "dessin": [
+    "000110010011000",
+    "000011010110000",
+    "000001111100000",
+    "000000111000000",
+    "000111111111000",
+    "000111111111000",
+    "000111001111000",
+    "000011111110000",
+    "000011111110000",
+    "000011001110000",
+    "000001111100000",
+    "000001111100000",
+    "000000111000000",
+    "000000111000000",
+    "000000010000000"
+   ],
+   "lignes": [
+    [
+     2,
+     1,
+     2
+    ],
+    [
+     2,
+     1,
+     2
+    ],
+    [
+     5
+    ],
+    [
+     3
+    ],
+    [
+     9
+    ],
+    [
+     9
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     7
+    ],
+    [
+     7
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     5
+    ],
+    [
+     5
+    ],
+    [
+     3
+    ],
+    [
+     3
+    ],
+    [
+     1
+    ]
+   ],
+   "colonnes": [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     2,
+     8
+    ],
+    [
+     4,
+     2,
+     4
+    ],
+    [
+     6,
+     2,
+     5
+    ],
+    [
+     12
+    ],
+    [
+     2,
+     8
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   "anecdote": "En Norvège, Pâques est la saison des polars. La tradition remonte à 1923 : en une d'un journal, la pub d'un roman ressemblait à un vrai fait divers."
+  },
+  {
+   "type": "grille",
+   "label": "T5-E01",
+   "defi": "Fais-la à un endroit de chez toi où tu ne t'assieds jamais."
+  },
+  {
+   "type": "grille",
+   "label": "T5-E02",
+   "defi": "Cache le chrono avec ton doigt. Devine ton temps à la fin."
+  },
+  {
+   "type": "grille",
+   "label": "T5-S01",
+   "defi": "Devine la météo de demain. Juste ? Le défi est réussi."
+  },
+  {
+   "type": "grille",
+   "label": "T5-S02",
+   "defi": "Compte tes « ah mais oui ! ». Record à battre : cinq."
+  },
+  {
+   "type": "grille",
+   "label": "T5-M01",
+   "defi": "Pose dix chiffres d'affilée sans une seule erreur."
+  },
+  {
+   "type": "grille",
+   "label": "T5-M02",
+   "defi": "Bats ton temps de la grille 22. Elle s'en souvient."
+  },
+  {
+   "type": "bingo",
+   "id": "bingo-13",
+   "titre": "Bingo du karaoké",
+   "couleurs": {
+    "--papier": "#F0F7FF",
+    "--encre": "#143A94",
+    "--vif": "#B4DCFF",
+    "--sur-vif": "#143A94",
+    "--pop": "#FFB199",
+    "--kaz": "#FF9468"
+   },
+   "kaz": "<svg class=\"kaz \" viewBox=\"0 0 120 142\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><g stroke=\"var(--sur-vif)\"><path d=\"M24 82Q10 72 8 56M96 82Q110 72 112 56\"/><path d=\"M46 116v18h-9M74 116v18h9\"/></g><rect x=\"24\" y=\"44\" width=\"72\" height=\"72\" rx=\"17\" fill=\"var(--kaz)\"/><path d=\"M41 78q6-9 12 0M67 78q6-9 12 0\"/><path d=\"M47 88h26q-2 15-13 15T47 88Z\" fill=\"currentColor\"/><g stroke=\"var(--sur-vif)\" fill=\"var(--papier)\"><path d=\"M22 72Q18 26 60 26T98 72\" fill=\"none\" stroke-width=\"7\"/><rect x=\"12\" y=\"62\" width=\"15\" height=\"28\" rx=\"7\"/><rect x=\"93\" y=\"62\" width=\"15\" height=\"28\" rx=\"7\"/></g></svg>",
+   "cases": [
+    "« Moi, je ne chante pas »",
+    "La même personne chante quatre fois",
+    "Céline Dion, trop haut",
+    "Un duo que personne n'avait répété",
+    "Quelqu'un connaît la chorégraphie",
+    "Micro trop près, oreilles perdues",
+    "Un rap abandonné au deuxième couplet",
+    "Le timide qui chante très bien",
+    "Toute la salle sur le refrain",
+    "Une chanson de Disney, à fond",
+    "Paroles inventées avec assurance",
+    "Larsen",
+    "Quelqu'un filme, hélas",
+    "Solo instrumental de deux minutes, gênant",
+    "Une chanson triste à minuit",
+    "« Allez, la dernière »"
+   ]
+  },
+  {
+   "type": "enquete",
+   "id": "enquete-14",
+   "titre": "Qui a volé le micro ?",
+   "couleurs": {
+    "--papier": "#F0F7FF",
+    "--encre": "#143A94",
+    "--vif": "#B4DCFF",
+    "--sur-vif": "#143A94",
+    "--pop": "#FFB199",
+    "--kaz": "#FF9468"
+   },
+   "kaz": "<svg class=\"kaz \" viewBox=\"0 0 120 142\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><g stroke=\"var(--sur-vif)\"><path d=\"M24 86Q6 90 14 102L25 98M96 86Q114 90 106 102L95 98\"/><path d=\"M46 116v18h-9M74 116v18h9\"/></g><rect x=\"24\" y=\"44\" width=\"72\" height=\"72\" rx=\"17\" fill=\"var(--kaz)\"/><circle cx=\"47\" cy=\"78\" r=\"4\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"73\" cy=\"78\" r=\"4\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M40 68l13 4M80 66l-13 3M50 94q12 5 22-6\"/><g stroke=\"var(--sur-vif)\" fill=\"var(--papier)\"><path d=\"M22 72Q18 26 60 26T98 72\" fill=\"none\" stroke-width=\"7\"/><rect x=\"12\" y=\"62\" width=\"15\" height=\"28\" rx=\"7\"/><rect x=\"93\" y=\"62\" width=\"15\" height=\"28\" rx=\"7\"/></g></svg>",
+   "pitch": "Soirée karaoké. Juste avant le tube que tout le monde attendait, le micro disparaît.",
+   "suspects": [
+    "Ambre",
+    "Rayan",
+    "Gaspard",
+    "Mireille"
+   ],
+   "objets": [
+    "lunettes",
+    "parapluie",
+    "sac banane",
+    "éventail"
+   ],
+   "lieux": [
+    "comptoir",
+    "loge",
+    "piste",
+    "vestiaire"
+   ],
+   "indices": [
+    "Mireille n'a pas quitté la piste de danse. À 74 ans.",
+    "Il faisait si chaud en loge qu'un éventail y a servi.",
+    "Le sac banane est resté posé au comptoir.",
+    "Parapluie interdit sur la piste.",
+    "Rayan n'a jamais eu d'éventail entre les mains.",
+    "Rayan a gardé sa veste : pas de passage au vestiaire.",
+    "Ambre n'a pas eu accès à la loge. Elle l'a mal pris."
+   ],
+   "preuve": "Le micro était caché dans un parapluie fermé.",
+   "coupable": "Ambre",
+   "solution": [
+    {
+     "suspect": "Ambre",
+     "objet": "parapluie",
+     "lieu": "vestiaire"
+    },
+    {
+     "suspect": "Rayan",
+     "objet": "sac banane",
+     "lieu": "comptoir"
+    },
+    {
+     "suspect": "Gaspard",
+     "objet": "éventail",
+     "lieu": "loge"
+    },
+    {
+     "suspect": "Mireille",
+     "objet": "lunettes",
+     "lieu": "piste"
+    }
+   ],
+   "anecdote": "La chanson enregistrée la plus courte au monde, selon le Guinness, dure 1,316 seconde : « You Suffer », de Napalm Death. Elle a quand même des paroles."
+  },
+  {
+   "type": "quiz",
+   "id": "quiz-15",
+   "titre": "Info ou mytho ?",
+   "couleurs": {
+    "--papier": "#F7F3FF",
+    "--encre": "#44208C",
+    "--vif": "#D8C8FF",
+    "--sur-vif": "#44208C",
+    "--pop": "#FFD54A",
+    "--kaz": "#FFC93D"
+   },
+   "kaz": "<svg class=\"kaz \" viewBox=\"0 0 120 142\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><g stroke=\"var(--sur-vif)\"><path d=\"M24 84Q8 82 10 66M96 84Q112 82 110 66\"/><path d=\"M46 116v18h-9M74 116v18h9\"/></g><rect x=\"24\" y=\"44\" width=\"72\" height=\"72\" rx=\"17\" fill=\"var(--kaz)\"/><circle cx=\"47\" cy=\"76\" r=\"8\"/><circle cx=\"73\" cy=\"76\" r=\"8\"/><circle cx=\"47\" cy=\"76\" r=\"3\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"73\" cy=\"76\" r=\"3\" fill=\"currentColor\" stroke=\"none\"/><ellipse cx=\"60\" cy=\"98\" rx=\"6\" ry=\"8\" fill=\"currentColor\"/><g stroke=\"var(--sur-vif)\" fill=\"var(--papier)\"><path d=\"M30 46Q30 20 60 20T90 46Z\"/><path d=\"M88 46q22-2 26 7-14 3-30 0\"/><circle cx=\"60\" cy=\"20\" r=\"4\" fill=\"currentColor\" stroke=\"none\"/></g></svg>",
+   "questions": [
+    {
+     "affirmation": "Le sudoku a été inventé au Japon.",
+     "vrai": false,
+     "reponse": "Par un Américain, Howard Garns, architecte à la retraite. Le magazine Dell le publie en 1979 sous le nom de « Number Place »."
+    },
+    {
+     "affirmation": "Le mot « sudoku » parle de chiffres célibataires.",
+     "vrai": true,
+     "reponse": "C'est l'abrégé d'une phrase japonaise : les chiffres doivent rester seuls."
+    },
+    {
+     "affirmation": "Avec 16 chiffres bien placés, on peut faire une grille à solution unique.",
+     "vrai": false,
+     "reponse": "Il en faut au moins 17. Des mathématiciens de Dublin l'ont montré en 2012, après une énorme recherche par ordinateur."
+    },
+    {
+     "affirmation": "Un jour, on aura rempli toutes les grilles possibles.",
+     "vrai": false,
+     "reponse": "Il y en a 6 670 903 752 021 072 936 960. Ton crayon peut dormir tranquille."
+    },
+    {
+     "affirmation": "Le sudoku doit son succès mondial à un juge à la retraite.",
+     "vrai": true,
+     "reponse": "Wayne Gould découvre le jeu à Tokyo en 1997, écrit un programme, puis convainc le Times de Londres en 2004."
+    },
+    {
+     "affirmation": "L'inventeur du sudoku signait chacune de ses grilles.",
+     "vrai": false,
+     "reponse": "Son nom n'était pas imprimé avec le jeu. On l'a retrouvé plus tard dans la liste des auteurs du magazine."
+    }
+   ]
+  }
+ ],
+ "noel-etape-echauffement-edition-2026": [
+  {
+   "type": "grille",
+   "label": "E01",
+   "defi": "Finis-la avant que quelqu'un crie « à table ! »."
+  },
+  {
+   "type": "grille",
+   "label": "E02",
+   "defi": "Sans jamais toucher au bouton Effacer."
+  },
+  {
+   "type": "grille",
+   "label": "E03",
+   "defi": "Un truc de Noël sur la tête jusqu'au bout. Une guirlande, ça marche."
+  },
+  {
+   "type": "grille",
+   "label": "E04",
+   "defi": "Une erreur, un squat. Ou une minute de honte, au choix."
+  },
+  {
+   "type": "grille",
+   "label": "E05",
+   "defi": "Une papillote en jeu : moins de 10 minutes, elle est à toi."
+  },
+  {
+   "type": "grille",
+   "label": "E06",
+   "defi": "Finis avec moins de deux erreurs. Trois, et tu dois un café."
+  },
+  {
+   "type": "grille",
+   "label": "E07",
+   "defi": "Place tous les 5 que tu peux avant la fin d'une chanson de Noël."
+  },
+  {
+   "type": "grille",
+   "label": "E08",
+   "defi": "Place tous les 5 avant le reste."
+  },
+  {
+   "type": "grille",
+   "label": "E09",
+   "defi": "Échange un chiffre contre un secret de famille."
+  },
+  {
+   "type": "grille",
+   "label": "E10",
+   "defi": "Mode avion jusqu'au dernier chiffre."
+  },
+  {
+   "type": "bingo",
+   "id": "bingo-1",
+   "titre": "Bingo du repas de famille",
+   "couleurs": {
+    "--papier": "#F9EEF6",
+    "--encre": "#A01211",
+    "--vif": "#FFBBEF",
+    "--sur-vif": "#9B1417",
+    "--pop": "#D9F24B",
+    "--kaz": "#5FD07F"
+   },
+   "kaz": "<svg class=\"kaz \" viewBox=\"0 0 120 142\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><g stroke=\"var(--sur-vif)\"><path d=\"M24 82Q10 72 8 56M96 82Q110 72 112 56\"/><path d=\"M46 116v18h-9M74 116v18h9\"/></g><rect x=\"24\" y=\"44\" width=\"72\" height=\"72\" rx=\"17\" fill=\"var(--kaz)\"/><path d=\"M41 78q6-9 12 0M67 78q6-9 12 0\"/><path d=\"M47 88h26q-2 15-13 15T47 88Z\" fill=\"currentColor\"/><g stroke=\"var(--sur-vif)\" fill=\"var(--papier)\"><path d=\"M32 40Q40 8 74 12 94 16 98 36L88 30Q88 36 88 40Z\"/><rect x=\"27\" y=\"36\" width=\"66\" height=\"13\" rx=\"6.5\" fill=\"var(--papier)\"/><circle cx=\"99\" cy=\"38\" r=\"7\" fill=\"var(--papier)\"/></g></svg>",
+   "cases": [
+    "« Et les amours ? »",
+    "Débat politique avant l'entrée",
+    "Quelqu'un a déjà trop mangé à l'apéro",
+    "Un enfant pleure sous la table",
+    "Cadeau clairement recyclé",
+    "« De mon temps… »",
+    "La photo où personne n'est prêt",
+    "Pull moche porté sans ironie",
+    "Sieste sur le canapé avant 16 h",
+    "« Il ne fallait pas ! »",
+    "Le chien a volé quelque chose",
+    "Piles non fournies",
+    "Une anecdote déjà racontée l'an dernier",
+    "« T'as pas un peu grandi ? »",
+    "Quelqu'un brûle un plat",
+    "Tupperware de force au départ"
+   ]
+  },
+  {
+   "type": "familles",
+   "id": "familles-2",
+   "titre": "Quatre familles",
+   "couleurs": {
+    "--papier": "#F9EEF6",
+    "--encre": "#A01211",
+    "--vif": "#FFBBEF",
+    "--sur-vif": "#9B1417",
+    "--pop": "#D9F24B",
+    "--kaz": "#5FD07F"
+   },
+   "kaz": "<svg class=\"kaz \" viewBox=\"0 0 120 142\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><g stroke=\"var(--sur-vif)\"><path d=\"M24 88Q10 92 8 104M96 82Q110 74 112 58\"/><path d=\"M46 116v18h-9M74 116v18h9\"/></g><rect x=\"24\" y=\"44\" width=\"72\" height=\"72\" rx=\"17\" fill=\"var(--kaz)\"/><circle cx=\"47\" cy=\"76\" r=\"4\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"73\" cy=\"76\" r=\"4\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M48 90q12 12 24 0\"/><g stroke=\"var(--sur-vif)\" fill=\"var(--papier)\"><path d=\"M32 40Q40 8 74 12 94 16 98 36L88 30Q88 36 88 40Z\"/><rect x=\"27\" y=\"36\" width=\"66\" height=\"13\" rx=\"6.5\" fill=\"var(--papier)\"/><circle cx=\"99\" cy=\"38\" r=\"7\" fill=\"var(--papier)\"/></g></svg>",
+   "mots": [
+    "Danseur",
+    "Bonhomme",
+    "Étoile",
+    "Cupidon",
+    "Guirlande",
+    "Éclair",
+    "Ange",
+    "Furie",
+    "Pomme de pin",
+    "Canon",
+    "Flocon",
+    "Religieuse",
+    "Opéra",
+    "Boule",
+    "Bûche",
+    "Comète"
+   ],
+   "familles": [
+    {
+     "nom": "Desserts",
+     "mots": [
+      "Bûche",
+      "Opéra",
+      "Religieuse",
+      "Éclair"
+     ]
+    },
+    {
+     "nom": "Rennes du Père Noël",
+     "mots": [
+      "Comète",
+      "Furie",
+      "Cupidon",
+      "Danseur"
+     ]
+    },
+    {
+     "nom": "Sur le sapin",
+     "mots": [
+      "Étoile",
+      "Guirlande",
+      "Ange",
+      "Pomme de pin"
+     ]
+    },
+    {
+     "nom": "____ de neige",
+     "mots": [
+      "Boule",
+      "Flocon",
+      "Bonhomme",
+      "Canon"
+     ]
+    }
+   ],
+   "anecdote": "On raconte qu'en 1858, une sécheresse priva les Vosges du Nord des pommes qui décoraient les sapins. Un verrier de Goetzenbruck souffla alors des boules en verre pour les remplacer."
+  },
+  {
+   "type": "enquete",
+   "id": "enquete-3",
+   "titre": "Qui a mangé la bûche ?",
+   "couleurs": {
+    "--papier": "#F9EEF6",
+    "--encre": "#A01211",
+    "--vif": "#FFBBEF",
+    "--sur-vif": "#9B1417",
+    "--pop": "#D9F24B",
+    "--kaz": "#5FD07F"
+   },
+   "kaz": "<svg class=\"kaz \" viewBox=\"0 0 120 142\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><g stroke=\"var(--sur-vif)\"><path d=\"M24 86Q6 90 14 102L25 98M96 86Q114 90 106 102L95 98\"/><path d=\"M46 116v18h-9M74 116v18h9\"/></g><rect x=\"24\" y=\"44\" width=\"72\" height=\"72\" rx=\"17\" fill=\"var(--kaz)\"/><circle cx=\"47\" cy=\"78\" r=\"4\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"73\" cy=\"78\" r=\"4\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M40 68l13 4M80 66l-13 3M50 94q12 5 22-6\"/><g stroke=\"var(--sur-vif)\" fill=\"var(--papier)\"><path d=\"M32 40Q40 8 74 12 94 16 98 36L88 30Q88 36 88 40Z\"/><rect x=\"27\" y=\"36\" width=\"66\" height=\"13\" rx=\"6.5\" fill=\"var(--papier)\"/><circle cx=\"99\" cy=\"38\" r=\"7\" fill=\"var(--papier)\"/></g></svg>",
+   "pitch": "Minuit. La bûche a disparu. Il reste des miettes et quatre personnes qui regardent le plafond.",
+   "suspects": [
+    "Josiane",
+    "Hervé",
+    "Léa",
+    "Marcel"
+   ],
+   "objets": [
+    "cartes",
+    "enceinte",
+    "fourchette",
+    "plaid"
+   ],
+   "lieux": [
+    "balcon",
+    "canapé",
+    "cuisine",
+    "salle de bain"
+   ],
+   "indices": [
+    "Josiane n'a pas lâché ses cartes de la soirée.",
+    "L'enceinte hurlait dans la cuisine.",
+    "Marcel ronflait sur le canapé.",
+    "Léa n'a pas touché à l'enceinte : la playlist la désespère.",
+    "Le plaid n'était pas sur le canapé. Marcel s'en est plaint.",
+    "Trop froid : personne n'a sorti le plaid sur le balcon."
+   ],
+   "preuve": "Il y a du chocolat sur le plaid.",
+   "coupable": "Léa",
+   "solution": [
+    {
+     "suspect": "Josiane",
+     "objet": "cartes",
+     "lieu": "balcon"
+    },
+    {
+     "suspect": "Hervé",
+     "objet": "enceinte",
+     "lieu": "cuisine"
+    },
+    {
+     "suspect": "Léa",
+     "objet": "plaid",
+     "lieu": "salle de bain"
+    },
+    {
+     "suspect": "Marcel",
+     "objet": "fourchette",
+     "lieu": "canapé"
+    }
+   ],
+   "anecdote": "En 1955, des enfants américains appellent le Père Noël et tombent sur la défense aérienne : mauvais numéro. Le colonel joue le jeu. Depuis, l'armée suit le traîneau chaque année."
+  }
+ ]
+}
