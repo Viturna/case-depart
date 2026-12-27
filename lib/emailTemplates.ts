@@ -65,7 +65,8 @@ export function generateOrderConfirmationHtml(d: EmailOrderDetails): string {
       blocs(d.telechargements) +
       (d.complet ? '' : p(attente)) +
       (d.telechargements.length > 0 ? p('Les liens sont valables 7 jours. Avec un compte à cette adresse, tu les retrouves quand tu veux.') + IMPRIMER : '') +
-      p(`Commande ${d.orderNumber}<br>${echappe(d.articles)}<br><strong>Total réglé : ${d.totalAmount}</strong>`)
+      p(`Commande ${d.orderNumber}<br>${echappe(d.articles)}<br><strong>Total réglé : ${d.totalAmount}</strong>`) +
+      p(`Tu as demandé un accès immédiat à tes fichiers et renoncé au droit de rétractation de 14 jours. <a href="${SITE_URL}/cgv" style="color:#A30F1E;">Conditions de vente</a>.`)
   );
 }
 

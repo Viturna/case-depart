@@ -48,7 +48,6 @@ function SudokuGameInner() {
   const [playsToday, setPlaysToday] = useState(0);
   const [limit, setLimit] = useState(3);
   const [blocked, setBlocked] = useState(false);
-  const [buying, setBuying] = useState(false);
   const cellRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   const done = puzzle !== null && values.length === 81 && values.every((v, i) => v === solution[i]);
@@ -127,14 +126,6 @@ function SudokuGameInner() {
     }
   }, [done]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const buyPodium = async () => {
-    setBuying(true);
-    const res = await fetch('/api/podium/checkout', { method: 'POST' });
-    const data = await res.json();
-    if (data.url) window.location.href = data.url;
-    else setBuying(false);
-  };
-
   const play = (n: number) => {
     if (selected === null || !puzzle || puzzle[selected] !== 0 || paused || done) return;
     if (n !== 0 && n !== solution[selected] && values[selected] !== n) setErrors((e) => e + 1);
@@ -183,9 +174,7 @@ function SudokuGameInner() {
         <p>
           Tu as joué tes {limit} grilles gratuites d’aujourd’hui. Le Pass Podium débloque les parties illimitées, à vie, pour 4,99 €.
         </p>
-        <button type="button" className={styles.gateLink} onClick={buyPodium} disabled={buying}>
-          {buying ? 'Redirection…' : 'Débloquer avec le Pass Podium →'}
-        </button>
+        <a className={styles.gateLink} href="/jouer#podium">Débloquer avec le Pass Podium →</a>
       </div>
     );
   }

@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import styles from './CartDrawer.module.css';
 import { useCart } from '@/context/CartContext';
+import AccordAchat from './AccordAchat';
 import Button from './Button';
 import Doodle from './Doodle';
 
@@ -12,6 +13,7 @@ export default function CartDrawer() {
   const { items, removeItem, cartTotal, isCartOpen, setIsCartOpen } = useCart();
   const [email, setEmail] = useState('');
   const [accountEmail, setAccountEmail] = useState('');
+  const [accord, setAccord] = useState(false);
   const [loading, setLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
 
@@ -48,6 +50,7 @@ export default function CartDrawer() {
             slug: item.slug,
           })),
           email: email.trim(),
+          accord,
         }),
       });
 
@@ -134,13 +137,14 @@ export default function CartDrawer() {
                   Autre e-mail que ton compte ({accountEmail}) : la commande n&apos;apparaîtra pas dans ton historique.
                 </div>
               )}
+              <AccordAchat accepte={accord} onChange={setAccord} />
               {errorMessage && (
                 <div role="alert" style={{ color: 'var(--erreur)', fontSize: 'var(--fs-small)' }}>
                   {errorMessage}
                 </div>
               )}
               <Button type="submit" size="md" variant="primary" fullWidth disabled={loading}>
-                {loading ? 'Redirection…' : 'Commander'}
+                {loading ? 'Redirection…' : 'Commander et payer'}
               </Button>
             </form>
 

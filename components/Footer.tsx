@@ -106,6 +106,8 @@ export default function Footer() {
         <div className={`label ${styles.bottom}`}>
           <span>© 2026 Case Départ</span>
           <span>Échauffement · Sprint · Marathon</span>
+          <Link href="/cgv" className={styles.link}>Conditions de vente</Link>
+          <Link href="/mentions-legales" className={styles.link}>Mentions légales</Link>
           <Link href="/politique-confidentialite" className={styles.link}>Politique de confidentialité</Link>
         </div>
       </div>

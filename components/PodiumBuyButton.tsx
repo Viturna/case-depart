@@ -1,12 +1,15 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import AccordAchat from './AccordAchat';
 import Button from './Button';
 import { createClient } from '@/lib/supabase/client';
 
 export default function PodiumBuyButton() {
   const [loggedIn, setLoggedIn] = useState<boolean | null>(null);
+  const [accord, setAccord] = useState(false);
   const [buying, setBuying] = useState(false);
+  const [erreur, setErreur] = useState('');
 
   useEffect(() => {
     createClient().auth.getUser().then(({ data: { user } }) => setLoggedIn(Boolean(user)));
@@ -24,17 +27,30 @@ export default function PodiumBuyButton() {
     return <Button href="/compte/connexion?next=/jouer%23classement" size="lg" variant="dark">Se connecter pour débloquer</Button>;
   }
 
-  const buy = async () => {
+  const buy = async (e: React.FormEvent) => {
+    e.preventDefault();
     setBuying(true);
-    const res = await fetch('/api/podium/checkout', { method: 'POST' });
-    const data = await res.json();
-    if (data.url) window.location.href = data.url;
-    else setBuying(false);
+    setErreur('');
+    const data = await fetch('/api/podium/checkout', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ accord }),
+    }).then((res) => res.json()).catch(() => ({}));
+    if (data.url) {
+      window.location.href = data.url;
+      return;
+    }
+    setErreur(data.error || 'Le paiement n’a pas pu démarrer. Rien n’a été débité.');
+    setBuying(false);
   };
 
   return (
-    <Button size="lg" variant="dark" onClick={buy} disabled={buying}>
-      {buying ? 'Redirection…' : 'Débloquer le Pass Podium — 4,99 €'}
-    </Button>
+    <form onSubmit={buy} style={{ display: 'grid', gap: 'var(--space-4)', maxWidth: '420px' }}>
+      <AccordAchat accepte={accord} onChange={setAccord} />
+      {erreur && <p role="alert">{erreur}</p>}
+      <Button type="submit" size="lg" variant="dark" disabled={buying}>
+        {buying ? 'Redirection…' : 'Payer 4,99 € et débloquer'}
+      </Button>
+    </form>
   );
 }

@@ -10,13 +10,17 @@ const MAX_ITEMS = 8;
 
 export async function POST(req: Request) {
   try {
-    const { items: panier, email } = (await req.json()) as { items: CartItem[]; email?: string };
+    const { items: panier, email, accord } = (await req.json()) as { items: CartItem[]; email?: string; accord?: boolean };
 
     if (!Array.isArray(panier) || panier.length === 0) {
       return NextResponse.json({ error: 'Le panier est vide' }, { status: 400 });
     }
     if (panier.length > MAX_ITEMS) {
       return NextResponse.json({ error: `${MAX_ITEMS} carnets maximum par commande.` }, { status: 400 });
+    }
+
+    if (accord !== true) {
+      return NextResponse.json({ error: 'Coche la case des conditions de vente pour continuer.' }, { status: 400 });
     }
 
     // Nom et prix viennent du catalogue, jamais du navigateur.
@@ -47,6 +51,8 @@ export async function POST(req: Request) {
     // Pass metadata to identify the items in webhooks or verification
     params.append('metadata[items_summary]', items.map((i) => i.title).join(', ').slice(0, 490));
     params.append('metadata[customer_email]', email || '');
+    // Preuve de l'accord donné dans le panier (renonciation à la rétractation).
+    params.append('metadata[accord_cgv]', new Date().toISOString());
     // Permet au webhook de retrouver les vrais carnets pour les liens de téléchargement.
     params.append(
       'metadata[items_json]',

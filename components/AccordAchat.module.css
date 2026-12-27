@@ -1,0 +1,3 @@
+.accord { display: flex; gap: var(--space-3); align-items: flex-start; font-size: var(--fs-small); line-height: 1.45; text-align: left; cursor: pointer; }
+.accord input { flex: none; width: 24px; height: 24px; margin: 0; accent-color: var(--rouge); }
+.accord a { text-decoration: underline; text-underline-offset: 3px; }

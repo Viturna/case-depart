@@ -15,7 +15,7 @@ export default function PolitiqueConfidentialitePage() {
       <main>
         <section className="container" style={{ maxWidth: '680px', paddingBlock: 'var(--space-8)' }}>
           <h1 className="title" style={{ marginBottom: '24px', fontSize: 'var(--fs-h2)', color: 'var(--rouge)' }}>Politique de confidentialité</h1>
-          <p style={{ marginBottom: '24px', color: 'var(--encre-douce)' }}>Dernière mise à jour : 1 novembre 2026</p>
+          <p style={{ marginBottom: '24px', color: 'var(--encre-douce)' }}>Dernière mise à jour : 27 décembre 2026</p>
 
           <h2 style={{ marginTop: '40px', marginBottom: '12px', fontSize: 'var(--fs-h3)', color: 'var(--rouge)' }}>Qui sommes-nous</h2>
           <p>
@@ -29,13 +29,16 @@ export default function PolitiqueConfidentialitePage() {
           <ul style={{ marginTop: '12px', paddingLeft: '20px', lineHeight: 1.8 }}>
             <li>Adresse e-mail et mot de passe (chiffré) lors de la création d&apos;un compte.</li>
             <li>Historique de vos commandes et de vos parties de jeu (scores, progression).</li>
+            <li>Adresse e-mail et choix du carnet lors d&apos;une commande.</li>
+            <li>Adresse e-mail laissée pour recevoir le Starter gratuit et nos annonces. Pour ne plus en recevoir, écrivez-nous.</li>
             <li>Informations de paiement traitées directement par Stripe — nous ne stockons jamais vos coordonnées bancaires.</li>
           </ul>
 
           <h2 style={{ marginTop: '40px', marginBottom: '12px', fontSize: 'var(--fs-h3)', color: 'var(--rouge)' }}>Hébergement et sous-traitants</h2>
           <p>
-            Vos données de compte et de jeu sont hébergées par <strong>Supabase</strong>. Les paiements
-            sont traités par <strong>Stripe</strong>. Aucune donnée n&apos;est transmise à des fins
+            Vos données de compte, de commande et de jeu sont hébergées par <strong>Supabase</strong>. Le site
+            est hébergé par <strong>Vercel</strong>. Les paiements sont traités par <strong>Stripe</strong> et
+            les e-mails envoyés par <strong>Resend</strong>. Aucune donnée n&apos;est transmise à des fins
             publicitaires et nous n&apos;utilisons aucun outil de tracking tiers.
           </p>
 
