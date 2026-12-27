@@ -174,11 +174,25 @@ test('carnet Tour de l\'année — 6 grilles × 5 thèmes + un Ravitaillement et
   assert.equal(ravitoSections.length, 5);
   assert.deepEqual(
     carnet.sections.filter((section) => section.jeu || section.kind === 'quiz').map((section) => section.kind),
-    ['quiz', 'enquete', 'familles', 'dessin', 'enquete', 'quiz']
+    ['familles', 'enquete', 'familles', 'dessin', 'enquete', 'quiz']
   );
 
   const labels = new Set(carnet.grids.map((grid) => grid.label));
   assert.equal(labels.size, 30);
+
+  // Qui achète La Collection ne doit retrouver aucun jeu d'un carnet à l'autre.
+  const empreinte = (s) => JSON.stringify(s.cases || s.textes || s.familles || s.enquete || s.nom || s.questions);
+  const duTour = carnet.sections.filter((s) => !s.grids);
+  for (const theme of themeSections.map((s) => s.theme.slug)) {
+    const autre = buildCarnet({ theme: getTheme(catalog, theme), type: 'thematique', slug: 'x', counts: { echauffement: 1, sprint: 1, marathon: 1 } });
+    const vus = autre.sections.filter((s) => !s.grids);
+    for (const s of duTour) {
+      assert.ok(!vus.some((v) => empreinte(v) === empreinte(s)), `${theme} : ${s.title}`);
+      if (s.anecdote) assert.ok(!vus.some((v) => v.anecdote === s.anecdote), s.anecdote);
+    }
+    const defis = getTheme(catalog, theme).defis;
+    assert.ok(themeSections[0].theme.defis.every((d) => !defis.includes(d)), theme);
+  }
 });
 
 test('carnet — la version à offrir est conservée dans les données', () => {

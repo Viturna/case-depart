@@ -242,7 +242,7 @@
   }
 
   function sectionBingo(theme) {
-    return { kind: 'bingo', theme: theme, title: theme.jeux.bingo.titre, cases: theme.jeux.bingo.cases };
+    return { kind: 'bingo', theme: theme, title: theme.jeux.bingo.titre, cases: theme.jeux.bingo.cases, consigne: theme.jeux.bingo.consigne };
   }
 
   function sectionTirage(theme, number, starred) {
@@ -261,23 +261,36 @@
     return { kind: 'quiz', theme: theme, title: 'Info ou mytho ?', questions: theme.jeux.quiz };
   }
 
+  function anecdote(jeux, rang) {
+    return jeux.anecdotes[rang % jeux.anecdotes.length].texte;
+  }
+
+  /** Le Tour de l'année a ses propres jeux, tirages et défis : ceux de `tour` remplacent ceux de la fête. */
+  function themeDuTour(theme, tour) {
+    var propre = tour[theme.slug];
+    theme.defis = tour.defis;
+    if (propre.tirage) theme.tirage = propre.tirage;
+    Object.keys(propre).forEach(function (cle) { theme.jeux[cle] = propre[cle]; });
+    return theme;
+  }
+
   /** Un mini-jeu à solution, avec une anecdote du thème en bas de page. */
   function sectionJeu(kind, theme, graine) {
     var jeux = theme.jeux;
     if (kind === 'familles') {
       return {
-        kind: kind, theme: theme, title: 'Quatre familles', anecdote: jeux.anecdotes[0].texte,
+        kind: kind, theme: theme, title: 'Quatre familles', anecdote: anecdote(jeux, 0),
         familles: jeux.familles, jeu: Jeux.quatreFamilles(jeux.familles, graine)
       };
     }
     if (kind === 'dessin') {
       return {
-        kind: kind, theme: theme, title: 'Le dessin caché', anecdote: jeux.anecdotes[1].texte,
+        kind: kind, theme: theme, title: 'Le dessin caché', anecdote: anecdote(jeux, 1),
         indice: jeux.dessin.indice, nom: jeux.dessin.nom, jeu: Jeux.dessinCache(jeux.dessin.modele)
       };
     }
     return {
-      kind: 'enquete', theme: theme, title: jeux.enquete.titre, anecdote: jeux.anecdotes[2].texte,
+      kind: 'enquete', theme: theme, title: jeux.enquete.titre, anecdote: anecdote(jeux, 2),
       enquete: jeux.enquete, jeu: Jeux.resoutEnquete(jeux.enquete)
     };
   }
@@ -397,7 +410,7 @@
 
       var tourPositionCounter = { echauffement: 0, sprint: 0, marathon: 0 };
       themeSlugs.forEach(function (themeSlug, index) {
-        var currentTheme = getTheme(catalog, themeSlug);
+        var currentTheme = themeDuTour(getTheme(catalog, themeSlug), theme.tour);
         var themeGrids = generateThemeGrids(
           slug + '-t' + (index + 1) + '-' + themeSlug,
           { echauffement: 2, sprint: 2, marathon: 2 },
@@ -430,9 +443,7 @@
         } else {
           sections.push(sectionBingo(currentTheme));
         }
-        sections.push(index === 0
-          ? sectionQuiz(currentTheme)
-          : sectionJeu(['enquete', 'familles', 'dessin'][(index - 1) % 3], currentTheme, slug + '-t' + (index + 1)));
+        sections.push(sectionJeu(['familles', 'enquete', 'familles', 'dessin', 'enquete'][index % 5], currentTheme, slug + '-t' + (index + 1)));
       });
       // Pour finir : le vrai ou faux du catalogue, consacré au sudoku lui-même.
       sections.push(sectionQuiz(theme));

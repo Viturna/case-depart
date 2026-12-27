@@ -221,6 +221,7 @@ h3{font-size:calc(7*var(--u));line-height:1.2;letter-spacing:-.01em}
 .reponses b{font-size:calc(8*var(--u))}
 .mini-jeux{display:flex;flex-wrap:wrap;gap:calc(5*var(--u));margin-top:calc(5*var(--u))}
 .mini-jeu{flex:1 1 calc(50*var(--u));max-width:calc(58*var(--u));font-size:calc(9*var(--t))}
+.jeux-seuls .mini-jeu{flex-basis:calc(70*var(--u));max-width:calc(80*var(--u));font-size:calc(11.5*var(--t))}
 .mini-jeu svg{display:block;width:100%;margin-top:calc(1*var(--u))}
 
 .total{display:flex;justify-content:space-between;align-items:center;margin-top:calc(5*var(--u));padding:calc(6*var(--u)) calc(8*var(--u));border-radius:calc(8*var(--u));background:var(--pop);color:var(--encre);font-family:'Anton',Impact,sans-serif;font-size:calc(12*var(--u));line-height:1.2;text-transform:uppercase;transform:rotate(-1deg)}

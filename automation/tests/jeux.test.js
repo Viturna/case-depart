@@ -10,7 +10,14 @@ const assert = require('node:assert/strict');
 const Jeux = require('../src/jeux.js');
 const catalog = require('../config/themes.json');
 
-const themes = Object.values(catalog).filter((t) => t.slug !== 'multi-theme');
+// Les cinq fêtes, puis les jeux que le Tour de l'année leur substitue.
+const fetes = Object.values(catalog).filter((t) => t.slug !== 'multi-theme');
+const tour = Object.entries(catalog['multi-theme'].tour).filter(([cle]) => cle !== 'defis').map(([cle, jeux]) => ({ slug: `tour ${cle}`, jeux }));
+const themes = [...fetes, ...tour];
+
+test('jeux — les anecdotes du Tour ont une source', () => {
+  for (const { slug, jeux } of tour) for (const fait of jeux.anecdotes) assert.match(fait.source, /^https:\/\/\S+$/, slug);
+});
 
 test('jeux — chaque affirmation et chaque anecdote a une source', () => {
   for (const theme of Object.values(catalog)) {
@@ -24,7 +31,7 @@ test('jeux — chaque affirmation et chaque anecdote a une source', () => {
 });
 
 test('quatre familles — seize mots, une seule façon de les ranger', () => {
-  for (const { slug, jeux } of themes) {
+  for (const { slug, jeux } of themes.filter((t) => t.jeux.familles)) {
     const { mots } = Jeux.quatreFamilles(jeux.familles, slug);
     assert.equal(new Set(mots).size, 16, slug);
     assert.deepEqual(mots, Jeux.quatreFamilles(jeux.familles, slug).mots, 'même graine, même ordre');
@@ -36,7 +43,8 @@ test('quatre familles — seize mots, une seule façon de les ranger', () => {
 });
 
 test('enquête — un seul coupable possible, aucun indice inutile', () => {
-  for (const { slug, jeux: { enquete } } of themes) {
+  const avecEnquete = themes.filter((t) => t.jeux.enquete);
+  for (const { slug, jeux: { enquete } } of avecEnquete) {
     const { solution, coupable } = Jeux.resoutEnquete(enquete);
     assert.equal(solution.length, 4);
     assert.ok(enquete.suspects.includes(coupable.suspect), slug);
@@ -46,15 +54,15 @@ test('enquête — un seul coupable possible, aucun indice inutile', () => {
       assert.ok(Jeux.solutionsEnquete(enquete, enquete.indices.filter((_, k) => k !== i)).length > 1, `inutile : ${indice.texte}`);
     });
   }
-  assert.equal(new Set(themes.map((t) => t.jeux.enquete.titre)).size, themes.length);
+  assert.equal(new Set(avecEnquete.map((t) => t.jeux.enquete.titre)).size, avecEnquete.length);
 });
 
 test('bingo — seize cases différentes par thème', () => {
-  for (const { slug, jeux } of themes) assert.equal(new Set(jeux.bingo.cases).size, 16, slug);
+  for (const { slug, jeux } of themes.filter((t) => t.jeux.bingo)) assert.equal(new Set(jeux.bingo.cases).size, 16, slug);
 });
 
 test('dessin caché — résoluble sans deviner, modèle ambigu refusé', () => {
-  for (const theme of themes) {
+  for (const theme of themes.filter((t) => t.jeux.dessin)) {
     const { modele } = theme.jeux.dessin;
     assert.equal(modele.length, 15);
     assert.deepEqual(Jeux.dessinCache(modele).grille.map((l) => l.map((v) => (v ? '#' : '.')).join('')), modele);

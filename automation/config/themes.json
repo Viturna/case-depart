@@ -1534,6 +1534,431 @@
           "source": "https://en.wikipedia.org/wiki/Howard_Garns"
         }
       ]
+    },
+    "tour": {
+      "defis": [
+        "Écris en haut de la page où tu es. Dans un an, tu t'en souviendras.",
+        "Fais-la dans un transport. Un ascenseur, ça compte.",
+        "Prends une bonne résolution. Tiens-la jusqu'à la fin de la grille.",
+        "Finie ? Envoie « bonne année » à quelqu'un. Peu importe la date.",
+        "Place le chiffre de ton mois de naissance avant tous les autres.",
+        "Trouve un jour férié par bloc terminé. Pont accepté.",
+        "Fais-la avec un vêtement de la mauvaise saison.",
+        "Dis merci dans une nouvelle langue à chaque bloc fini.",
+        "Raconte ton meilleur souvenir de l'année en neuf mots.",
+        "Appelle quelqu'un que tu n'as pas vu depuis six mois. Haut-parleur, et tu joues.",
+        "Choisis ta prochaine destination avant le dernier chiffre.",
+        "Souffle une bougie imaginaire à chaque ligne finie. Fais un vœu.",
+        "Fais-la à un endroit de chez toi où tu ne t'assieds jamais.",
+        "Devine la météo de demain. Juste ? Le défi est réussi.",
+        "Dernière escale : note le meilleur moment de ce carnet : ________."
+      ],
+      "noel": {
+        "familles": [
+          {
+            "nom": "Sports d'hiver",
+            "mots": [
+              "Luge",
+              "Ski",
+              "Patinage",
+              "Curling"
+            ],
+            "aussi": []
+          },
+          {
+            "nom": "Épices",
+            "mots": [
+              "Cannelle",
+              "Gingembre",
+              "Muscade",
+              "Anis"
+            ],
+            "aussi": []
+          },
+          {
+            "nom": "Père ____",
+            "mots": [
+              "Noël",
+              "Castor",
+              "Fouras",
+              "Fouettard"
+            ],
+            "aussi": []
+          },
+          {
+            "nom": "Papier ____",
+            "mots": [
+              "Cadeau",
+              "Peint",
+              "Mâché",
+              "Bulle"
+            ],
+            "aussi": []
+          }
+        ],
+        "bingo": {
+          "titre": "Bingo du téléfilm",
+          "cases": [
+            "Elle travaille trop, en ville",
+            "Il a une ferme et une chemise à carreaux",
+            "Une boulangerie à sauver avant le 24",
+            "Ils se rentrent dedans, café renversé",
+            "Un prince d'un pays inventé",
+            "La neige tombe pile au bon moment",
+            "Un enfant plus sage que les adultes",
+            "L'ex débarque sans prévenir",
+            "Bataille de boules de neige",
+            "Un vieux monsieur à barbe qui sait tout",
+            "Presque un bisou, interrompu",
+            "Concours de biscuits",
+            "Le sapin le plus grand du village",
+            "Un malentendu réglable en une phrase",
+            "Elle quitte son boulot par téléphone",
+            "Bisou final, fausse neige"
+          ],
+          "consigne": "Lance un téléfilm de Noël, n'importe lequel. Coche ce que tu vois. Quatre cases alignées : tu cries bingo."
+        },
+        "anecdotes": [
+          {
+            "texte": "L'île Christmas, dans l'océan Indien, doit son nom au calendrier : le capitaine William Mynors passe devant le 25 décembre 1643. Il n'a même pas pu y débarquer.",
+            "source": "https://www.historyhit.com/1643-christmas-island-gets-name/"
+          }
+        ]
+      },
+      "halloween": {
+        "tirage": {
+          "titre": "Ton rôle dans le film",
+          "textes": [
+            "Le premier parti : « Je reviens tout de suite. » Non.",
+            "Le sceptique : c'est sûrement le vent. Le vent a un couteau.",
+            "La survivante : tu avais lu le scénario. Respect.",
+            "Le chien : tu avais tout compris dès la première minute. Personne n'écoute.",
+            "Le twist : c'était toi depuis le début. Quelle surprise, même pour toi.",
+            "Le voisin louche : innocent, mais arrête de sourire comme ça.",
+            "La voiture : tu démarres toujours. Sauf ce soir.",
+            "Le bruit à la cave : tu ne fais rien de mal. Tu existes fort.",
+            "Le générique : tu arrives quand tout est fini, sur une très bonne chanson."
+          ]
+        },
+        "enquete": {
+          "titre": "Qui a hurlé à 3 h ?",
+          "pitch": "Week-end entre potes, maison isolée. Un hurlement réveille tout le monde. Quatre personnes jurent qu'elles dormaient.",
+          "suspects": [
+            "Basile",
+            "Fanny",
+            "Idriss",
+            "Lou"
+          ],
+          "objets": [
+            "chips",
+            "masque",
+            "couverture",
+            "guitare"
+          ],
+          "lieux": [
+            "salon",
+            "escalier",
+            "terrasse",
+            "couloir"
+          ],
+          "indices": [
+            {
+              "texte": "Il y a des miettes de chips dans tout le salon.",
+              "regle": [
+                "=",
+                "chips",
+                "salon"
+              ]
+            },
+            {
+              "texte": "Idriss ronflait sur la terrasse.",
+              "regle": [
+                "=",
+                "Idriss",
+                "terrasse"
+              ]
+            },
+            {
+              "texte": "Quelqu'un jouait de la guitare dans le couloir.",
+              "regle": [
+                "=",
+                "guitare",
+                "couloir"
+              ]
+            },
+            {
+              "texte": "Le masque n'est jamais sorti sur la terrasse.",
+              "regle": [
+                "!=",
+                "masque",
+                "terrasse"
+              ]
+            },
+            {
+              "texte": "Fanny ne sait pas tenir une guitare.",
+              "regle": [
+                "!=",
+                "Fanny",
+                "guitare"
+              ]
+            },
+            {
+              "texte": "Fanny n'a pas mis un pied au salon.",
+              "regle": [
+                "!=",
+                "Fanny",
+                "salon"
+              ]
+            },
+            {
+              "texte": "Lou ne supporte pas le bruit des chips.",
+              "regle": [
+                "!=",
+                "Lou",
+                "chips"
+              ]
+            }
+          ],
+          "preuve": [
+            "Quelqu'un a croisé un miroir avec un masque sur le nez.",
+            "masque"
+          ]
+        },
+        "anecdotes": [
+          {
+            "texte": "Halloween 1919, à Anoka, dans le Minnesota : au matin, des vaches se promènent dans la rue principale. L'année suivante, la ville organise un défilé pour occuper les farceurs.",
+            "source": "https://www.smithsonianmag.com/travel/what-makes-minnesota-town-halloween-capital-world-180973366/"
+          }
+        ]
+      },
+      "saint-valentin": {
+        "familles": [
+          {
+            "nom": "Ça se déclare",
+            "mots": [
+              "Flamme",
+              "Impôts",
+              "Naissance",
+              "Guerre"
+            ],
+            "aussi": []
+          },
+          {
+            "nom": "Ça s'échange",
+            "mots": [
+              "Numéros",
+              "Regards",
+              "Alliances",
+              "Vœux"
+            ],
+            "aussi": []
+          },
+          {
+            "nom": "Films d'amour",
+            "mots": [
+              "Titanic",
+              "Ghost",
+              "Grease",
+              "Love Actually"
+            ],
+            "aussi": []
+          },
+          {
+            "nom": "Petits noms doux",
+            "mots": [
+              "Chou",
+              "Puce",
+              "Trésor",
+              "Canard"
+            ],
+            "aussi": []
+          }
+        ],
+        "bingo": {
+          "titre": "Bingo de la romcom",
+          "cases": [
+            "Ils se détestent au début",
+            "La meilleure amie drôle et célibataire",
+            "Course à l'aéroport",
+            "Pluie, évidemment",
+            "Un appartement beaucoup trop grand",
+            "« Tu ne comprends pas ! »",
+            "Essayage de tenues en musique",
+            "Un pari stupide",
+            "Il court alors qu'il a un téléphone",
+            "Un mariage interrompu",
+            "Lunettes retirées, transformation totale",
+            "Discours devant des inconnus",
+            "Les inconnus applaudissent",
+            "Glace mangée au pot",
+            "Un mensonge qui dure une heure",
+            "« Six mois plus tard »"
+          ],
+          "consigne": "Lance une comédie romantique, seul ou à deux. Coche ce que tu vois. Quatre cases alignées : tu cries bingo."
+        },
+        "anecdotes": [
+          {
+            "texte": "À Vérone, on écrit encore à Juliette, celle de Roméo. Des milliers de lettres arrivent chaque année, et des bénévoles y répondent à la main.",
+            "source": "https://www.npr.org/transcripts/177027206"
+          }
+        ]
+      },
+      "paques": {
+        "tirage": {
+          "titre": "Le tirage du voyage",
+          "textes": [
+            "Le raccourci : il ne mène nulle part. La vue est incroyable.",
+            "Le retard : ton train aussi en a. Vous allez bien vous entendre.",
+            "La valise : trop pleine pour deux jours. Comme d'habitude.",
+            "Le détour : tu y trouveras la meilleure anecdote du voyage.",
+            "Le hublot : tu n'as pas réservé, tu l'auras quand même.",
+            "La carte postale : tu l'achètes, tu l'écris, elle dort dans ton sac pour toujours.",
+            "La rencontre : quelqu'un qui cherche aussi la sortie. Restez en contact.",
+            "La sieste : prévue vingt minutes. Bonne nuit.",
+            "Le retour : tu rentres avec du sable dans un livre et de très bonnes idées."
+          ]
+        },
+        "dessin": {
+          "indice": "Elle est sous terre, et le lapin a déjà son adresse.",
+          "nom": "une carotte",
+          "modele": [
+            "...##..#..##...",
+            "....##.#.##....",
+            ".....#####.....",
+            "......###......",
+            "...#########...",
+            "...#########...",
+            "...###..####...",
+            "....#######....",
+            "....#######....",
+            "....##..###....",
+            ".....#####.....",
+            ".....#####.....",
+            "......###......",
+            "......###......",
+            ".......#......."
+          ]
+        },
+        "anecdotes": [
+          {
+            "texte": "En Norvège, Pâques est la saison des polars. La tradition remonte à 1923 : en une d'un journal, la pub d'un roman ressemblait à un vrai fait divers.",
+            "source": "https://www.sciencenorway.no/christianity-history-tradition/how-did-crime-fiction-become-a-norwegian-easter-tradition/2344752"
+          }
+        ]
+      },
+      "fete-musique": {
+        "bingo": {
+          "titre": "Bingo du karaoké",
+          "cases": [
+            "« Moi, je ne chante pas »",
+            "La même personne chante quatre fois",
+            "Céline Dion, trop haut",
+            "Un duo que personne n'avait répété",
+            "Quelqu'un connaît la chorégraphie",
+            "Micro trop près, oreilles perdues",
+            "Un rap abandonné au deuxième couplet",
+            "Le timide qui chante très bien",
+            "Toute la salle sur le refrain",
+            "Une chanson de Disney, à fond",
+            "Paroles inventées avec assurance",
+            "Larsen",
+            "Quelqu'un filme, hélas",
+            "Solo instrumental de deux minutes, gênant",
+            "Une chanson triste à minuit",
+            "« Allez, la dernière »"
+          ]
+        },
+        "enquete": {
+          "titre": "Qui a volé le micro ?",
+          "pitch": "Soirée karaoké. Juste avant le tube que tout le monde attendait, le micro disparaît.",
+          "suspects": [
+            "Ambre",
+            "Rayan",
+            "Gaspard",
+            "Mireille"
+          ],
+          "objets": [
+            "parapluie",
+            "sac banane",
+            "éventail",
+            "lunettes"
+          ],
+          "lieux": [
+            "vestiaire",
+            "comptoir",
+            "loge",
+            "piste"
+          ],
+          "indices": [
+            {
+              "texte": "Mireille n'a pas quitté la piste de danse. À 74 ans.",
+              "regle": [
+                "=",
+                "Mireille",
+                "piste"
+              ]
+            },
+            {
+              "texte": "Il faisait si chaud en loge qu'un éventail y a servi.",
+              "regle": [
+                "=",
+                "éventail",
+                "loge"
+              ]
+            },
+            {
+              "texte": "Le sac banane est resté posé au comptoir.",
+              "regle": [
+                "=",
+                "sac banane",
+                "comptoir"
+              ]
+            },
+            {
+              "texte": "Parapluie interdit sur la piste.",
+              "regle": [
+                "!=",
+                "parapluie",
+                "piste"
+              ]
+            },
+            {
+              "texte": "Rayan n'a jamais eu d'éventail entre les mains.",
+              "regle": [
+                "!=",
+                "Rayan",
+                "éventail"
+              ]
+            },
+            {
+              "texte": "Rayan a gardé sa veste : pas de passage au vestiaire.",
+              "regle": [
+                "!=",
+                "Rayan",
+                "vestiaire"
+              ]
+            },
+            {
+              "texte": "Ambre n'a pas eu accès à la loge. Elle l'a mal pris.",
+              "regle": [
+                "!=",
+                "Ambre",
+                "loge"
+              ]
+            }
+          ],
+          "preuve": [
+            "Le micro était caché dans un parapluie fermé.",
+            "parapluie"
+          ]
+        },
+        "anecdotes": [
+          {
+            "texte": "La chanson enregistrée la plus courte au monde, selon le Guinness, dure 1,316 seconde : « You Suffer », de Napalm Death. Elle a quand même des paroles.",
+            "source": "https://www.loudersound.com/music/tracks-singles/napalm-death-story-behind-the-song-you-suffer"
+          }
+        ]
+      }
     }
   }
 }

@@ -107,7 +107,7 @@
       quiz: 'Trois secondes par carte, pas plus. Suis ton instinct. La vraie histoire est à la fin du carnet.',
       familles: 'Seize mots, quatre familles de quatre. Une couleur par famille. Attention : certains mots font semblant d\'aller ailleurs.',
       dessin: 'Du pixel art à l\'aveugle. Chaque nombre : une suite de cases à noircir, dans l\'ordre, avec au moins une case vide entre deux suites. Indice : ' + (section.indice || ''),
-      bingo: 'Emporte la page avec toi. Coche ce qui arrive en vrai. Quatre cases alignées : tu cries bingo, même si c\'est gênant.',
+      bingo: section.consigne || 'Emporte la page avec toi. Coche ce qui arrive en vrai. Quatre cases alignées : tu cries bingo, même si c\'est gênant.',
       enquete: section.enquete && section.enquete.pitch + ' Un objet et un lieu par personne : croix pour non, rond pour oui.'
     }[section.kind];
   }
@@ -115,7 +115,7 @@
   function bingoContenu(section) {
     return (
       '<div class="bingo carte">' + section.cases.map(function (c) { return '<span>' + texte(c) + '</span>'; }).join('') + '</div>' +
-      '<div class="score"><h3>Verdict</h3><ul><li><b>1 ligne</b> Journée normale.</li><li><b>3 lignes</b> Tu attires ce genre de choses.</li>' +
+      '<div class="score"><h3>Verdict</h3><ul><li><b>1 ligne</b> Rien d\'anormal.</li><li><b>3 lignes</b> Tu attires ce genre de choses.</li>' +
       '<li><b>Tout</b> Ce n\'est plus un bingo, c\'est un documentaire.</li></ul></div>'
     );
   }
@@ -155,27 +155,28 @@
     }).join('') + '</div>';
   }
 
-  /** Une page par vrai ou faux ; les jeux dessinés se répartissent dessous. */
+  /** Les réponses d'info ou mytho, puis les jeux : dessous s'ils tiennent, sinon sur leur propre page. */
   function reponsesPages(carnet, options, startPageNumber) {
-    var quiz = carnet.sections.filter(function (s) { return s.kind === 'quiz'; });
+    var quiz = carnet.sections.filter(function (s) { return s.kind === 'quiz'; })[0];
     var jeux = carnet.sections.filter(function (s) { return s.jeu; });
-    var parPage = Math.ceil(jeux.length / Math.max(quiz.length, 1));
-    return (quiz.length ? quiz : [null]).map(function (section, i) {
-      return H.pageShell(carnet, options, {
-        number: startPageNumber + i,
-        titre: 'Réponses des jeux',
-        meta: section ? 'Info ou mytho' : 'Ravitaillement',
-        theme: section ? section.theme : carnet.theme,
-        className: 'page-reponses',
-        content:
-          (section
-            ? '<ol class="reponses">' + section.questions.map(function (q, k) {
-                return '<li><b>' + (k + 1) + '</b><p><strong>' + texte(q.affirmation) + '</strong>' + (q.vrai ? '<em>Info</em> ' : '<em>Mytho</em> ') + texte(q.reponse) + '</p></li>';
-              }).join('') + '</ol>'
-            : '') +
-          miniJeux(jeux.slice(i * parPage, (i + 1) * parPage))
-      });
-    });
+    var pages = [];
+    function ajoute(meta, contenu) {
+      pages.push(H.pageShell(carnet, options, {
+        number: startPageNumber + pages.length, titre: 'Réponses des jeux', meta: meta, className: 'page-reponses', content: contenu
+      }));
+    }
+    var reponses = quiz
+      ? '<ol class="reponses">' + quiz.questions.map(function (q, k) {
+        return '<li><b>' + (k + 1) + '</b><p><strong>' + texte(q.affirmation) + '</strong>' + (q.vrai ? '<em>Info</em> ' : '<em>Mytho</em> ') + texte(q.reponse) + '</p></li>';
+      }).join('') + '</ol>'
+      : '';
+    if (quiz && jeux.length > 3) {
+      ajoute('Info ou mytho', reponses);
+      ajoute('Ravitaillement', '<div class="jeux-seuls">' + miniJeux(jeux) + '</div>');
+    } else {
+      ajoute(quiz ? 'Info ou mytho' : 'Ravitaillement', reponses + miniJeux(jeux));
+    }
+    return pages;
   }
 
   /** Le chiffre clé n'est jamais imprimé ici : c'est au joueur de le trouver. */
