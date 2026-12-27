@@ -1,0 +1,55 @@
+.duel { --kaz: var(--citron); --sur-vif: var(--lilas-encre); --papier: var(--blanc); display: grid; gap: var(--space-5); justify-items: center; padding: var(--space-5) var(--space-4) var(--space-7); }
+.duel > * { width: 100%; max-width: 460px; }
+.entete { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--space-4); }
+.titre { font-size: clamp(3rem, 14vw, 5rem); line-height: 1.1; }
+.kaz { flex: none; width: 92px; }
+.kaz svg { display: block; width: 100%; height: auto; }
+
+.depart, .jeu, .resultat { display: grid; gap: var(--space-4); }
+.regle { font-size: var(--fs-lead); font-weight: var(--weight-medium); }
+.regles { display: grid; gap: var(--space-2); padding-left: 1.2em; }
+.cible { display: flex; justify-content: space-between; align-items: center; padding: var(--space-3) var(--space-5); border-radius: var(--radius-m); background: var(--lilas-encre); color: var(--lilas); font-weight: var(--weight-medium); }
+.cible strong { font-size: 3.5rem; line-height: 1.2; }
+
+.chronos { display: flex; justify-content: space-between; align-items: center; }
+.chronos > :first-child { font-size: 3.5rem; line-height: 1.1; }
+.chronos > :last-child { text-align: right; }
+
+.grille { display: grid; grid-template-columns: repeat(6, 1fr); aspect-ratio: 1; border: 3px solid currentColor; border-radius: 10%; overflow: hidden; background: var(--blanc); }
+.case { display: grid; place-items: center; min-width: 0; border: solid var(--lilas); border-width: 0 1.5px 1.5px 0; background: var(--blanc); color: var(--lilas-encre); font-size: clamp(1.5rem, 7vw, 2.1rem); line-height: 1; font-variant-numeric: tabular-nums; }
+.case:nth-child(6n) { border-right: 0; }
+.case:nth-child(n + 31) { border-bottom: 0; }
+.case:nth-child(6n + 3) { border-right: 3px solid var(--lilas-encre); }
+.case:nth-child(n + 7):nth-child(-n + 12), .case:nth-child(n + 19):nth-child(-n + 24) { border-bottom: 3px solid var(--lilas-encre); }
+.donnee { background: color-mix(in srgb, var(--lilas) 35%, var(--blanc)); font-weight: var(--weight-medium); }
+.pareille { background: var(--citron); }
+.choisie { background: var(--lilas-encre); color: var(--blanc); }
+.faux { color: var(--erreur); text-decoration: underline wavy 2px; text-underline-offset: 0.15em; }
+.choisie.faux { color: var(--blanc); }
+.case:focus-visible { outline: 3px solid var(--citron); outline-offset: -6px; }
+
+.pave { display: grid; grid-template-columns: repeat(6, 1fr); gap: var(--space-2); }
+.touche { min-height: 60px; border-radius: var(--radius-s); background: var(--lilas-encre); color: var(--lilas); font-size: 1.75rem; line-height: 1; transition: scale var(--dur-fast) var(--ease); }
+.touche:active { scale: 0.92; }
+
+.verdict { display: grid; font-size: var(--fs-lead); font-weight: var(--weight-medium); line-height: var(--lh-tight); outline: none; animation: arrive var(--dur-base) var(--ease-rebond); }
+.verdict > span { font-size: clamp(6rem, 32vw, 9rem); line-height: 1.1; }
+@keyframes arrive { from { opacity: 0; scale: 0.9; } }
+.gage { display: grid; padding: var(--space-4) var(--space-5); border-radius: var(--radius-m); background: var(--citron); color: var(--citron-encre); font-size: var(--fs-h3); font-weight: var(--weight-medium); line-height: var(--lh-tight); rotate: -1.2deg; }
+.motif { justify-self: center; margin: 0; font-size: 1.6rem; line-height: 1.15; letter-spacing: 0.06em; }
+.envoi:empty { display: none; }
+.envoi { font-weight: var(--weight-medium); overflow-wrap: anywhere; }
+.demain a { font-weight: var(--weight-medium); text-decoration: underline; }
+
+.suite { display: grid; gap: var(--space-6); padding-block: var(--space-7) var(--section-y); max-width: 960px; }
+.offre { display: grid; gap: var(--space-4); align-content: center; justify-items: start; }
+.offre h2 { font-size: var(--fs-h2); color: var(--rouge); }
+.offre > p { max-width: 44ch; font-size: var(--fs-lead); }
+.starter { width: 100%; max-width: 440px; }
+.starter summary { min-height: var(--control-m); display: list-item; align-content: center; font-weight: var(--weight-medium); color: var(--rouge); cursor: pointer; }
+.starter[open] summary { margin-bottom: var(--space-3); }
+
+@media (min-width: 768px) {
+  .duel { padding-block: var(--space-7) var(--space-8); }
+  .suite { grid-template-columns: 1fr 1.3fr; }
+}

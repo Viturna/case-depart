@@ -25,7 +25,7 @@ const OUT = path.join(__dirname, '..', 'out', 'pdf');
 const FORMATS = ['A4', 'A5-livret'];
 const EDITION = 'edition-2026';
 /** Les fêtes dont la première vente tombe en 2027. */
-const EDITIONS = { 'saint-valentin': 'edition-2027' };
+const EDITIONS = { 'saint-valentin': 'edition-2027', paques: 'edition-2027', 'fete-musique': 'edition-2027' };
 
 /** Tous les carnets vendus. Le slug sert de graine : le changer change les grilles. */
 const CARNETS = [

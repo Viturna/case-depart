@@ -110,6 +110,7 @@ b{font-size:30px}h1{font-family:Anton;font-weight:400;line-height:1.12;letter-sp
 p{font-size:32px;line-height:1.3;max-width:560px}
 img{position:absolute;width:400px;border-radius:18px}
 .n1 img{left:742px;top:58px;transform:rotate(5deg)}
+.n2 img{width:350px;top:80px}.n2 img:nth-child(1){left:680px;transform:rotate(-9deg)}.n2 img:nth-child(2){left:870px;transform:rotate(9deg)}
 .n3 img{width:330px;top:92px}
 .n3 img:nth-child(1){left:690px;transform:rotate(-13deg)}.n3 img:nth-child(2){left:884px;transform:rotate(13deg)}.n3 img:nth-child(3){left:790px;top:70px;transform:rotate(-1deg)}`;
 
@@ -137,14 +138,15 @@ async function main() {
     }
     fs.writeFileSync(path.join(RACINE, 'data', 'apercus.json'), `${JSON.stringify(apercus, null, 2)}\n`);
 
-    const trio = ['carnet-paques', 'carnet-halloween', 'carnet-noel'].map((s) => couvertures[s]);
+    const trio = ['carnet-noel', 'carnet-halloween', 'carnet-saint-valentin'].map((s) => couvertures[s]);
     // Sur le fond vif, l'encre est la plus foncée des deux couleurs du thème.
     const teinte = (slug) => {
       const cc = themes[slug].coverColors;
       return { coverColors: { vif: cc.vif, sombre: cc.titre } };
     };
+    const lots = { 'duo-saint-valentin': ['carnet-saint-valentin', 'tour-de-l-annee'].map((s) => couvertures[s]) };
     const cartes = {
-      accueil: { titre: 'Remplis les cases,\nvide ta tête', texte: 'Carnets de sudoku à imprimer et grilles à jouer en ligne.', theme: teinte('carnet-noel'), couvertures: trio },
+      accueil: { titre: 'Remplis les cases,\nvide ta tête', texte: 'Carnets de sudoku à imprimer et grilles à jouer en ligne.', theme: teinte('carnet-saint-valentin'), couvertures: trio },
       carnets: { titre: 'Tous les carnets\nde sudoku', texte: 'Un thème pour chaque fête, à imprimer en A4 ou en A5 livret.', theme: teinte('tour-de-l-annee'), couvertures: trio },
       jouer: { titre: 'La grille\ndu jour', texte: 'Un sudoku en ligne gratuit, trois niveaux et un chrono.', theme: teinte('carnet-paques'), couvertures: [path.join(travail, 'carnet-paques-grille.png')] }
     };
@@ -153,8 +155,8 @@ async function main() {
       cartes[p.slug] = {
         titre: p.nom.replace(' — ', '\n').replace(/^Carnet (de |d'|Tour|Fête)?/, (m, suite) => (/^(Tour|Fête)/.test(suite || '') ? `Carnet\n${suite}` : `${m.trim()}${m.endsWith("'") ? '' : '\n'}`)),
         texte: p.prix === 0 ? `${p.grilles} de sudoku à imprimer, offertes.` : `${p.grilles} de sudoku à imprimer, en PDF.`,
-        theme: teinte(seul ? p.slug : 'tour-de-l-annee'),
-        couvertures: seul ? [seul] : trio
+        theme: teinte(seul ? p.slug : p.theme === 'multi' ? 'tour-de-l-annee' : `carnet-${p.theme}`),
+        couvertures: seul ? [seul] : lots[p.slug] || trio
       };
     }
     const noms = Object.keys(cartes);

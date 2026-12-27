@@ -5,17 +5,21 @@ import ThemeCover from './ThemeCover';
 import { getTheme } from '@/lib/themes';
 import type { ProductItem } from './Card';
 
-const EVENTAIL = [
-  { slug: 'carnet-saint-valentin', nom: 'Carnet Saint-Valentin', theme: 'saint-valentin' },
-  { slug: 'carnet-halloween', nom: 'Carnet d’Halloween', theme: 'halloween' },
-  { slug: 'carnet-noel', nom: 'Carnet de Noël', theme: 'noel' },
-];
+const VALENTIN = { slug: 'carnet-saint-valentin', nom: 'Carnet Saint-Valentin', theme: 'saint-valentin' };
+const EVENTAILS: Record<string, typeof VALENTIN[]> = {
+  'la-collection': [
+    VALENTIN,
+    { slug: 'carnet-halloween', nom: 'Carnet d’Halloween', theme: 'halloween' },
+    { slug: 'carnet-noel', nom: 'Carnet de Noël', theme: 'noel' },
+  ],
+  'duo-saint-valentin': [VALENTIN, { slug: 'tour-de-l-annee', nom: 'Le Tour de l’année', theme: 'multi' }],
+};
 
-// La Collection : trois couvertures en éventail, dans une boîte positionnée par le parent.
-export function Eventail({ className = '' }: { className?: string }) {
+// Un lot de carnets : ses couvertures en éventail, dans une boîte positionnée par le parent.
+export function Eventail({ slug, className = '' }: { slug: string; className?: string }) {
   return (
     <div className={`${styles.eventail} ${className}`}>
-      {EVENTAIL.map((c) => <ThemeCover key={c.slug} product={c} className={styles.cover} />)}
+      {EVENTAILS[slug]?.map((c) => <ThemeCover key={c.slug} product={c} className={styles.cover} />)}
     </div>
   );
 }
@@ -29,8 +33,8 @@ export default function ProductCard({ product, href }: { product: ProductItem; h
     <article style={{ '--curseur': theme.fonce } as React.CSSProperties}>
       <Link href={href ?? `/carnets/${product.slug}`} className={styles.link}>
         <div className={styles.visual} style={{ '--fond': theme.bg } as React.CSSProperties}>
-          {product.slug === 'la-collection' ? (
-            <Eventail />
+          {product.slug in EVENTAILS ? (
+            <Eventail slug={product.slug} />
           ) : (
             <ThemeCover product={product} className={styles.cover} />
           )}

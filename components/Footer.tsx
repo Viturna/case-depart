@@ -11,14 +11,15 @@ const cols = [
     title: 'Carnets',
     links: [
       { label: 'Tous les carnets', href: '/carnets' },
-      { label: 'Carnet de Noël', href: '/carnets/carnet-noel' },
-      { label: "Carnet d'Halloween", href: '/carnets/carnet-halloween' },
-      { label: 'La Collection', href: '/carnets/la-collection' },
+      { label: 'Carnet Saint-Valentin', href: '/carnets/carnet-saint-valentin' },
+      { label: 'Duo Saint-Valentin', href: '/carnets/duo-saint-valentin' },
+      { label: 'Tour de l’année', href: '/carnets/tour-de-l-annee' },
     ],
   },
   {
     title: 'Jouer',
     links: [
+      { label: 'Le Duel', href: '/duel' },
       { label: 'Grille du jour', href: '/jouer' },
       { label: 'Pass Podium', href: '/jouer#podium' },
       { label: 'Les 3 niveaux', href: '/#niveaux' },
@@ -104,7 +105,7 @@ export default function Footer() {
           <Split className={styles.wordmark} lines={['Case Départ']} />
         </div>
         <div className={`label ${styles.bottom}`}>
-          <span>© 2026 Case Départ</span>
+          <span>© Case Départ</span>
           <span>Échauffement · Sprint · Marathon</span>
           <Link href="/cgv" className={styles.link}>Conditions de vente</Link>
           <Link href="/mentions-legales" className={styles.link}>Mentions légales</Link>

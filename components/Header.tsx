@@ -8,6 +8,7 @@ import Logo from './Logo';
 import { useCart } from '@/context/CartContext';
 
 const navLinks = [
+  { label: 'Le Duel', href: '/duel' },
   { label: 'Carnets', href: '/carnets' },
   { label: 'Jouer', href: '/jouer' },
   { label: 'Pass Podium', href: '/jouer#podium' },

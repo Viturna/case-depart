@@ -6,6 +6,7 @@ import { useCart } from '@/context/CartContext';
 import AccordAchat from './AccordAchat';
 import Button from './Button';
 import Doodle from './Doodle';
+import { mesure } from '@/lib/mesure';
 
 const ERREUR_PAIEMENT = 'Le paiement n’a pas pu démarrer. Rien n’a été débité : réessaie dans un instant.';
 
@@ -56,6 +57,7 @@ export default function CartDrawer() {
 
       const data = await response.json();
       if (response.ok && data.url) {
+        mesure('paiement_ouvert');
         window.location.href = data.url;
       } else {
         setErrorMessage(data.error || ERREUR_PAIEMENT);

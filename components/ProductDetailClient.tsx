@@ -40,7 +40,7 @@ const APERCUS = apercusData as Record<string, {
   parcours: { titre: string; de: number; a: number; texte: string }[];
 }>;
 
-/** La Collection n'a pas de PDF à elle : ses pages intérieures viennent du Tour de l'année. */
+/** Un lot n'a pas de PDF à lui : ses pages intérieures viennent du Tour de l'année. */
 const apercuSlug = (product: ProductItem) => (product.slug in APERCUS ? product.slug : 'tour-de-l-annee');
 
 function legende(id: PageId, product: ProductItem) {
@@ -84,7 +84,7 @@ function Page({ id, product, sizes, priority }: { id: PageId; product: ProductIt
   if (id === 'couv') {
     return product.slug in APERCUS
       ? <ThemeCover product={product} className={styles.couverture} sizes={sizes} priority={priority} />
-      : <Eventail className={styles.eventail} />;
+      : <Eventail slug={product.slug} className={styles.eventail} />;
   }
   return (
     <Image

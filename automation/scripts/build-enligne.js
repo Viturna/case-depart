@@ -80,9 +80,14 @@ function parcours(config) {
 // Le Starter est gratuit et sans commande : il ne se joue pas en ligne.
 const enLigne = () => Object.fromEntries(CARNETS.filter((c) => c.type !== 'starter').map((c) => [c.slug, parcours(c)]));
 
-module.exports = { enLigne, SORTIE };
+/** La mascotte du Duel, casquette sur la tête. */
+const SORTIE_KAZ = path.join(__dirname, '..', '..', 'data', 'kaz.json');
+const mascotte = () => Object.fromEntries(['content', 'fete', 'malin', 'ko', 'choc'].map((h) => [h, kaz({ slug: 'multi-theme' }, h)]));
+
+module.exports = { enLigne, SORTIE, mascotte, SORTIE_KAZ };
 
 if (require.main === module) {
   fs.writeFileSync(SORTIE, JSON.stringify(enLigne(), null, 1) + '\n');
+  fs.writeFileSync(SORTIE_KAZ, JSON.stringify(mascotte(), null, 1) + '\n');
   console.log(`${path.relative(process.cwd(), SORTIE)}  ${Math.round(fs.statSync(SORTIE).size / 1024)} Ko`);
 }

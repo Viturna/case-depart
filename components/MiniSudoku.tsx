@@ -85,7 +85,7 @@ export default function MiniSudoku() {
             <p>Tête vidée en {temps} s. Bravo !</p>
             <p className={styles.actions}>
               <button type="button" className={styles.lien} onClick={rejouer}>Encore une</button>
-              <Link href="/jouer" className={styles.lien}>Passer au 9×9</Link>
+              <Link href="/duel" className={styles.lien}>Passer au Duel</Link>
             </p>
           </>
         ) : (

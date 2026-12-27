@@ -1647,7 +1647,7 @@
    "defi": "Boss final. À deux et sans dispute : là, c'est du sérieux."
   }
  ],
- "paques-edition-2026": [
+ "paques-edition-2027": [
   {
    "type": "grille",
    "label": "E01",
@@ -1758,22 +1758,22 @@
    },
    "kaz": "<svg class=\"kaz \" viewBox=\"0 0 120 142\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><g stroke=\"var(--sur-vif)\"><path d=\"M24 88Q10 92 8 104M96 82Q110 74 112 58\"/><path d=\"M46 116v18h-9M74 116v18h9\"/></g><rect x=\"24\" y=\"44\" width=\"72\" height=\"72\" rx=\"17\" fill=\"var(--kaz)\"/><circle cx=\"47\" cy=\"76\" r=\"4\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"73\" cy=\"76\" r=\"4\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M48 90q12 12 24 0\"/><g stroke=\"var(--sur-vif)\" fill=\"var(--papier)\"><path d=\"M40 46Q26 8 40 3 54 4 52 46ZM68 46Q66 4 80 3 94 8 80 46Z\"/><path d=\"M41 36Q36 18 41 12M79 36Q84 18 79 12\"/></g></svg>",
    "mots": [
+    "noir",
+    "Cloche",
+    "Escargot",
+    "Question",
+    "Téléphone",
+    "Congé",
+    "au lait",
     "Huître",
+    "Noix",
+    "praliné",
+    "Carrelage",
+    "Alarme",
+    "blanc",
     "Réveil",
     "Lapin",
-    "Congé",
-    "praliné",
-    "Noix",
-    "au lait",
-    "Question",
-    "noir",
-    "Œuf",
-    "Cloche",
-    "blanc",
-    "Téléphone",
-    "Escargot",
-    "Alarme",
-    "Carrelage"
+    "Œuf"
    ],
    "familles": [
     {
@@ -1896,7 +1896,7 @@
    "type": "grille",
    "label": "S10",
    "defi": "Au pouce, téléphone dans une main, boisson dans l'autre.",
-   "etoile": 31
+   "etoile": 32
   },
   {
    "type": "tirage",
@@ -1923,7 +1923,7 @@
     "Le dernier chocolat : tout le monde te veut. Reste digne."
    ],
    "grille": "S10",
-   "etoile": 31
+   "etoile": 32
   },
   {
    "type": "enquete",
@@ -2202,7 +2202,7 @@
    "defi": "Passe le téléphone à ton voisin toutes les cinq cases."
   }
  ],
- "fete-musique-edition-2026": [
+ "fete-musique-edition-2027": [
   {
    "type": "grille",
    "label": "E01",
@@ -2313,22 +2313,22 @@
    },
    "kaz": "<svg class=\"kaz \" viewBox=\"0 0 120 142\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><g stroke=\"var(--sur-vif)\"><path d=\"M24 88Q10 92 8 104M96 82Q110 74 112 58\"/><path d=\"M46 116v18h-9M74 116v18h9\"/></g><rect x=\"24\" y=\"44\" width=\"72\" height=\"72\" rx=\"17\" fill=\"var(--kaz)\"/><circle cx=\"47\" cy=\"76\" r=\"4\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"73\" cy=\"76\" r=\"4\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M48 90q12 12 24 0\"/><g stroke=\"var(--sur-vif)\" fill=\"var(--papier)\"><path d=\"M22 72Q18 26 60 26T98 72\" fill=\"none\" stroke-width=\"7\"/><rect x=\"12\" y=\"62\" width=\"15\" height=\"28\" rx=\"7\"/><rect x=\"93\" y=\"62\" width=\"15\" height=\"28\" rx=\"7\"/></g></svg>",
    "mots": [
-    "Harpe",
-    "Angèle",
-    "Raquette",
     "Guitare",
-    "Mi",
-    "Rihanna",
-    "Do",
-    "Stromae",
-    "Si",
-    "Adele",
+    "Raquette",
     "Sol",
-    "Pont",
-    "Ring",
-    "Refrain",
+    "Si",
+    "Stromae",
+    "Rihanna",
     "Intro",
-    "Couplet"
+    "Ring",
+    "Angèle",
+    "Couplet",
+    "Mi",
+    "Harpe",
+    "Refrain",
+    "Pont",
+    "Adele",
+    "Do"
    ],
    "familles": [
     {
@@ -2451,7 +2451,7 @@
    "type": "grille",
    "label": "S10",
    "defi": "Un seul bloc à la fois, dans l'ordre. Tricher, c'est sauter un bloc.",
-   "etoile": 50
+   "etoile": 17
   },
   {
    "type": "tirage",
@@ -2478,7 +2478,7 @@
     "Le triangle : une seule note en deux heures. La bonne. Légende."
    ],
    "grille": "S10",
-   "etoile": 50
+   "etoile": 17
   },
   {
    "type": "enquete",

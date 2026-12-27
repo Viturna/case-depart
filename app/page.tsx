@@ -13,6 +13,9 @@ import Split from '@/components/Split';
 import ScrollText from '@/components/ScrollText';
 import OrderSuccessBanner from '@/components/OrderSuccessBanner';
 import type { ProductItem } from '@/components/Card';
+import Kaz from '@/components/Kaz';
+import ThemeCover from '@/components/ThemeCover';
+import { SAISON } from '@/lib/saison';
 import { getTheme } from '@/lib/themes';
 import productsData from '@/data/products.json';
 import JsonLd from '@/components/JsonLd';
@@ -22,7 +25,7 @@ import styles from './page.module.css';
 export const metadata = pageMeta({
   title: 'Carnets de sudoku à imprimer et sudoku en ligne | Case Départ',
   absolute: true,
-  description: 'Des carnets de sudoku à imprimer pour Noël, Halloween, Pâques et le reste de l’année, et une grille gratuite à jouer en ligne chaque jour.',
+  description: 'Des carnets de sudoku à imprimer pour la Saint-Valentin, Noël, Halloween et le reste de l’année, et un duel gratuit à jouer chaque jour contre tes potes.',
   path: '/',
   image: 'accueil',
 });
@@ -52,7 +55,11 @@ const schema = {
 const products = productsData as ProductItem[];
 const bySlug = (s: string) => products.find((p) => p.slug === s)!;
 
-const featured = ['carnet-noel', 'carnet-halloween', 'tour-de-l-annee', 'carnet-saint-valentin', 'carnet-paques', 'la-collection'].map(bySlug);
+const carnetSaison = bySlug(SAISON.carnet);
+const duoSaison = bySlug(SAISON.duo);
+const saison = getTheme(carnetSaison.theme);
+
+const featured = ['carnet-saint-valentin', 'duo-saint-valentin', 'tour-de-l-annee', 'carnet-paques', 'carnet-noel', 'carnet-halloween'].map(bySlug);
 
 const niveaux = [
   { slug: 'echauffement', nom: 'Échauffement', ton: 'ton-menthe', texte: 'Pour se dérouiller les neurones avec un café. Personne ne juge.' },
@@ -70,29 +77,16 @@ const etapes = [
 const gamme: { label: string; slugs: string[]; note: string }[] = [
   { label: 'Gratuit', slugs: ['le-starter'], note: '3 grilles et un dessin caché contre ton e-mail. On appelle ça une mise en jambe.' },
   { label: 'Petit pack', slugs: ['etape-noel'], note: '10 grilles d’un seul niveau, pour tester sans s’engager.' },
-  { label: 'Produit phare', slugs: ['carnet-noel', 'carnet-halloween', 'carnet-saint-valentin', 'carnet-paques', 'tour-de-l-annee'], note: '30 grilles sur 3 niveaux, corrections et ravitaillements inclus.' },
-  { label: 'Bundle', slugs: ['la-collection'], note: 'Tous les carnets, d’un coup. Pour celles et ceux qui ne font rien à moitié.' },
-];
-
-const avis = [
-  { texte: 'J’ai commencé par l’Échauffement. Trois semaines plus tard, je fais le Marathon au petit-déj.', auteur: 'Une lectrice, 34 ans', note: 5, ton: 'ton-rose' },
-  { texte: 'On m’a placé en dernier dans chaque grille. Je ne regrette rien.', auteur: 'Le 9', note: 5, ton: 'ton-ciel' },
-  { texte: 'Le carnet d’Halloween m’a fait plus peur que mon relevé bancaire.', auteur: 'Un lecteur, 41 ans', note: 4, ton: 'ton-peche' },
+  { label: 'Produit phare', slugs: ['carnet-saint-valentin', 'tour-de-l-annee', 'carnet-noel', 'carnet-halloween', 'carnet-paques'], note: '30 grilles sur 3 niveaux, corrections et ravitaillements inclus.' },
+  { label: 'Lots', slugs: ['duo-saint-valentin', 'la-collection'], note: 'Plusieurs carnets d’un coup. Pour celles et ceux qui ne font rien à moitié.' },
 ];
 
 const faq = [
   { question: 'Comment je reçois mon carnet ?', answer: 'Par e-mail, en PDF, juste après le paiement. Tu l’imprimes chez toi en A4 ou en A5 livret, ou tu joues ses grilles et ses ravitaillements en ligne depuis ton compte.' },
   { question: 'Il me faut une imprimante couleur ?', answer: 'Non. Les grilles sont pensées pour le noir et blanc. Seules la couverture et les ravitaillements profitent de la couleur.' },
+  { question: 'Le Duel, c’est quoi ?', answer: 'Un mini-sudoku 6×6 par jour, le même pour tout le monde. Tu le finis, tu envoies ton temps à quelqu’un, et le perdant prend un gage. C’est gratuit et sans compte.' },
   { question: 'Le jeu en ligne, c’est quoi ?', answer: 'Des grilles à jouer dans le navigateur, avec chrono et classement. Le Pass Podium ajoute l’accès illimité et le défi du lundi.' },
 ];
-
-function Stars({ n }: { n: number }) {
-  return (
-    <span className={styles.stars} role="img" aria-label={`Note : ${n} sur 5`}>
-      {'★'.repeat(n)}<span className={styles.vide}>{'★'.repeat(5 - n)}</span>
-    </span>
-  );
-}
 
 export default function HomePage() {
   return (
@@ -122,11 +116,11 @@ export default function HomePage() {
                 lines={['Remplis', 'les cases,', 'vide ta tête.']}
               />
               <p className={styles.heroText}>
-                Des carnets de sudoku à imprimer et des grilles à jouer en ligne. Un thème pour chaque fête de l’année.
+                Un mini-duel gratuit chaque jour contre tes potes, et des carnets de sudoku à imprimer pour chaque fête de l’année.
               </p>
               <div className={styles.heroCta}>
-                <Button href="/carnets" size="lg">Voir les carnets</Button>
-                <Button href="/jouer" size="lg" variant="secondary">Jouer en ligne</Button>
+                <Button href="/duel" size="lg">Défier un pote</Button>
+                <Button href="/carnets" size="lg" variant="secondary">Voir les carnets</Button>
               </div>
             </div>
             <div className={styles.heroJeu}><MiniSudoku /></div>
@@ -134,6 +128,23 @@ export default function HomePage() {
         </section>
 
         <Bandeau />
+
+        {/* Le carnet du moment, réglé dans lib/saison.ts */}
+        <section className="bloc ton-rose" style={{ '--curseur': saison.fonce } as React.CSSProperties} aria-labelledby="saison-titre">
+          <div className={`container ${styles.saisonInner}`}>
+            <div className={styles.saisonTexte}>
+              <Split as="h2" id="saison-titre" className={`title ${styles.h2}`} lines={SAISON.titre} />
+              <p>{SAISON.texte}</p>
+              <div className={styles.heroCta}>
+                <Button href={`/carnets/${carnetSaison.slug}`} size="lg">{carnetSaison.nom} · {carnetSaison.prixAffiche}</Button>
+                <Button href={`/carnets/${duoSaison.slug}`} size="lg" variant="secondary">{duoSaison.nom} · {duoSaison.prixAffiche}</Button>
+              </div>
+            </div>
+            <Link href={`/carnets/${carnetSaison.slug}`} className={styles.saisonCouv} tabIndex={-1} aria-hidden="true">
+              <ThemeCover product={carnetSaison} sizes="(min-width: 768px) 380px, 60vw" />
+            </Link>
+          </div>
+        </section>
 
         {/* À la une */}
         <section className={`container ${styles.section}`} aria-labelledby="une-titre">
@@ -150,8 +161,25 @@ export default function HomePage() {
           </div>
         </section>
 
+        {/* Le Duel */}
+        <section className="bloc ton-lilas" aria-labelledby="duel-titre">
+          <div className={`container ${styles.duelInner}`}>
+            <div className={styles.podiumTexte}>
+              <Split as="h2" id="duel-titre" className={`title ${styles.h2}`} lines={['Un duel', 'par jour']} />
+              <p>La même grille 6×6 pour tout le monde. Un seul essai, un lien à envoyer, et le perdant prend un gage. Gratuit, sans compte.</p>
+              <Button href="/duel" size="lg">Jouer le duel du jour</Button>
+            </div>
+            <div className={styles.messages} role="img" aria-label="Exemple de conversation : je l’ai fait en 1 minute 42, bats-moi. Réponse : 1 minute 29, tu fais la vaisselle.">
+              <p>1:42. Bats-moi 😏</p>
+              <p>1:29. Tu fais la vaisselle.</p>
+              <p>…on refait demain</p>
+            </div>
+            <Kaz humeur="malin" className={styles.duelKaz} />
+          </div>
+        </section>
+
         {/* Manifeste : s'allume mot à mot au scroll */}
-        <section className={`bloc ton-lilas ${styles.manifeste}`} aria-label="Manifeste">
+        <section className={`bloc ton-menthe ${styles.manifeste}`} aria-label="Manifeste">
           <div className={`container ${styles.manifesteInner}`}>
             <ScrollText text="Le sudoku, c’était le truc du dimanche chez mamie. On l’a habillé pour chaque fête de l’année, découpé en trois allures et branché sur un chrono. Mamie n’a qu’à bien se tenir." />
             <Doodle nom="tasse" className={styles.tasse} />
@@ -242,22 +270,6 @@ export default function HomePage() {
               <Doodle nom="coupe" className={styles.coupe} />
               <p className="title tabular" role="img" aria-label="Exemple de chrono : 4 minutes 32">04:32</p>
             </div>
-          </div>
-        </section>
-
-        {/* Avis */}
-        <section className={`container ${styles.section}`} aria-labelledby="avis-titre">
-          <div className={styles.head}>
-            <Split as="h2" id="avis-titre" className={`title ${styles.h2}`} lines={['Avis (presque)', 'objectifs']} />
-            <p className="muted">Avis fictifs, en attendant les vrais.</p>
-          </div>
-          <div className={styles.avis}>
-            {avis.map((a) => (
-              <figure key={a.auteur} className={styles.quote} data-reveal>
-                <blockquote className={`${styles.bulle} ${a.ton}`}><Stars n={a.note} /><p>{a.texte}</p></blockquote>
-                <figcaption>{a.auteur}</figcaption>
-              </figure>
-            ))}
           </div>
         </section>
 

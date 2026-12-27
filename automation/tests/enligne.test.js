@@ -3,13 +3,14 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
-const { enLigne, SORTIE } = require('../scripts/build-enligne.js');
+const { enLigne, SORTIE, mascotte, SORTIE_KAZ } = require('../scripts/build-enligne.js');
 const { CARNETS, construit } = require('../scripts/build-pdf.js');
 
 const carnets = enLigne();
 
 test('carnet en ligne — le fichier du site est à jour (sinon : npm run build:enligne)', () => {
   assert.deepEqual(JSON.parse(fs.readFileSync(SORTIE, 'utf8')), JSON.parse(JSON.stringify(carnets)));
+  assert.deepEqual(JSON.parse(fs.readFileSync(SORTIE_KAZ, 'utf8')), mascotte());
 });
 
 test('carnet en ligne — toutes les grilles et toutes les pauses du PDF, dans le même ordre', () => {

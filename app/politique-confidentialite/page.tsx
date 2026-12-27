@@ -32,6 +32,7 @@ export default function PolitiqueConfidentialitePage() {
             <li>Historique de vos commandes et de vos parties de jeu (scores, progression).</li>
             <li>Adresse e-mail et choix du carnet lors d&apos;une commande.</li>
             <li>Adresse e-mail laissée pour recevoir le Starter gratuit et nos annonces. Pour ne plus en recevoir, écrivez-nous.</li>
+            <li>Au Duel : si vous rejoignez une bande, votre pseudo, votre temps et un identifiant tiré au hasard sur votre appareil. Le pseudo et le temps sont visibles par qui a le lien de la bande. Les scores de plus de 90 jours sont effacés.</li>
             <li>Informations de paiement traitées directement par Stripe — nous ne stockons jamais vos coordonnées bancaires.</li>
           </ul>
 
@@ -41,6 +42,11 @@ export default function PolitiqueConfidentialitePage() {
             est hébergé par <strong>Vercel</strong>. Les paiements sont traités par <strong>Stripe</strong> et
             les e-mails envoyés par <strong>Resend</strong>. Aucune donnée n&apos;est transmise à des fins
             publicitaires et nous n&apos;utilisons aucun outil de tracking tiers.
+          </p>
+          <p style={{ marginTop: '12px' }}>
+            Pour savoir si le site plaît, nous comptons des totaux par jour (visites, parties finies, partages,
+            paniers). Ces compteurs ne contiennent ni cookie, ni identifiant, ni adresse IP. Vos parties sont
+            gardées dans la mémoire de votre navigateur.
           </p>
 
           <h2 style={{ marginTop: '40px', marginBottom: '12px', fontSize: 'var(--fs-h3)', color: 'var(--rouge)' }}>Vos droits</h2>

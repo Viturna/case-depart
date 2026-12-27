@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "test": "node --test tests/*.test.js",
+    "chiffres": "node --env-file=.env.local scripts/chiffres.js"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

@@ -1,5 +1,7 @@
 'use client';
 
+import { mesure } from '@/lib/mesure';
+import { sansDoublons } from '@/lib/panier';
 import React, { createContext, useContext, useState, useEffect } from 'react';
 
 export interface CartItem {
@@ -51,8 +53,9 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   }, [items]);
 
   const addItem = (item: Omit<CartItem, 'id'>) => {
-    // Un PDF ne s'achète qu'une fois.
-    setItems((prev) => (prev.some((i) => i.slug === item.slug) ? prev : [...prev, { ...item, id: item.slug }]));
+    mesure('panier');
+    // Un PDF ne s'achète qu'une fois, seul ou dans un lot.
+    setItems((prev) => (prev.some((i) => i.slug === item.slug) ? prev : sansDoublons([...prev, { ...item, id: item.slug }])));
     setIsCartOpen(true);
   };
 

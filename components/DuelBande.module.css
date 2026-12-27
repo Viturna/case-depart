@@ -1,0 +1,14 @@
+.bande { padding: var(--space-6) var(--space-4); }
+.inner { display: grid; gap: var(--space-4); width: 100%; max-width: 460px; margin-inline: auto; }
+.titre { font-size: clamp(2.25rem, 9vw, 3.5rem); line-height: 1.12; overflow-wrap: anywhere; }
+.form { display: grid; gap: var(--space-3); justify-items: start; }
+.champ { width: 100%; min-height: var(--control-l); padding: 0 var(--space-4); border: 2px solid currentColor; border-radius: var(--radius-s); background: var(--blanc); color: var(--encre); font: inherit; }
+.serie { font-size: var(--fs-lead); font-weight: var(--weight-medium); }
+.liste { display: grid; gap: var(--space-2); padding: 0; list-style: none; }
+.liste li { display: grid; grid-template-columns: 1.6em 1fr auto; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4); border-radius: var(--radius-s); background: color-mix(in srgb, var(--blanc) 60%, transparent); font-weight: var(--weight-medium); }
+.liste li > :first-child { font-size: 1.5rem; line-height: 1.2; }
+.liste .toi { background: var(--citron-encre); color: var(--citron); }
+.nom { min-width: 0; overflow-wrap: anywhere; }
+.nom small { display: block; font-weight: var(--weight-regular); }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+.quitter { min-height: var(--control-m); padding-inline: var(--space-3); text-decoration: underline; text-underline-offset: 4px; }

@@ -6,6 +6,7 @@ import { CartProvider } from '@/context/CartContext';
 import CartDrawer from '@/components/CartDrawer';
 import Reveal from '@/components/Reveal';
 import { DoodleFiltre } from '@/components/Doodle';
+import MesureVisite from '@/components/MesureVisite';
 import CustomCursor from '@/components/CustomCursor';
 
 const anton = Anton({
@@ -65,6 +66,7 @@ export default function RootLayout({
           <CartDrawer />
         </CartProvider>
         <Reveal />
+        <MesureVisite />
       </body>
     </html>
   );

@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import productsData from '@/data/products.json';
 import { produitsNonLivrables } from '@/lib/carnetDelivery';
+import { sansDoublons } from '@/lib/panier';
 
 interface CartItem {
   slug: string;
@@ -11,9 +12,10 @@ const MAX_ITEMS = 8;
 
 export async function POST(req: Request) {
   try {
-    const { items: panier, email, accord } = (await req.json()) as { items: CartItem[]; email?: string; accord?: boolean };
+    const { items: recus, email, accord } = (await req.json()) as { items: CartItem[]; email?: string; accord?: boolean };
 
-    if (!Array.isArray(panier) || panier.length === 0) {
+    const panier = Array.isArray(recus) ? sansDoublons(recus.filter((i) => i?.slug)) : [];
+    if (panier.length === 0) {
       return NextResponse.json({ error: 'Le panier est vide' }, { status: 400 });
     }
     if (panier.length > MAX_ITEMS) {

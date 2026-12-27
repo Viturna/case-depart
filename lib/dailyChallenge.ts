@@ -7,7 +7,7 @@ export type Level = 'echauffement' | 'sprint' | 'marathon';
 const CLUES: Record<Level, number> = { echauffement: 40, sprint: 32, marathon: 26 };
 
 // mulberry32 — même algorithme que automation/src/prng.js, porté en TS.
-function mulberry32(seed: number) {
+export function mulberry32(seed: number) {
   let a = seed;
   return function rng() {
     a |= 0;
@@ -18,7 +18,7 @@ function mulberry32(seed: number) {
   };
 }
 
-function seedFromString(value: string): number {
+export function seedFromString(value: string): number {
   let hash = 0;
   for (let i = 0; i < value.length; i++) {
     hash = (hash * 31 + value.charCodeAt(i)) | 0;
@@ -26,7 +26,7 @@ function seedFromString(value: string): number {
   return hash;
 }
 
-function shuffle<T>(arr: T[], rng: () => number): T[] {
+export function shuffle<T>(arr: T[], rng: () => number): T[] {
   for (let i = arr.length - 1; i > 0; i--) {
     const j = Math.floor(rng() * (i + 1));
     [arr[i], arr[j]] = [arr[j], arr[i]];

@@ -138,6 +138,7 @@ function SudokuGameInner() {
       <div className={styles.gate}>
         <p>Connecte-toi pour jouer en ligne — {limit} grilles gratuites par jour, et le Pass Podium pour l’illimité.</p>
         <Link href="/compte/connexion?next=/jouer" className={styles.gateLink}>Se connecter →</Link>
+        <p>Pas envie de créer un compte ? <Link href="/duel">Le Duel du jour</Link> se joue tout de suite.</p>
       </div>
     );
   }

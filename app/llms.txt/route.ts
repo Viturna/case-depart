@@ -21,6 +21,7 @@ ${carnets.join('\n')}
 
 ## Jouer en ligne
 
+- [Le Duel](${SITE_URL}/duel) : un mini-sudoku 6×6 gratuit par jour, sans compte, à partager pour défier ses amis. Le perdant prend un gage.
 - [Grille du jour](${SITE_URL}/jouer) : sudoku gratuit dans le navigateur, trois niveaux, chrono et classement.
 `,
     { headers: { 'Content-Type': 'text/plain; charset=utf-8' } }
