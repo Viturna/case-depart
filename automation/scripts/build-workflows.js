@@ -795,6 +795,7 @@ function buildWorkflowA() {
   link(connections, 'Notification configurée ?', 'Notifier la validation', 0);
 
   return workflow(
+    'caseDepartUsineA',
     'A — Usine à carnets',
     nodes,
     connections,
@@ -936,6 +937,7 @@ function buildWorkflowA2() {
   link(connections, 'Revalider le site', 'Confirmer la validation');
 
   return workflow(
+    'caseDepartValidA2',
     'A2 — Validation d’un carnet',
     nodes,
     connections,
@@ -1568,6 +1570,7 @@ return [{ json: { signed_url: fullUrl, pdf_path: pdfPath } }];
   link(connections, 'Notification erreur configurée ?', 'Notifier l\'erreur de livraison', 0);
 
   return workflow(
+    'caseDepartStripeB',
     'B — Commande Stripe',
     nodes,
     connections,
@@ -1793,6 +1796,7 @@ function buildWorkflowC() {
   ]);
 
   return workflow(
+    'caseDepartStartC',
     'C — Starter gratuit',
     nodes,
     connections,
@@ -1804,8 +1808,10 @@ function buildWorkflowC() {
 // Assemblage
 // ---------------------------------------------------------------------------
 
-function workflow(name, nodes, connections, description) {
+// L'id est fixe : réimporter un fichier met le workflow à jour au lieu d'en créer un double.
+function workflow(id, name, nodes, connections, description) {
   return {
+    id,
     name,
     nodes,
     connections,

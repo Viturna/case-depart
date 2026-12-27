@@ -132,6 +132,19 @@ Pour la livraison transactionnelle, utilise un autre endpoint MailerLite ou ajou
 
 ## 4. Importer les 4 workflows
 
+### En local, avec Docker
+
+```bash
+npm run n8n           # démarre n8n sur http://localhost:5680
+npm run n8n:import    # régénère et importe les 4 workflows (met à jour ceux qui existent)
+```
+
+Les clés viennent de `../.env.local` et de `automation/.env` (`CARNET_VALIDATION_TOKEN`, `PDFSHIFT_API_KEY`). Après une modification de ces fichiers, relance `npm run n8n`. Stripe ne peut pas joindre ce n8n : il n'est visible que depuis l'ordinateur.
+
+Laisse B et C désactivés tant que le site livre lui-même les commandes et le Starter, sinon les clients reçoivent deux e-mails.
+
+### Dans n8n Cloud
+
 1. Dans n8n Cloud → **Workflows** → bouton **Import**.
 2. Importe dans cet ordre :
    - [`workflows/A-usine-a-carnets.json`](workflows/A-usine-a-carnets.json)

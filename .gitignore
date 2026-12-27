@@ -39,3 +39,6 @@ next-env.d.ts
 
 # PDF des carnets : à vendre, jamais dans le dépôt (npm run build:pdf)
 /automation/out/pdf/
+
+# Clés du n8n local
+/automation/.env

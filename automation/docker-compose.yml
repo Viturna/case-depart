@@ -1,0 +1,41 @@
+# n8n de Case Départ, en local : http://localhost:5680
+# Lancer avec `npm run n8n` : les clés viennent de ../.env.local et de .env, tous deux hors git.
+name: case-depart
+services:
+  n8n:
+    image: n8nio/n8n:2.46.6
+    restart: unless-stopped
+    ports: ["127.0.0.1:5680:5678"]   # visible depuis cet ordinateur seulement
+    environment:
+      GENERIC_TIMEZONE: Europe/Paris
+      TZ: Europe/Paris
+      WEBHOOK_URL: http://localhost:5680/
+      N8N_SECURE_COOKIE: "false"
+      N8N_DIAGNOSTICS_ENABLED: "false"
+      N8N_BLOCK_ENV_ACCESS_IN_NODE: "false"   # les workflows lisent leurs clés avec $env
+      N8N_PAYLOAD_SIZE_MAX: "64"
+      SUPABASE_URL: ${SUPABASE_URL:?lance avec npm run n8n}
+      SUPABASE_SERVICE_ROLE_KEY: ${SUPABASE_SERVICE_ROLE_KEY:?lance avec npm run n8n}
+      CARNET_VALIDATION_TOKEN: ${CARNET_VALIDATION_TOKEN:?manque dans automation/.env}
+      CASE_DEPART_WEBHOOK_BASE: http://localhost:5680
+      PDFSHIFT_API_KEY: ${PDFSHIFT_API_KEY:-}
+      PDFSHIFT_SANDBOX: ${PDFSHIFT_SANDBOX:-false}
+      SIGNED_URL_TTL_SECONDS: "604800"
+      STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:-}
+      STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET:-}
+      EMAIL_FROM: ${EMAIL_FROM:-}
+      EMAIL_PROVIDER_URL: https://api.resend.com/emails
+      EMAIL_PROVIDER_API_KEY: ${RESEND_API_KEY:-}
+      NOTIFY_WEBHOOK_URL: ${NOTIFY_WEBHOOK_URL:-}
+      SITE_REVALIDATE_URL: ${SITE_REVALIDATE_URL:-}
+      BUYER_EMAIL_IN_FOOTER: "false"
+    volumes:
+      - n8n_data:/home/node/.n8n
+      - ./workflows:/workflows:ro
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:5678/healthz"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+volumes:
+  n8n_data:
