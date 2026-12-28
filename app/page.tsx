@@ -14,8 +14,6 @@ import ScrollText from '@/components/ScrollText';
 import OrderSuccessBanner from '@/components/OrderSuccessBanner';
 import type { ProductItem } from '@/components/Card';
 import Kaz from '@/components/Kaz';
-import ThemeCover from '@/components/ThemeCover';
-import { SAISON } from '@/lib/saison';
 import { getTheme } from '@/lib/themes';
 import productsData from '@/data/products.json';
 import JsonLd from '@/components/JsonLd';
@@ -54,10 +52,6 @@ const schema = {
 
 const products = productsData as ProductItem[];
 const bySlug = (s: string) => products.find((p) => p.slug === s)!;
-
-const carnetSaison = bySlug(SAISON.carnet);
-const duoSaison = bySlug(SAISON.duo);
-const saison = getTheme(carnetSaison.theme);
 
 const featured = ['carnet-saint-valentin', 'duo-saint-valentin', 'tour-de-l-annee', 'carnet-paques', 'carnet-noel', 'carnet-halloween'].map(bySlug);
 
@@ -128,23 +122,6 @@ export default function HomePage() {
         </section>
 
         <Bandeau />
-
-        {/* Le carnet du moment, réglé dans lib/saison.ts */}
-        <section className="bloc ton-rose" style={{ '--curseur': saison.fonce } as React.CSSProperties} aria-labelledby="saison-titre">
-          <div className={`container ${styles.saisonInner}`}>
-            <div className={styles.saisonTexte}>
-              <Split as="h2" id="saison-titre" className={`title ${styles.h2}`} lines={SAISON.titre} />
-              <p>{SAISON.texte}</p>
-              <div className={styles.heroCta}>
-                <Button href={`/carnets/${carnetSaison.slug}`} size="lg">{carnetSaison.nom} · {carnetSaison.prixAffiche}</Button>
-                <Button href={`/carnets/${duoSaison.slug}`} size="lg" variant="secondary">{duoSaison.nom} · {duoSaison.prixAffiche}</Button>
-              </div>
-            </div>
-            <Link href={`/carnets/${carnetSaison.slug}`} className={styles.saisonCouv} tabIndex={-1} aria-hidden="true">
-              <ThemeCover product={carnetSaison} sizes="(min-width: 768px) 380px, 60vw" />
-            </Link>
-          </div>
-        </section>
 
         {/* À la une */}
         <section className={`container ${styles.section}`} aria-labelledby="une-titre">
